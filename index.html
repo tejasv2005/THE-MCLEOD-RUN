@@ -132,6 +132,19 @@
   .logistics-box a:not(.btn) { display: inline-block; margin: 8px 8px 0 0; padding: 7px 11px; border: 2px solid var(--safety-orange); background: #fff; color: var(--safety-orange); font-family: 'Fira Code', monospace; font-size: 0.68rem; letter-spacing: 0.6px; box-shadow: 3px 3px 0 rgba(0,0,0,0.12); transition: background 0.15s, color 0.15s; }
   .logistics-box a:not(.btn):hover { background: var(--safety-orange); color: #fff; }
 
+  .route-steps { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+  .route-step { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 2px solid var(--ink-main); padding: 12px 14px; box-shadow: 3px 3px 0 rgba(0,0,0,0.1); }
+  .rs-num { font-family: 'Oswald', sans-serif; font-size: 1.1rem; background: var(--ink-main); color: #fff; width: 30px; height: 30px; display: grid; place-items: center; flex-shrink: 0; }
+  .rs-body { display: flex; flex-direction: column; gap: 2px; }
+  .rs-body strong { font-family: 'Oswald', sans-serif; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.3px; }
+  .rs-body span { font-family: 'Fira Code', monospace; font-size: 0.78rem; color: var(--ink-muted); }
+  .metro-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed #ccc; }
+  .metro-row:last-of-type { border-bottom: none; }
+  .line-badge { font-family: 'Fira Code', monospace; font-size: 0.58rem; letter-spacing: 1px; color: #fff; padding: 5px 7px; min-width: 58px; text-align: center; flex-shrink: 0; }
+  .line-badge.violet { background: #7b3f9e; }
+  .line-badge.yellow { background: #e0a800; color: var(--ink-main); }
+  .metro-row div { display: flex; flex-direction: column; gap: 2px; }
+
   /* ITINERARY */
   .itinerary-day { border-left: 4px solid var(--safety-orange); padding-left: 20px; margin-bottom: 30px; }
   .itinerary-day h3 { color: var(--ink-main); font-size: 1.5rem; margin-bottom: 10px; }
@@ -153,30 +166,23 @@
   @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 
   /* EXPANDABLE ARSENAL CARDS */
-  .arsenal-item { border: var(--border-light); background: #fff; margin-bottom: 15px; box-shadow: 4px 4px 0px rgba(0,0,0,0.1); transition: all 0.3s ease; overflow: hidden; }
-  .arsenal-item.checked { opacity: 0.6; background: #e0e0dc; border-color: #a0a09e; box-shadow: none; }
+  .arsenal-item { border: var(--border-light); background: #fff; margin-bottom: 15px; box-shadow: 4px 4px 0px rgba(0,0,0,0.1); transition: all 0.3s ease; overflow: hidden; border-left: 8px solid #d8d8d2; }
+  .arsenal-item.packable { cursor: pointer; }
+  .arsenal-item.checked { opacity: 0.6; background: #e0e0dc; border-color: #a0a09e; border-left-color: var(--tactical-green); box-shadow: none; }
   
   .priority-item { border: 4px solid var(--med-alert); box-shadow: 6px 6px 0px rgba(217, 37, 37, 0.3); }
   .priority-item .arsenal-header { background: rgba(217, 37, 37, 0.05); }
   .priority-item .title { color: var(--med-alert); font-size: 1.6rem; font-weight: bold; }
   .priority-item .spec { color: #800; font-weight: bold; }
   
-  .arsenal-header { display: flex; align-items: center; padding: 15px 20px; cursor: pointer; transition: background 0.2s; user-select: none; }
+  .arsenal-header { display: flex; align-items: center; gap: 8px; padding: 16px 18px; cursor: pointer; transition: background 0.2s; user-select: none; min-height: 68px; box-sizing: border-box; }
   .arsenal-header:hover { background: rgba(0,0,0,0.03); }
-  
-  .custom-checkbox { appearance: none; min-width: 32px; height: 32px; border: 3px solid var(--ink-main); background: var(--surface); cursor: pointer; margin-right: 20px; position: relative; transition: all 0.2s; flex-shrink: 0; }
-  .custom-checkbox:checked { background: var(--tactical-green); border-color: var(--tactical-green); }
-  .custom-checkbox:checked::after { content: "✓"; position: absolute; color: #fff; font-size: 26px; top: -4px; left: 3px; font-family: sans-serif; font-weight: bold; }
-  .priority-item .custom-checkbox { border-color: var(--med-alert); }
-  .priority-item .custom-checkbox:checked { background: var(--med-alert); border-color: var(--med-alert); }
   
   .header-titles { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; }
   .header-titles .title { font-family: 'Oswald', sans-serif; font-size: 1.4rem; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .header-titles .spec { font-family: 'Fira Code', monospace; font-size: 0.85rem; color: var(--ink-muted); margin-top: 4px; }
   .arsenal-item.checked .title, .arsenal-item.checked .spec { text-decoration: line-through; }
   
-  .expand-icon { font-family: 'Fira Code'; font-size: 1.5rem; font-weight: bold; transition: transform 0.3s ease; padding-left: 10px; }
-  .arsenal-item.open .expand-icon { transform: rotate(45deg); color: var(--safety-orange); }
   
   .arsenal-body { display: none; padding: 20px; border-top: 2px dashed #ccc; background: #fafafa; }
   .arsenal-item.open .arsenal-body { display: grid; grid-template-columns: minmax(150px, 30%) 1fr; gap: 20px; align-items: start; }
@@ -194,8 +200,6 @@
   .fav-item .arsenal-header { background: rgba(201,168,76,0.08); }
   .fav-item .title { color: #8a6d1f; font-weight: bold; }
   .fav-item .title::after { content: " ★"; color: var(--gold); }
-  .fav-item .custom-checkbox { border-color: var(--gold); }
-  .fav-item .custom-checkbox:checked { background: var(--gold); border-color: var(--gold); }
   /* ─── EDITABLE LISTS + NESTED KIT ITEMS ─── */
   .bag-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
   .bag-tool-btn { font-family: 'Fira Code', monospace; font-size: 0.74rem; letter-spacing: 0.5px; padding: 8px 12px; border: 2px solid var(--ink-main); background: #fff; color: var(--ink-main); box-shadow: 3px 3px 0 var(--ink-main); cursor: pointer; text-transform: uppercase; transition: background 0.15s, transform 0.15s; }
@@ -207,19 +211,30 @@
   .mini-btn { font-family: 'Fira Code', monospace; font-size: 0.64rem; letter-spacing: 0.5px; padding: 5px 9px; border: 1px solid var(--ink-main); background: #fff; color: var(--ink-main); cursor: pointer; text-transform: uppercase; }
   .mini-btn:hover { background: var(--gold); }
 
-  .sub-items { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; margin-bottom: 4px; }
-  .sub-items-label { font-family: 'Fira Code', monospace; font-size: 0.62rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 2px; }
-  .sub-item { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #ddd; border-left: 4px solid var(--gold); padding: 7px 9px; }
-  .sub-item.checked { opacity: 0.55; background: #f0f0ec; }
-  .sub-item .custom-checkbox { min-width: 22px; width: 22px; height: 22px; border-width: 2px; margin-right: 0; }
-  .sub-item .custom-checkbox:checked::after { font-size: 15px; top: -3px; left: 1px; }
-  .sub-thumb { width: 30px; height: 30px; object-fit: contain; background: #fff; border: 1px solid #eee; flex-shrink: 0; }
-  .sub-thumb-empty { width: 30px; height: 30px; display: grid; place-items: center; color: #bbb; flex-shrink: 0; }
-  .sub-titles { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-  .sub-title { font-weight: 700; font-size: 0.86rem; line-height: 1.25; }
+  .sub-items { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; margin-bottom: 4px; }
+  .sub-item { display: flex; align-items: center; gap: 12px; background: #fff; border: var(--border-light); border-left: 6px solid #d8d8d2; padding: 14px 16px; box-shadow: 4px 4px 0 rgba(0,0,0,0.08); cursor: pointer; min-height: 64px; transition: opacity 0.15s, background 0.15s; }
+  .sub-item:hover { background: #fbfbf8; }
+  .sub-item.checked { opacity: 0.55; background: #f0f0ec; border-left-color: var(--tactical-green); box-shadow: none; }
   .sub-item.checked .sub-title { text-decoration: line-through; }
-  .sub-spec { font-family: 'Fira Code', monospace; font-size: 0.64rem; color: var(--ink-muted); }
-  .sub-edit { margin-left: auto; flex-shrink: 0; }
+  .sub-item.fav-child { border-left-color: var(--gold); }
+  .sub-item.priority-child { border-left-color: var(--med-alert); }
+  .sub-thumb { width: 40px; height: 40px; object-fit: contain; background: #fff; border: 1px solid #eee; flex-shrink: 0; }
+  .sub-thumb-empty { width: 40px; height: 40px; display: grid; place-items: center; color: #bbb; flex-shrink: 0; }
+  .sub-titles { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+  .sub-title { font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 1.1rem; line-height: 1.2; letter-spacing: 0.3px; }
+  .sub-spec { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--ink-muted); margin-top: 2px; }
+  .sub-state { font-family: 'Fira Code', monospace; font-size: 1.05rem; color: var(--tactical-green); font-weight: bold; flex-shrink: 0; }
+  .sub-item:not(.checked) .sub-state { display: none; }
+  .sub-edit { margin-left: auto; flex-shrink: 0; min-width: 44px; min-height: 44px; }
+
+  .kit-chip { font-family: 'Fira Code', monospace; font-size: 0.58rem; letter-spacing: 1.1px; text-transform: uppercase; background: var(--ink-main); color: var(--surface); padding: 5px 8px; white-space: nowrap; flex-shrink: 0; }
+  .packed-tag { display: none; font-family: 'Fira Code', monospace; font-size: 0.58rem; letter-spacing: 1px; color: var(--tactical-green); font-weight: bold; white-space: nowrap; flex-shrink: 0; }
+  .arsenal-item.checked .packed-tag { display: inline; }
+  .expand-btn { font-family: 'Fira Code', monospace; font-size: 1.4rem; font-weight: bold; line-height: 1; background: none; border: none; color: var(--ink-main); cursor: pointer; padding: 8px 4px 8px 12px; min-width: 44px; min-height: 44px; }
+  .expand-btn:hover { color: var(--safety-orange); }
+  .arsenal-item.open .expand-btn { transform: rotate(45deg); color: var(--safety-orange); }
+  .list-hint { font-family: 'Fira Code', monospace; font-size: 0.64rem; letter-spacing: 0.6px; color: var(--ink-muted); margin: -4px 0 10px; }
+  .kit-item { border-left: 8px solid var(--safety-orange); }
 
   .item-modal { position: fixed; inset: 0; background: rgba(12,12,12,0.72); z-index: 10001; display: none; align-items: center; justify-content: center; padding: 16px; }
   .item-modal.open { display: flex; }
@@ -233,6 +248,25 @@
   .im-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
   .im-actions .btn { font-size: 0.8rem; padding: 10px 16px; }
   .im-actions .im-delete { margin-left: auto; background: #fff; color: var(--med-alert); border: 2px solid var(--med-alert); }
+
+  /* ─── FINANCE: HEALTH + PURCHASE CHECK ─── */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 14px 0; }
+  .stat-block { border: 2px solid var(--ink-main); background: #fff; padding: 12px; box-shadow: 4px 4px 0 rgba(0,0,0,0.1); }
+  .stat-block span { display: block; font-family: 'Fira Code', monospace; font-size: 0.6rem; letter-spacing: 1.2px; color: var(--ink-muted); text-transform: uppercase; }
+  .stat-block strong { display: block; font-family: 'Oswald', sans-serif; font-size: 1.7rem; margin-top: 4px; line-height: 1.1; }
+  .health-meter { height: 18px; border: 2px solid var(--ink-main); background: repeating-linear-gradient(45deg, rgba(0,0,0,0.07) 0 5px, rgba(0,0,0,0.02) 5px 10px); overflow: hidden; }
+  #health-fill { height: 100%; width: 0%; background: var(--tactical-green); transition: width 0.3s ease; }
+  .health-verdict { font-family: 'Fira Code', monospace; font-size: 0.8rem; margin-top: 10px; line-height: 1.5; }
+  .buy-grid { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; margin: 14px 0; align-items: end; }
+  .buy-grid label { display: flex; flex-direction: column; gap: 4px; font-family: 'Fira Code', monospace; font-size: 0.6rem; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-muted); }
+  .buy-grid input { padding: 10px; border: 2px solid var(--ink-main); font-family: 'Karla', sans-serif; font-size: 0.95rem; box-sizing: border-box; width: 100%; }
+  .buy-result { display: none; border: 3px solid var(--ink-main); padding: 14px; background: #fff; box-shadow: 5px 5px 0 rgba(0,0,0,0.12); }
+  .buy-result.show { display: block; }
+  .buy-cpu { font-family: 'Oswald', sans-serif; font-size: 2rem; line-height: 1.1; margin: 4px 0; }
+  .verdict { display: inline-block; font-family: 'Fira Code', monospace; font-size: 0.72rem; letter-spacing: 1px; padding: 5px 9px; color: #fff; }
+  .verdict-worth { background: var(--tactical-green); }
+  .verdict-think { background: var(--safety-orange); }
+  .verdict-skip { background: var(--med-alert); }
 
   /* WEATHER CARDS */
   .wx-day-label { font-family: 'Fira Code', monospace; font-size: 0.8rem; color: var(--tactical-green); font-weight: bold; margin: 16px 0 6px; letter-spacing: 1px; text-transform: uppercase; }
@@ -501,8 +535,6 @@
   .itinerary-day { transition: padding-left 0.3s var(--lux-ease); }
   .itinerary-day:hover { padding-left: 24px; }
 
-  /* Arsenal checkbox glow */
-  .custom-checkbox:checked { box-shadow: 0 0 0 2px rgba(59,69,43,0.3); }
 
   /* ─── LUXURY LOADING SCREEN ─── */
   #luxury-loader {
@@ -569,7 +601,7 @@
     pointer-events: none;
   }
   #operator-badge.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
-  #operator-badge.badge-away { opacity: 0; transform: translateY(-24px); pointer-events: none; }
+  #operator-badge.badge-away { opacity: 0 !important; transform: translateY(-24px); pointer-events: none; visibility: hidden; transition: none; }
 
   .badge-pill {
     display: flex; align-items: center; gap: 8px;
@@ -673,8 +705,6 @@
     
     .header-titles .title { font-size: 1.1rem; }
     .arsenal-header { padding: 12px 15px; }
-    .custom-checkbox { min-width: 26px; height: 26px; margin-right: 15px; }
-    .custom-checkbox:checked::after { font-size: 20px; top: -3px; left: 2px; }
   }
 
   /* ─── JAIPUR HOME: QUICK ACCESS + LIVE NOTES ─── */
@@ -717,14 +747,52 @@
 
   .etiquette-list { padding-left: 20px; }
   .etiquette-list li { margin-bottom: 10px; }
-  .script-box { background: var(--ink-main); color: var(--surface); padding: 16px 18px; border-left: 6px solid var(--gold); font-family: 'Karla', sans-serif; font-size: 1.05rem; line-height: 1.6; }
-  .script-box strong { color: var(--gold); }
 
   @media (max-width: 480px) {
     .quick-grid { grid-template-columns: 1fr 1fr; }
     .quick-tile { padding: 12px; }
     .quick-tile .qt-title { font-size: 0.95rem; }
     .home-countdown { font-size: 1.25rem; }
+  }
+
+  /* MOBILE BLOCKS — bigger targets, less chrome */
+  @media (max-width: 600px) {
+    .panel.active { animation-duration: 0.18s; }
+    .hud-container { padding: 14px 10px 0; }
+    .data-card { padding: 16px; }
+    .data-card h2 { font-size: 1.55rem; line-height: 1.1; }
+    .nav-console { gap: 8px; }
+    .nav-btn { min-height: 58px; display: flex; align-items: center; font-size: 0.82rem; line-height: 1.2; padding: 10px 9px; }
+    .timer-module { font-size: 0.74rem; padding: 10px 12px; }
+    .arsenal-header { padding: 12px 10px 12px 14px; min-height: 62px; gap: 6px; }
+    .header-titles .title { font-size: 1.1rem; white-space: normal; }
+    .header-titles .spec { font-size: 0.72rem; }
+    .kit-chip { font-size: 0.5rem; padding: 4px 6px; }
+    .sub-item { padding: 12px; min-height: 58px; gap: 10px; }
+    .sub-title { font-size: 1rem; }
+    .sub-spec { font-size: 0.68rem; }
+    .sub-thumb, .sub-thumb-empty { width: 34px; height: 34px; }
+    .bag-tool-btn { min-height: 44px; }
+    .quick-grid { gap: 8px; }
+    .quick-tile { padding: 12px; }
+    .quick-tile .qt-icon { font-size: 1.3rem; }
+    .quick-tile .qt-title { font-size: 0.95rem; }
+    .quick-tile .qt-sub { font-size: 0.58rem; }
+    .event-strip { grid-template-columns: 1fr; gap: 10px; }
+    .event-card { padding: 14px; }
+    .stat-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-block { padding: 10px; }
+    .stat-block strong { font-size: 1.35rem; }
+    .buy-grid { grid-template-columns: 1fr 1fr; }
+    .buy-grid label:first-child { grid-column: 1 / -1; }
+    .buy-grid button { grid-column: 1 / -1; min-height: 48px; }
+    .route-step { padding: 10px; gap: 9px; }
+    .rs-body span { font-size: 0.7rem; }
+    .logistics-box { padding: 16px; }
+    .metro-row { gap: 8px; }
+    .itinerary-day h3 { font-size: 1.15rem; }
+    .etiquette-list li { font-size: 0.95rem; }
+    .footer-logo div:first-child { font-size: 1.6rem !important; }
   }
 </style>
 </head>
@@ -813,7 +881,7 @@
         <div style="flex:1 1 320px;">
           <div style="font-family:'Fira Code'; color: var(--gold); font-size:0.72rem; letter-spacing:3px; text-transform:uppercase;">26–30 DEC 2026 // LOHAGARH FORT, JAIPUR</div>
           <h2 style="color: var(--surface); font-size: clamp(2.1rem, 6vw, 3.8rem); margin-top:8px;">THE JAIPUR WEDDING</h2>
-          <p style="font-family:'Fira Code'; color: rgba(245,245,240,0.72); margin:12px 0 0; font-size:0.9rem;">Haldi → Sangeet → Shaadi → After Party. Five days, two trains, one suitcase. Everything below is one tap away.</p>
+          <p style="font-family:'Fira Code'; color: rgba(245,245,240,0.72); margin:12px 0 0; font-size:0.9rem;">Haldi → Sangeet → Shaadi → After Party. 26–30 Dec, Lohagarh Fort.</p>
         </div>
         <div style="text-align:right; flex:0 0 auto;">
           <div id="home-next-label" style="font-family:'Fira Code'; font-size:0.66rem; color: var(--gold); letter-spacing:2px; text-transform:uppercase;">Next up — Haldi</div>
@@ -836,7 +904,7 @@
 
     <div class="data-card">
       <h2>THE EVENTS</h2>
-      <p style="font-family:'Fira Code'; font-size:0.82rem; color: var(--ink-muted);">All at Lohagarh Fort, Jaipur. Tap any card to add it to Google Calendar.</p>
+      <p style="font-family:'Fira Code'; font-size:0.82rem; color: var(--ink-muted);">Lohagarh Fort. Tap a card to add it to your calendar.</p>
       <div class="event-strip">
         <div class="event-card" data-date="2026-12-27T11:00:00+05:30" onclick="addEventToCalendar('Haldi — Lohagarh Fort','20261227T053000Z','20261227T073000Z','Haldi ceremony. 11:00 AM IST. Lohagarh Fort, Jaipur.','Lohagarh Fort, Jaipur')">
           <div class="ev-day">Sun 27 Dec 2026</div>
@@ -867,7 +935,7 @@
 
     <div class="data-card">
       <h2>QUICK ACCESS</h2>
-      <p style="font-family:'Fira Code'; font-size:0.82rem; color: var(--ink-muted);">Jump straight to what you need.</p>
+      <p style="font-family:'Fira Code'; font-size:0.82rem; color: var(--ink-muted);">One tap to the panel you need.</p>
       <div class="quick-grid">
         <button class="quick-tile" onclick="activatePanel('panel-itinerary')"><span class="qt-icon">🗓️</span><span class="qt-title">Itinerary</span><span class="qt-sub">26–30 Dec, day by day</span></button>
         <button class="quick-tile" onclick="activatePanel('panel-logistics')"><span class="qt-icon">🚆</span><span class="qt-title">Logistics</span><span class="qt-sub">Trains, venue, weather</span></button>
@@ -882,13 +950,13 @@
     <div class="grid-2col">
       <div class="data-card">
         <h2>CURRENT UPDATE</h2>
-        <p style="font-family:'Fira Code'; font-size:0.8rem; color: var(--ink-muted); margin-bottom:12px;">What's changed, what's pending, what you need to know right now. Saves in this browser.</p>
+        <p style="font-family:'Fira Code'; font-size:0.8rem; color: var(--ink-muted); margin-bottom:12px;">What changed. What's pending. Saves in this browser.</p>
         <textarea id="current-update" class="update-box" placeholder="e.g. Suitcase images pending. Confirm hotel. Gift envelope ready."></textarea>
         <div class="update-meta" id="current-update-meta">Saved locally.</div>
       </div>
       <div class="data-card">
         <h2>CURRENT THINKING</h2>
-        <p style="font-family:'Fira Code'; font-size:0.8rem; color: var(--ink-muted); margin-bottom:12px;">Open questions, decisions, reminders. Saves in this browser.</p>
+        <p style="font-family:'Fira Code'; font-size:0.8rem; color: var(--ink-muted); margin-bottom:12px;">Open questions and decisions. Saves in this browser.</p>
         <textarea id="current-thinking" class="update-box" placeholder="e.g. What to wear for Haldi? Gift amount? Cab from station?"></textarea>
         <div class="update-meta" id="current-thinking-meta">Saved locally.</div>
       </div>
@@ -896,26 +964,26 @@
 
     <div class="data-card">
       <h2>DATA &amp; BACKUP</h2>
-      <p style="font-family:'Fira Code'; font-size:0.8rem; color: var(--ink-muted);">Notes and packing checklists live in this browser only. Export a JSON backup before you switch phones or clear site data.</p>
+      <p style="font-family:'Fira Code'; font-size:0.8rem; color: var(--ink-muted);">This saves in your browser. Export a backup before switching phones or clearing site data.</p>
       <div class="data-tools">
         <button class="btn btn-orange" onclick="exportDeploymentData()">EXPORT BACKUP</button>
         <button class="btn" onclick="document.getElementById('import-file').click()" style="background:var(--ink-main); color:#fff; border:2px solid var(--ink-main);">IMPORT BACKUP</button>
-        <button class="btn" onclick="resetChecklists()" style="background:#fff; color:var(--med-alert); border:2px solid var(--med-alert);">RESET CHECKLISTS</button>
+        <button class="btn" onclick="resetChecklists()" style="background:#fff; color:var(--med-alert); border:2px solid var(--med-alert);">RESET PACKING</button>
         <input type="file" id="import-file" accept="application/json" style="display:none" onchange="importDeploymentData(this)">
       </div>
-      <div class="data-note" id="data-note">Includes Current Update, Current Thinking, every packing checkbox and your item edits.</div>
+      <div class="data-note" id="data-note">Includes notes, packed items and your item edits.</div>
     </div>
   </div>
 
   <div id="panel-bag1" class="panel">
     <div class="data-card" style="background: var(--ink-main); color: var(--surface); border-color: var(--safety-orange);">
       <h2 style="color: var(--safety-orange);">THE SUITCASE</h2>
-      <p style="font-family: 'Fira Code';">ROLE: Main luggage. Stays at the stay — not carried to the events.</p>
-      <p style="font-family: 'Fira Code'; color: rgba(245,245,240,0.6); font-size:0.8rem; margin-top:8px;">Suitcase model, images and final details — tap ✎ EDIT ITEMS below to add or change anything yourself.</p>
+      <p style="font-family: 'Fira Code';">Main luggage. Stays at the stay.</p>
+      <p style="font-family: 'Fira Code'; color: rgba(245,245,240,0.6); font-size:0.8rem; margin-top:8px;">Tap ✎ EDIT ITEMS to change or add anything.</p>
     </div>
 
     <div style="background: rgba(59, 69, 43, 0.1); color: var(--ink-main); border-left: 4px solid var(--tactical-green); padding: 15px; margin-bottom: 20px; font-family: 'Karla', sans-serif; font-size: 1.1rem;">
-      <strong>INTEL:</strong> Wedding outfits + five days of clothing. Pack it once, live out of it. The laptop bag is the daily carry.
+      <strong>WHAT GOES IN:</strong> wedding outfits + five days of clothing. Pack once, live out of it.
     </div>
 
     <div class="sop-header" onclick="toggleSOP('sop-suitcase', this)">
@@ -941,19 +1009,20 @@
       <button class="bag-tool-btn" type="button" id="add-item-suitcase" onclick="openItemForm('suitcase')" style="display:none;">＋ ADD ITEM</button>
       <button class="bag-tool-btn danger" type="button" id="reset-items-suitcase" onclick="resetItemEdits()" style="display:none;">RESET EDITS</button>
     </div>
-    <div class="bag-progress" id="progress-suitcase"><span id="progress-suitcase-label">0 / 0 packed</span><div class="bp-track"><div class="bp-fill" id="progress-suitcase-fill"></div></div><span class="bp-pct" id="progress-suitcase-pct">0%</span></div>
+    <div class="bag-progress" id="progress-suitcase"><span id="progress-suitcase-label">0 / 0 packed</span><div class="bp-track"><div class="bp-fill" id="progress-suitcase-fill"></div>
+    <div class="list-hint">Tap a row to pack · + opens details · kits show what's inside</div></div><span class="bp-pct" id="progress-suitcase-pct">0%</span></div>
     <div id="arsenal-suitcase"></div>
   </div>
 
   <div id="panel-bag2" class="panel">
     <div class="data-card" style="background: var(--ink-main); color: var(--surface); border-color: var(--safety-orange);">
       <h2 style="color: var(--safety-orange);">SAFARI SOLACE 30L LAPTOP BACKPACK</h2>
-      <p style="font-family: 'Fira Code';">ROLE: Daily carry. Tech, meds, and everything you keep on you.</p>
+      <p style="font-family: 'Fira Code';">Daily carry. Tech, meds, essentials.</p>
       <p style="font-family: 'Fira Code'; color: rgba(245,245,240,0.65); font-size:0.8rem; margin-top:8px;">2 compartments • Raincover • Organizer • Anti-theft pocket • Trolley sleeve • Bottle holder • Front pocket • Dark Grey</p>
     </div>
 
     <div style="background: rgba(59, 69, 43, 0.1); color: var(--ink-main); border-left: 4px solid var(--tactical-green); padding: 15px; margin-bottom: 20px; font-family: 'Karla', sans-serif; font-size: 1.1rem;">
-      <strong>INTEL:</strong> This is your personal item on both trains and your day bag at the fort. Keep it on you — meds, phone, laptop, power bank, and the tech pouch all live here.
+      <strong>WHAT GOES IN:</strong> meds, phone, laptop, power bank, tech pouch. Keep it on you.
     </div>
 
     <div class="sop-header" onclick="toggleSOP('sop-laptop', this)" style="background: var(--ink-main); color: var(--amazon-yellow); border-color: var(--amazon-yellow);">
@@ -965,12 +1034,12 @@
         <p>MacBook Air in the padded laptop compartment. Anker power bank, Xiaomi 45W charger and the tech pouch go at the bottom of the main compartment for weight distribution.</p>
       </div>
       <div class="sop-step">
-        <h4><span class="badge">STEP 2</span> Sustainment Pillars</h4>
+        <h4><span class="badge">STEP 2</span> Bottles + Snacks</h4>
         <p>Stand the <strong style="color: var(--gold);">Borosil Hydra (Black) and Borosil Nova (Blue)</strong> vertically in the bottle holders or against the interior edges. Blue Tokai and the SuperYou bars go in the internal mesh pockets.</p>
       </div>
       <div class="sop-step">
         <h4><span class="badge">STEP 3</span> The Tech Pouch</h4>
-        <p>Keep the Sennheiser IE 200, Snowsky Echo Mini, Portronics DAC, FiiO BTR11 and Marshall Milton ANC in the tech pouch. One grab gets you the whole audio kit on the train.</p>
+        <p>Sennheiser IE 200, Snowsky Echo Mini, Portronics DAC and FiiO BTR11 live in the pouch. Marshall, Buds and EarPods ride in the top pocket.</p>
       </div>
       <div class="sop-step">
         <h4><span class="badge">STEP 4</span> Front Quick Access (Critical)</h4>
@@ -983,14 +1052,15 @@
       <button class="bag-tool-btn" type="button" id="add-item-laptop" onclick="openItemForm('laptop')" style="display:none;">＋ ADD ITEM</button>
       <button class="bag-tool-btn danger" type="button" id="reset-items-laptop" onclick="resetItemEdits()" style="display:none;">RESET EDITS</button>
     </div>
-    <div class="bag-progress" id="progress-laptop"><span id="progress-laptop-label">0 / 0 packed</span><div class="bp-track"><div class="bp-fill" id="progress-laptop-fill"></div></div><span class="bp-pct" id="progress-laptop-pct">0%</span></div>
+    <div class="bag-progress" id="progress-laptop"><span id="progress-laptop-label">0 / 0 packed</span><div class="bp-track"><div class="bp-fill" id="progress-laptop-fill"></div>
+    <div class="list-hint">Tap a row to pack · + opens details</div></div><span class="bp-pct" id="progress-laptop-pct">0%</span></div>
     <div id="arsenal-laptop"></div>
   </div>
 
   <div id="panel-logistics" class="panel">
     <div class="data-card">
       <h2>TRANSPORT, VENUE & WEATHER</h2>
-      <p style="font-family:'Fira Code'; font-size:0.82rem; color: var(--ink-muted);">Two trains, one exam, one venue. Tap any card to add it to Google Calendar.</p>
+      <p style="font-family:'Fira Code'; font-size:0.82rem; color: var(--ink-muted);">Two trains, one exam, one venue. Trains and metro first.</p>
 
       <div class="logistics-box" style="border-left: 4px solid var(--med-alert); background: var(--jaipur-sand); margin-top: 18px;">
         <div class="logistics-header">
@@ -1012,19 +1082,42 @@
       <div class="logistics-box" style="border-left: 4px solid var(--tactical-green); margin-top: 18px;">
         <div class="logistics-header">
           <span style="font-size:1.6rem;">🚇</span>
-          <h3>EXAM → MEWALA MAHARAJ PUR → HOME → NDLS</h3>
+          <h3>EXAM → RAJA NAHAR SINGH → HOME → NDLS</h3>
         </div>
-        <p><strong>From the centre:</strong> auto or e-rickshaw to Mewala Maharajpur (Violet Line). About 15–20 minutes.</p>
-        <p><strong>Stop 1 — Home:</strong> Sabzaar Apartments, Sector 45, Faridabad. Pick up the remaining items, change, eat something.</p>
-        <p><strong>Snack window:</strong> 20–30 minutes near Sector 45 before heading back into the metro. Nothing heavy before a train.</p>
-        <p><strong>Then:</strong> Mewala Maharajpur → Violet Line toward Kashmere Gate → change to Yellow Line toward Samaypur Badli → New Delhi.</p>
-        <p><strong>Total metro:</strong> ~65–80 minutes. Budget ₹60–80.</p>
-        <p><strong>Plan:</strong> exam ends 13:00 → home by ~14:00 → pickup + snack by ~15:30 → NDLS by ~16:45–17:15. Train is 19:55, so roughly three hours of buffer.</p>
-        <p style="font-size:0.85rem; color:var(--ink-muted);">Flexible by design — shift any leg if the exam runs late or the snack turns into a meal. No Vaishali leg on this run.</p>
+        <div class="route-steps">
+          <div class="route-step"><span class="rs-num">1</span><div class="rs-body"><strong>Exam ends 13:00</strong><span>Auto to Raja Nahar Singh (Violet Line). 20–25 min · ₹100–150.</span></div></div>
+          <div class="route-step"><span class="rs-num">2</span><div class="rs-body"><strong>Raja Nahar Singh → Mewala Maharajpur</strong><span>Violet Line toward Kashmere Gate. 8 stops · ~16–18 min · ₹30–40.</span></div></div>
+          <div class="route-step"><span class="rs-num">3</span><div class="rs-body"><strong>Mewala Maharajpur → Sabzaar Apartments</strong><span>Rapido to Sector 45. 8–10 min · ₹60–90.</span></div></div>
+          <div class="route-step"><span class="rs-num">4</span><div class="rs-body"><strong>Home pickup + snack</strong><span>Change, collect the rest, eat light. Leave by ~15:15.</span></div></div>
+          <div class="route-step"><span class="rs-num">5</span><div class="rs-body"><strong>Sabzaar → NDLS</strong><span>Rapido to Mewala Maharajpur → Violet to Kashmere Gate → Yellow to New Delhi. ~65–80 min · ₹60–80.</span></div></div>
+        </div>
+        <p><strong>Buffer:</strong> NDLS by ~16:45–17:15. Train is 19:55.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Smt+Sushma+Swaraj+Government+College+Sector+2+Faridabad&amp;destination=Sabzaar+Apartments+Sector+45+Faridabad&amp;travelmode=transit" target="_blank" rel="noopener">CENTRE → HOME</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Smt+Sushma+Swaraj+Government+College+Sector+2+Faridabad&amp;destination=Raja+Nahar+Singh+Metro+Station+Faridabad&amp;travelmode=driving" target="_blank" rel="noopener">CENTRE → METRO</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Raja+Nahar+Singh+Metro+Station+Faridabad&amp;destination=Sabzaar+Apartments+Sector+45+Faridabad&amp;travelmode=transit" target="_blank" rel="noopener">METRO → HOME</a>
           <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Sabzaar+Apartments+Sector+45+Faridabad&amp;destination=New+Delhi+Railway+Station&amp;travelmode=transit" target="_blank" rel="noopener">HOME → NDLS</a>
         </div>
+      </div>
+
+      <div class="logistics-box" style="margin-top:20px;">
+        <div class="logistics-header">
+          <span style="font-size:1.6rem;">🟣</span>
+          <h3>DMRC METRO ROUTES</h3>
+        </div>
+        <div class="metro-row">
+          <span class="line-badge violet">VIOLET</span>
+          <div><strong>Raja Nahar Singh → Mewala Maharajpur</strong><span>Toward Kashmere Gate · 8 stops · ~16–18 min · ₹30–40</span></div>
+        </div>
+        <div class="metro-row">
+          <span class="line-badge violet">VIOLET</span>
+          <div><strong>Mewala Maharajpur → Kashmere Gate</strong><span>Toward Kashmere Gate · ~50–55 min</span></div>
+        </div>
+        <div class="metro-row">
+          <span class="line-badge yellow">YELLOW</span>
+          <div><strong>Kashmere Gate → New Delhi</strong><span>Change at Kashmere Gate · 1 stop · ~4 min</span></div>
+        </div>
+        <p><strong>Full fare:</strong> ₹60–70 to NDLS. Metro runs ~05:30–23:00; check the DMRC app for live fares and delays. Rapido legs are outside DMRC.</p>
+        <a href="https://www.delhimetrorail.com/" target="_blank" rel="noopener">DMRC OFFICIAL SITE</a>
       </div>
 
       <div class="grid-2col" style="margin-top: 20px;">
@@ -1041,6 +1134,7 @@
           <p><strong>PNR:</strong> 2747679333</p>
           <p><strong>Coach / Seats:</strong> B4 / 15 &amp; 16</p>
           <p><strong>Passengers:</strong> Tejasv Sopory + Navneet Sopory</p>
+          <p><strong>Meals:</strong> Dinner included (Rajdhani catering), served ~21:00–22:00. Pick veg/non-veg at booking.</p>
           <p><strong>Check PNR:</strong> <a href="https://www.confirmtkt.com/pnr-status/2747679333" target="_blank" rel="noopener">confirmtkt.com/pnr-status/2747679333</a></p>
           <p><strong>Live train:</strong> <a href="https://www.confirmtkt.com/train-running-status/12958" target="_blank" rel="noopener">12958 running status</a> · <a href="https://enquiry.indianrail.gov.in/ntes/" target="_blank" rel="noopener">NTES</a></p>
           <button class="btn btn-orange" style="margin-top:10px; font-size:0.85rem; padding:10px 14px;" onclick="addEventToCalendar('Train 12958 — Delhi to Jaipur','20261226T142500Z','20261226T181500Z','Train 12958 Swaran J Rajdhani. NDLS 19:55 → JP 23:45. PNR 2747679333. Coach B4, seats 15 & 16.','New Delhi Railway Station (NDLS)')">ADD TO CALENDAR</button>
@@ -1059,10 +1153,21 @@
           <p><strong>PNR:</strong> 2100546421</p>
           <p><strong>Coach / Seats:</strong> C6 / 90 &amp; 89</p>
           <p><strong>Passengers:</strong> Tejasv Sopory + Navneet Sopory</p>
+          <p><strong>Meals:</strong> No pantry; food not included. Pre-order IRCTC e-catering or carry breakfast. If catering was opted at booking, breakfast is served at the seat.</p>
           <p><strong>Check PNR:</strong> <a href="https://www.confirmtkt.com/pnr-status/2100546421" target="_blank" rel="noopener">confirmtkt.com/pnr-status/2100546421</a></p>
           <p><strong>Live train:</strong> <a href="https://www.confirmtkt.com/train-running-status/12985" target="_blank" rel="noopener">12985 running status</a> · <a href="https://enquiry.indianrail.gov.in/ntes/" target="_blank" rel="noopener">NTES</a></p>
           <button class="btn btn-orange" style="margin-top:10px; font-size:0.85rem; padding:10px 14px;" onclick="addEventToCalendar('Train 12985 — Jaipur to Delhi','20261230T001500Z','20261230T045500Z','Train 12985 Double Decker. JP 05:45 → DEE 10:25. PNR 2100546421. Coach C6, seats 90 & 89.','Jaipur Railway Station (JP)')">ADD TO CALENDAR</button>
         </div>
+      </div>
+
+      <div class="logistics-box" style="margin-top:20px; border-left: 4px solid var(--gold);">
+        <div class="logistics-header">
+          <span style="font-size:1.6rem;">🍽️</span>
+          <h3>ONBOARD MEALS</h3>
+        </div>
+        <p><strong>26 Dec — 12958 Rajdhani:</strong> dinner included in the fare, served after departure (~21:00–22:00).</p>
+        <p><strong>30 Dec — 12985 Double Decker:</strong> no pantry car, food not included. Pre-order e-catering or carry breakfast; chai/coffee vendors board at stops.</p>
+        <p style="font-size:0.85rem; color:var(--ink-muted);">Carry a refillable bottle and a couple of protein bars for the gaps.</p>
       </div>
 
       <div class="logistics-box" style="margin-top:20px;">
@@ -1073,7 +1178,7 @@
         <p><strong>Address:</strong> Lohagarh Fort Resort &amp; Spa, Tonk Road, Jaipur, Rajasthan</p>
         <p><strong>Events:</strong> Haldi + Sangeet (27 Dec) • Shaadi + After Party (28 Dec)</p>
         <p><strong>Maps:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Lohagarh+Fort+Jaipur" target="_blank" rel="noopener">Open in Google Maps</a></p>
-        <p style="font-size:0.85rem; color: var(--ink-muted);">Confirm the gate, parking and whether the stay is on-property. If a shuttle is provided, use it — the fort is off Tonk Road and cabs can be sparse late at night.</p>
+        <p style="font-size:0.85rem; color: var(--ink-muted);">Confirm the gate and whether the stay is on-property. Use the shuttle if there is one — cabs are sparse late at night.</p>
       </div>
 
       <div class="logistics-box">
@@ -1082,7 +1187,7 @@
           <h3>LODGING — TBD</h3>
         </div>
         <p><strong>Status:</strong> To be confirmed.</p>
-        <p style="font-size:0.85rem; color: var(--ink-muted);">Add the hotel/property name, check-in/out times and booking ref here once confirmed. If staying at Lohagarh Fort itself, note the check-in desk and checkout time.</p>
+        <p style="font-size:0.85rem; color: var(--ink-muted);">Add hotel name, check-in/out and booking ref once confirmed.</p>
       </div>
 
       <div class="logistics-box">
@@ -1100,7 +1205,7 @@
           <span style="font-size: 1.6rem;">☀️</span>
           <h3>WEATHER BRIEFING: JAIPUR, LATE DECEMBER</h3>
         </div>
-        <p style="margin-bottom: 10px;">Cold mornings and nights, pleasant afternoons. Expect roughly <strong>8–11°C at night</strong> and <strong>22–24°C by day</strong> — pack layers and a jacket for the evening functions. Live conditions load automatically below; tap any card for the full AccuWeather page.</p>
+        <p style="margin-bottom: 10px;">Cold nights, pleasant days. <strong>8–11°C at night</strong>, <strong>22–24°C</strong> by day. Pack a jacket for the evening functions.</p>
 
         <div class="live-wx" id="live-wx">
           <div class="live-wx-head"><span class="live-dot"></span> LIVE NOW <span id="live-wx-updated">· fetching…</span></div>
@@ -1184,7 +1289,7 @@
           </a>
         </div>
 
-        <p style="font-size: 0.82rem; color: var(--ink-muted); margin-top: 14px;">Late-December Jaipur is dry and cool, not monsoon — the numbers above are a working seasonal estimate. Re-check the live AccuWeather cards 1–2 days before travel. A light jacket is non-negotiable for the Sangeet and After Party.</p>
+        <p style="font-size: 0.82rem; color: var(--ink-muted); margin-top: 14px;">Seasonal estimate. Re-check live cards 1–2 days before travel. A light jacket is non-negotiable.</p>
       </div>
     </div>
   </div>
@@ -1212,8 +1317,8 @@
             <span style="font-size: 1.4rem;">💰</span>
             <h3>MAIN BUDGET</h3>
           </div>
-          <p style="font-family:'Oswald',sans-serif; font-size: 2rem; margin: 6px 0;">₹ —</p>
-          <p style="font-size: 0.85rem; color: var(--ink-muted);">Travel, food, local transport and incidentals.</p>
+          <input type="number" id="budget-main" placeholder="0" oninput="updateBudget()" aria-label="Main budget in rupees" style="font-family:'Oswald',sans-serif; font-size:1.8rem; margin:6px 0; width:100%; padding:6px 8px; border:2px solid var(--ink-main); box-sizing:border-box;">
+          <p style="font-size: 0.85rem; color: var(--ink-muted);">Travel, food, local transport and incidentals. Tap to set.</p>
         </div>
 
         <div class="logistics-box" style="border-left: 4px solid var(--med-alert);">
@@ -1266,16 +1371,38 @@
       </div>
 
       <div style="border-top: 2px dashed #ccc; padding-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <div style="font-family:'Fira Code',monospace; font-size:0.95rem; font-weight:bold; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div style="font-family:'Fira Code',monospace; font-size:0.95rem; font-weight:bold;">
           LOGGED: <span id="expense-total">₹0</span>
-          <span style="color: var(--ink-muted); font-weight:normal;">/ ₹</span>
-          <input type="number" id="expense-cap" value="0" oninput="renderExpenseLog()" style="width:80px; padding:4px 6px; border:2px solid var(--ink-main); font-family:'Fira Code',monospace; font-size:0.9rem;">
-          <span style="color: var(--ink-muted); font-weight:normal;">budget</span>
+          <span style="color: var(--ink-muted); font-weight:normal;">/ <span id="expense-budget-label">₹ —</span> budget</span>
         </div>
         <div style="flex: 1 1 200px; background:#dcdcdc; height:14px; border:2px solid var(--ink-main); position:relative; min-width:150px;">
           <div id="expense-bar" style="background: var(--tactical-green); height:100%; width:0%; transition: width 0.3s ease;"></div>
         </div>
       </div>
+    </div>
+
+    <div class="data-card">
+      <h2>SPENDING HEALTH</h2>
+      <div class="stat-grid">
+        <div class="stat-block"><span>Spent</span><strong id="stat-spent">₹0</strong></div>
+        <div class="stat-block"><span>Left</span><strong id="stat-left">₹ —</strong></div>
+        <div class="stat-block"><span>Used</span><strong id="stat-used">—</strong></div>
+        <div class="stat-block"><span>Per trip day left</span><strong id="stat-perday">₹ —</strong></div>
+      </div>
+      <div class="health-meter"><div id="health-fill"></div></div>
+      <p class="health-verdict" id="health-verdict">Set a main budget above to see where you stand.</p>
+    </div>
+
+    <div class="data-card">
+      <h2>SHOULD I BUY IT?</h2>
+      <p style="font-family:'Fira Code',monospace; font-size:0.82rem; color:var(--ink-muted);">Enter the price and how many times you'll actually use it. The math gives a verdict.</p>
+      <div class="buy-grid">
+        <label>Item <input type="text" id="buy-name" placeholder="e.g. Wedding shoes"></label>
+        <label>Price ₹ <input type="number" id="buy-price" placeholder="0" onkeydown="if(event.key==='Enter') checkPurchase()"></label>
+        <label>Times used <input type="number" id="buy-uses" value="10" min="1" onkeydown="if(event.key==='Enter') checkPurchase()"></label>
+        <button class="btn btn-orange" type="button" onclick="checkPurchase()">CHECK</button>
+      </div>
+      <div class="buy-result" id="buy-result"></div>
     </div>
     </div>
   </div>
@@ -1319,7 +1446,14 @@
 
     let expenseLog = [];
     try { expenseLog = JSON.parse(localStorage.getItem('jaipur-expenses-v1')) || []; } catch (e) { expenseLog = []; }
+    const budgetInput = document.getElementById('budget-main');
+    budgetInput.value = localStorage.getItem('jaipur-budget-main') || '';
     function saveExpenses() { try { localStorage.setItem('jaipur-expenses-v1', JSON.stringify(expenseLog)); } catch (e) {} }
+    function getBudget() { return parseFloat(budgetInput.value) || 0; }
+    function updateBudget() {
+      try { localStorage.setItem('jaipur-budget-main', budgetInput.value); } catch (e) {}
+      renderExpenseLog();
+    }
 
     function addExpense() {
       const nameEl = document.getElementById('exp-name');
@@ -1355,20 +1489,99 @@
       `).join('') : `<p style="font-size:0.85rem; color: var(--ink-muted);">Nothing logged yet.</p>`;
 
       const total = expenseLog.reduce((sum, e) => sum + e.amount, 0);
+      const budget = getBudget();
       document.getElementById('expense-total').textContent = `₹${total.toLocaleString('en-IN')}`;
-      const cap = parseFloat(document.getElementById('expense-cap').value) || 1;
-      const pct = Math.min(100, (total / cap) * 100);
+      document.getElementById('expense-budget-label').textContent = budget ? `₹${budget.toLocaleString('en-IN')}` : '₹ —';
+      const pct = budget > 0 ? Math.min(100, (total / budget) * 100) : 0;
       const bar = document.getElementById('expense-bar');
       bar.style.width = pct + '%';
       bar.style.background = pct >= 100 ? 'var(--med-alert)' : (pct >= 75 ? 'var(--safety-orange)' : 'var(--tactical-green)');
+      renderSpendingHealth();
     }
+
+    function renderSpendingHealth() {
+      const total = expenseLog.reduce((sum, e) => sum + e.amount, 0);
+      const budget = getBudget();
+      const left = budget - total;
+      const pct = budget > 0 ? Math.round((total / budget) * 100) : 0;
+
+      document.getElementById('stat-spent').textContent = `₹${total.toLocaleString('en-IN')}`;
+      document.getElementById('stat-left').textContent = budget ? (left < 0 ? `-₹${Math.abs(left).toLocaleString('en-IN')}` : `₹${left.toLocaleString('en-IN')}`) : '₹ —';
+      document.getElementById('stat-used').textContent = budget ? `${pct}%` : '—';
+
+      const tripStart = new Date('2026-12-26T00:00:00+05:30').getTime();
+      const tripEnd = new Date('2026-12-30T23:59:59+05:30').getTime();
+      const now = Date.now();
+      const days = now < tripStart ? 5 : Math.max(1, Math.ceil((tripEnd - now) / 86400000));
+      document.getElementById('stat-perday').textContent = (budget && left > 0) ? `₹${Math.round(left / days).toLocaleString('en-IN')}` : '—';
+
+      const fill = document.getElementById('health-fill');
+      fill.style.width = Math.min(100, pct) + '%';
+      fill.style.background = pct >= 100 ? 'var(--med-alert)' : (pct >= 75 ? 'var(--safety-orange)' : 'var(--tactical-green)');
+
+      const verdict = document.getElementById('health-verdict');
+      if (!budget) {
+        verdict.textContent = 'Set a main budget to see where you stand.';
+      } else if (left < 0) {
+        verdict.textContent = `Over by ₹${Math.abs(left).toLocaleString('en-IN')}. Stop spending.`;
+      } else if (pct >= 75) {
+        verdict.textContent = `Tight — ${pct}% used. Only essentials from here.`;
+      } else if (total === 0) {
+        verdict.textContent = `Nothing spent yet. ₹${budget.toLocaleString('en-IN')} ready.`;
+      } else {
+        verdict.textContent = `On track — ${pct}% used, ₹${left.toLocaleString('en-IN')} left.`;
+      }
+    }
+
+    function checkPurchase() {
+      const name = document.getElementById('buy-name').value.trim() || 'This';
+      const price = parseFloat(document.getElementById('buy-price').value) || 0;
+      const uses = Math.max(1, parseInt(document.getElementById('buy-uses').value, 10) || 1);
+      const out = document.getElementById('buy-result');
+      if (price <= 0) { out.classList.remove('show'); return; }
+
+      const total = expenseLog.reduce((sum, e) => sum + e.amount, 0);
+      const budget = getBudget();
+      const left = budget - total;
+      const cpu = price / uses;
+      const share = budget > 0 ? (price / Math.max(1, left)) * 100 : 0;
+
+      let verdict, cls, reason;
+      if (!budget) {
+        verdict = 'SET BUDGET FIRST'; cls = 'verdict-think';
+        reason = 'Add a main budget so the check knows what is left.';
+      } else if (price > left) {
+        verdict = 'SKIP'; cls = 'verdict-skip';
+        reason = `₹${price.toLocaleString('en-IN')} is more than the ₹${Math.max(0, left).toLocaleString('en-IN')} left.`;
+      } else if (share > 25) {
+        verdict = 'THINK'; cls = 'verdict-think';
+        reason = `It eats ${share.toFixed(0)}% of what is left.`;
+      } else if (cpu <= 100) {
+        verdict = 'WORTH IT'; cls = 'verdict-worth';
+        reason = `₹${Math.round(cpu).toLocaleString('en-IN')} per use across ${uses} uses.`;
+      } else {
+        verdict = 'THINK'; cls = 'verdict-think';
+        reason = `₹${Math.round(cpu).toLocaleString('en-IN')} per use is high. Will you really use it ${uses} times?`;
+      }
+
+      out.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+          <div><span style="font-family:'Fira Code'; font-size:0.66rem; letter-spacing:1px; color:var(--ink-muted); text-transform:uppercase;">${name}</span>
+            <div class="buy-cpu">₹${Math.round(cpu).toLocaleString('en-IN')} / use</div></div>
+          <span class="verdict ${cls}">${verdict}</span>
+        </div>
+        <p style="font-family:'Fira Code',monospace; font-size:0.8rem; margin:8px 0 0;">${reason}</p>
+      `;
+      out.classList.add('show');
+    }
+
     renderExpenseLog();
   </script>
 
   <div id="panel-itinerary" class="panel">
     <div class="data-card">
       <h2>THE 5-DAY JAIPUR RUN</h2>
-      <p>26–30 December 2026. One exam, two trains, two wedding days, one buffer day. Tap the event cards on Home to push them to Google Calendar.</p>
+      <p>26–30 Dec. One exam, two trains, two wedding days, one buffer day.</p>
       <hr style="border: 1px solid #ccc; margin: 20px 0;">
 
       <div class="itinerary-day">
@@ -1376,41 +1589,43 @@
         <ul>
           <li><strong>9:15 AM:</strong> Reach the exam centre — Smt. Sushma Swaraj Govt. College, Sector 2, Faridabad. Carry the admit card and photo ID.</li>
           <li><strong>10:00 AM – 1:00 PM:</strong> IGNOU TEE, BCOS184 (pen &amp; paper).</li>
-          <li><strong>~1:15 PM:</strong> Exam ends. Auto to Mewala Maharajpur (Violet Line), about 15–20 minutes.</li>
-          <li><strong>~2:15 PM:</strong> Sabzaar Apartments, Sector 45 — home pickup, change, quick snack. Flexible window.</li>
-          <li><strong>~3:30 PM:</strong> Mewala Maharajpur → Kashmere Gate → Yellow Line → New Delhi. About 65–80 minutes.</li>
-          <li><strong>~4:45 PM:</strong> NDLS. Eat, charge the phone, settle in. Train 12958 departs <strong>19:55</strong>.</li>
+          <li><strong>~1:15 PM:</strong> Exam ends. Auto to Raja Nahar Singh (Violet Line), 20–25 min.</li>
+          <li><strong>~1:55 PM:</strong> Violet Line to Mewala Maharajpur, 8 stops, ~16–18 min.</li>
+          <li><strong>~2:15 PM:</strong> Rapido to Sabzaar Apartments, Sector 45, 8–10 min.</li>
+          <li><strong>~2:25 PM:</strong> Home pickup, change, quick snack. Flexible window.</li>
+          <li><strong>~3:30 PM:</strong> Rapido to Mewala Maharajpur → Violet to Kashmere Gate → Yellow to New Delhi. ~65–80 min.</li>
+          <li><strong>~4:45 PM:</strong> NDLS. Charge the phone, settle in. Train 12958 departs <strong>19:55</strong>; dinner is included onboard.</li>
           <li><strong>23:45:</strong> Arrive Jaipur (JP). Cab/shuttle to the stay — pre-booked, ~45–60 min.</li>
-          <li><strong>Night:</strong> Check in, unpack the laptop bag, keep the wedding outfits flat in the suitcase. Sleep.</li>
+          <li><strong>Night:</strong> Check in. Laptop bag out, wedding outfits flat. Sleep.</li>
         </ul>
       </div>
 
       <div class="itinerary-day">
         <h3>DAY 2: HALDI + SANGEET (Sun, 27 Dec)</h3>
         <ul>
-          <li><strong>11:00 AM:</strong> Haldi at Lohagarh Fort. Light colours, comfortable shoes, something you don't mind getting turmeric on.</li>
-          <li><strong>Afternoon:</strong> Back to the stay, shower, eat, nap. The Sangeet is a long night.</li>
-          <li><strong>7:30 PM:</strong> Sangeet at Lohagarh Fort. Festive outfit, jacket for the cold, arrive on time.</li>
-          <li><strong>Late:</strong> Leave when the main performances wind down — don't be the last guest.</li>
+          <li><strong>11:00 AM:</strong> Haldi at Lohagarh Fort. Light colours, comfy shoes.</li>
+          <li><strong>Afternoon:</strong> Back to the stay: shower, eat, nap.</li>
+          <li><strong>7:30 PM:</strong> Sangeet at Lohagarh Fort. Festive outfit, jacket, on time.</li>
+          <li><strong>Late:</strong> Leave when the main performances wind down.</li>
         </ul>
       </div>
 
       <div class="itinerary-day">
         <h3>DAY 3: SHAADI + AFTER PARTY (Mon, 28 Dec)</h3>
         <ul>
-          <li><strong>Afternoon:</strong> Eat properly and hydrate before the wedding. Keep the gift envelope ready.</li>
-          <li><strong>3:00 PM:</strong> Baraat at Lohagarh Fort. Stay at the edges, greet the hosts, don't block the dancers.</li>
-          <li><strong>6:00 PM:</strong> Pheras. Be seated before they start. Phone on silent.</li>
-          <li><strong>7:00 PM onwards:</strong> After Party at the same venue. One or two drinks max, then switch to water.</li>
-          <li><strong>Night:</strong> Say a specific thank-you to the hosts and leave at a reasonable hour.</li>
+          <li><strong>Afternoon:</strong> Eat and hydrate. Gift envelope ready.</li>
+          <li><strong>3:00 PM:</strong> Baraat at Lohagarh Fort. Stay at the edges, greet the hosts.</li>
+          <li><strong>6:00 PM:</strong> Pheras. Seated before they start. Phone silent.</li>
+          <li><strong>7:00 PM onwards:</strong> After Party at the fort. Two drinks max, then water.</li>
+          <li><strong>Night:</strong> Thank the hosts specifically. Leave at a reasonable hour.</li>
         </ul>
       </div>
 
       <div class="itinerary-day">
         <h3>DAY 4: BUFFER + RETURN PREP (Tue, 29 Dec)</h3>
         <ul>
-          <li><strong>Morning:</strong> Slow start. Optional Jaipur walk if you have the energy — otherwise rest.</li>
-          <li><strong>Afternoon:</strong> Pack the suitcase and laptop bag. Charge everything. Lay out the travel outfit.</li>
+          <li><strong>Morning:</strong> Slow start. Optional Jaipur walk, otherwise rest.</li>
+          <li><strong>Afternoon:</strong> Pack both bags. Charge everything. Lay out the travel outfit.</li>
           <li><strong>Evening:</strong> Early dinner, confirm the 04:45 cab, set two alarms. Sleep early.</li>
         </ul>
       </div>
@@ -1418,8 +1633,8 @@
       <div class="itinerary-day">
         <h3>DAY 5: EXTRACTION (Wed, 30 Dec)</h3>
         <ul>
-          <li><strong>~04:45:</strong> Leave the stay for Jaipur Junction. Pre-booked cab — don't gamble on 5 AM availability.</li>
-          <li><strong>05:45:</strong> Train 12985 Double Decker departs Jaipur (JP).</li>
+          <li><strong>~04:45:</strong> Leave for Jaipur Junction. Cab is pre-booked.</li>
+          <li><strong>05:45:</strong> Train 12985 Double Decker departs Jaipur (JP). No pantry — pre-order breakfast or carry it.</li>
           <li><strong>10:25:</strong> Arrive Delhi Sarai Rohilla (DEE). Home.</li>
         </ul>
       </div>
@@ -1429,98 +1644,71 @@
 
   <div id="panel-etiquette" class="panel">
     <div class="data-card" style="background: var(--ink-main); color: var(--surface); border-color: var(--gold);">
-      <h2 style="color: var(--surface);">THE OLD-MONEY NCR WEDDING BRIEF</h2>
-      <p style="font-family: 'Fira Code'; color: rgba(245,245,240,0.75); font-size: 0.95rem;">You're here through family — close enough to relax, not close enough to take liberties. Be warm, be brief, be well turned out. Manners read louder than money at this kind of wedding.</p>
+      <h2 style="color: var(--surface);">WEDDING BRIEF</h2>
+      <p style="font-family: 'Fira Code'; color: rgba(245,245,240,0.75); font-size: 0.95rem;">Hosts treat you like family. Be warm, be useful, be easy to host.</p>
     </div>
 
     <div class="data-card">
-      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">🎩 THE READ</h3>
-      <p>Old-money NCR families, understated luxury, a lot of people who have known each other for decades. Nobody is impressed by flash. They notice <strong>how you carry yourself</strong>: punctuality, a clean outfit, a calm voice, and not overstaying.</p>
-      <p style="margin-top:10px;">You're attending through your father's best friend's wife's side, and the hosts treat you like family. That means you can be relaxed and comfortable — and it also means your conduct reflects on them. Be <strong>respectful, low-maintenance, and easy to host</strong>. Don't try to become the centre of the wedding. Be the guest they're glad they invited.</p>
-    </div>
-
-    <div class="data-card">
-      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">👔 DRESS</h3>
+      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">👔 WHAT TO WEAR</h3>
       <ul class="etiquette-list">
-        <li><strong>Your outfits are already planned</strong> — the job now is execution: ironed, altered, polished shoes, no creases.</li>
-        <li><strong>Err formal.</strong> Old-money crowds rarely underdress for a wedding. A jacket or a well-finished kurta will never be wrong.</li>
-        <li><strong>Muted luxury over loud labels.</strong> No giant logos, no all-white (mourning), no bridal red. Deep greens, navy, ivory, beige and muted gold all work.</li>
-        <li><strong>Cold evenings:</strong> carry a stole or a tailored jacket for the Sangeet and After Party. Jaipur drops to ~9°C after dark.</li>
-        <li><strong>Shoes matter.</strong> Clean, polished, comfortable enough to stand through a baraat.</li>
+        <li><strong>Formal, muted.</strong> Jacket or finished kurta. Navy, forest, ivory, beige. No logos, no white, no bridal red.</li>
+        <li><strong>Shoes + jacket.</strong> Polished and comfortable; carry a stole for the 9°C nights.</li>
+        <li><strong>Outfits are planned.</strong> Iron, alter, lay them out the night before.</li>
       </ul>
     </div>
 
     <div class="data-card">
       <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">🎁 GIFT</h3>
       <ul class="etiquette-list">
-        <li><strong>Cash in a shagun envelope</strong> is the safest, most correct gift. For a family friend, <strong>₹2,100–₹5,100</strong> is a sensible range. Round amounts in 1s, 11s or 21s are traditional.</li>
-        <li><strong>Hand it to the host or the designated gift table</strong> — not to the bride or groom in the middle of the ceremony. A simple "Congratulations, this is for the couple" is enough.</li>
-        <li><strong>Don't announce the amount</strong> and don't ask what others are giving.</li>
-        <li>A small wrapped gift is optional; cash is safer unless you know their taste. Avoid alcohol unless you know they drink.</li>
-        <li>Carry the envelope <strong>separate from daily cash</strong> so you're not digging through notes at the venue.</li>
+        <li><strong>Cash in a shagun envelope.</strong> ₹2,100–₹5,100. Amounts ending in 1 or 11 are traditional.</li>
+        <li><strong>Hand it to the host or gift table</strong> — not the couple mid-ceremony. Keep it separate from daily cash.</li>
+        <li><strong>Don't announce it</strong> or ask what others gave.</li>
       </ul>
     </div>
 
     <div class="data-card">
-      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">⏱️ TIMING &amp; PRESENCE</h3>
+      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">⏱️ WHEN TO SHOW UP</h3>
       <ul class="etiquette-list">
-        <li><strong>Haldi:</strong> arrive 10–15 minutes early, greet the hosts, stay through the main photo moment, then slip out when it winds down. It's a daytime function — don't treat it like a night out.</li>
-        <li><strong>Sangeet:</strong> arrive on time. Sit where the ushers point you. Don't block the stage or the photographer. Clap for every performance.</li>
-        <li><strong>Wedding:</strong> be seated <em>before</em> the pheras start. The baraat is loud and crowded — stay at the edges, greet people, don't push in.</li>
-        <li><strong>After Party:</strong> go, be pleasant, but leave at a reasonable hour. The hosts are exhausted; don't be the last guest standing.</li>
-        <li><strong>Phone:</strong> silent during the ceremony. Don't take calls at the table. Ask before posting anyone's face on social media.</li>
+        <li><strong>Haldi 11:00</strong> — arrive 10 minutes early. Light colours. Leave when it winds down.</li>
+        <li><strong>Sangeet 19:30</strong> — on time. Sit where ushers point. Clap for everyone.</li>
+        <li><strong>Shaadi 15:00 baraat / 18:00 pheras</strong> — stay at the edge of the baraat; be seated before pheras; phone silent.</li>
+        <li><strong>After Party 19:00</strong> — go, stay pleasant, leave before the last round.</li>
       </ul>
     </div>
 
     <div class="data-card">
-      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">💬 CONVERSATION</h3>
+      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">💬 HOW TO TALK</h3>
       <ul class="etiquette-list">
-        <li><strong>Safe topics:</strong> the venue, the food, the couple, Delhi/Jaipur, travel, cricket, films, good coffee.</li>
-        <li><strong>Avoid:</strong> politics, religion, property prices, how much the wedding cost, and unsolicited career advice.</li>
-        <li><strong>If asked about work:</strong> one clear line, then turn it back — "I work in X. What about you?" People remember how you made them feel, not your job title.</li>
-        <li><strong>Compliment specifically:</strong> "The fort looks incredible at night" beats "great wedding".</li>
-        <li><strong>Alcohol:</strong> one or two, slowly, with food and water. Never drunk at an old-money wedding. Holding a glass is enough.</li>
-        <li><strong>Don't corner the couple.</strong> A short, warm greeting and a photo is plenty. They have 300 other people to get to.</li>
+        <li><strong>Safe:</strong> the couple, the fort, food, Delhi/Jaipur, travel, cricket, films, coffee.</li>
+        <li><strong>Avoid:</strong> politics, religion, property, wedding cost, career advice.</li>
+        <li><strong>Work question:</strong> one line, then "What about you?"</li>
+        <li><strong>Alcohol:</strong> one or two, with food and water. Holding a glass is enough.</li>
+        <li><strong>Don't corner the couple.</strong> Short greeting + photo, then let them go.</li>
       </ul>
     </div>
 
     <div class="data-card">
-      <h3 style="color: var(--safety-orange); font-size: 1.4rem; margin-bottom: 12px;">🚪 ARRIVAL &amp; EXIT</h3>
+      <h3 style="color: var(--safety-orange); font-size: 1.4rem; margin-bottom: 12px;">🚪 ARRIVE + LEAVE</h3>
       <ul class="etiquette-list">
-        <li><strong>Arrive:</strong> greet the hosts first, then find your seat. Don't wander into rooms that aren't open to guests.</li>
-        <li><strong>Exit:</strong> thank the hosts with something specific — "The Sangeet was beautifully done, thank you for having me." Then leave.</li>
-        <li><strong>Next day:</strong> a short message is enough. "Lovely to see you last night — the wedding was beautiful. Congratulations to the family."</li>
-        <li><strong>Since you're family-adjacent:</strong> don't ask for favours, don't assume access to private moments, and don't overstay. Being easy to host is the whole game.</li>
+        <li><strong>Arrive:</strong> greet the hosts first. Stay in guest areas.</li>
+        <li><strong>Leave:</strong> thank them specifically — "The Sangeet was beautiful, thank you for having me."</li>
+        <li><strong>Next day:</strong> one short message. No essay.</li>
+        <li><strong>Family-adjacent:</strong> no favours, no private rooms, no overstaying.</li>
       </ul>
     </div>
 
-    <div class="data-card">
-      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">🗣️ POCKET SCRIPT</h3>
-      <div class="script-box">
-        <p><strong>On arrival:</strong> "Thank you for having me — the fort looks incredible."</p>
-        <p style="margin-top:10px;"><strong>To the couple:</strong> "Congratulations. You both look wonderful — wishing you a very happy life together."</p>
-        <p style="margin-top:10px;"><strong>To a stranger:</strong> "How do you know the family?" — then listen.</p>
-        <p style="margin-top:10px;"><strong>On leaving:</strong> "Beautiful evening. Thank you again — I'll let you get back to your guests."</p>
-      </div>
-    </div>
     <div class="data-card personal-card">
-      <h3 style="font-size: 1.4rem; margin-bottom: 12px;">💛 PERSONAL — 21, SINGLE, OLD-SCHOOL</h3>
-      <p>You're 21, single, and the hosts are like family. Meeting someone good is completely fair game — the only rule is that you do it like yourself: warm, direct, no games.</p>
-      <p>Old-school isn't a disadvantage here. It means you say what you mean, you don't run hot-and-cold, and you treat people like people. At a wedding that reads as confidence.</p>
+      <h3 style="font-size: 1.4rem; margin-bottom: 12px;">💛 IF YOU MEET SOMEONE</h3>
+      <p>You're 21, single, and the hosts are like family. Be direct, be decent, no games.</p>
       <ul class="etiquette-list">
-        <li><strong>Start with a real conversation.</strong> Ask how she knows the couple, what she does, what she's drinking. Flirting begins with attention, not a line.</li>
-        <li><strong>Compliment something she chose.</strong> "That colour looks great on you" or "you have a great laugh" lands better than a generic "you're beautiful" — it shows you actually noticed.</li>
-        <li><strong>Tease lightly, only if it's returned.</strong> Playful, never mean. If she gives it back, keep going. If she doesn't, drop it.</li>
-        <li><strong>Ask her to dance at the Sangeet.</strong> Low-pressure and easy to answer either way. "Want to dance?" is a complete sentence.</li>
-        <li><strong>Offer, don't hover.</strong> "Can I get you a drink?" is manners. Circling someone waiting for an opening is not.</li>
-        <li><strong>Say it plainly at the end of the night.</strong> "I've really enjoyed talking to you — can I get your number?" No three-day rule, no manufactured mystery.</li>
-        <li><strong>Message the next day.</strong> One short, specific message. If she doesn't reply, that's the answer.</li>
-        <li><strong>Take the no with grace.</strong> Smile, say "no worries, it was great meeting you", and actually move on. No sulking, no asking a cousin to put in a word.</li>
-        <li><strong>One person at a time.</strong> Don't work the room. It's a small wedding and everyone talks.</li>
-        <li><strong>Keep it classy in front of the family.</strong> The hosts are like family to you — don't put them in a position where they have to explain your behaviour.</li>
-        <li><strong>Stay sober enough to be yourself.</strong> Old-school means you remember the conversation, and so does she.</li>
+        <li><strong>Open with attention.</strong> "How do you know the couple?" Then listen.</li>
+        <li><strong>Compliment a choice</strong> — her colour, her laugh — not a generic line.</li>
+        <li><strong>Tease only if she teases back.</strong> Drop it the moment she doesn't.</li>
+        <li><strong>Ask her to dance.</strong> "Want to dance?" is enough.</li>
+        <li><strong>Say it plainly.</strong> "I've enjoyed talking to you — can I get your number?"</li>
+        <li><strong>Take the no.</strong> Smile, move on, don't send a cousin.</li>
+        <li><strong>One person, not the room.</strong> Family weddings talk.</li>
       </ul>
-      <p style="margin-top:10px; font-size:0.9rem; color:var(--ink-muted);">The goal: meet someone genuinely, be clear about it, and leave with your dignity and her comfort intact. If nothing happens, you still had a great wedding.</p>
     </div>
   </div>
 
@@ -1931,10 +2119,10 @@
   // PRODUCT DATABASE
   const dataSuitcase = [
     {
-      id: "suit-1", title: "Suitcase", spec: "Main Luggage — model, size & images coming soon",
+      id: "suit-1", title: "Suitcase", spec: "Main Luggage",
       images: [],
-      desc: "Your main checked luggage for the Jaipur run. The model, size and images will be added as soon as they're confirmed. Until then, use this as the checklist anchor for everything that stays at the stay.",
-      details: "Role: Main luggage | Stays: At the stay, not at the events | Status: Details pending",
+      desc: "Main checked luggage. Stays at the stay; the laptop bag is the daily carry.",
+      details: "Role: Main luggage | Stays: At the stay | Not carried to events",
       buyLinks: []
     },
     {
@@ -1962,10 +2150,10 @@
       buyLinks: []
     },
     {
-      id: "suit-5", title: "Toiletry Kit", spec: "Pouch + 7 Contents", kit: true,
+      id: "suit-5", title: "Toiletry Kit", spec: "Pouch + contents below", kit: true,
       images: [],
       desc: "Your toiletry pouch with everything below inside it. Liquids double-bagged, wet items separated from dry. One grab-and-go unit at the top of the suitcase.",
-      details: "Role: Toiletry organisation | Contents: 7 items | Keep: Leak-proof, upright",
+      details: "Role: Toiletry organisation | Keep: Leak-proof, upright",
       buyLinks: [],
       children: [
         {
@@ -2074,10 +2262,10 @@
       buyLinks: []
     },
     {
-      id: "lap-5", title: "Tech Pouch", spec: "Audio + Cable Organiser — 6 Contents", kit: true,
+      id: "lap-5", title: "Tech Pouch", spec: "Audio + Cable Organiser", kit: true,
       images: [],
       desc: "One grab gets the whole audio and charging kit on the train: IEMs, DAP, DAC, BT amp, charger and cables. Everything tech except the starred daily items lives here.",
-      details: "Role: Tech organisation | Contents: 6 items | Grab-and-go",
+      details: "Role: Tech organisation | Grab-and-go",
       buyLinks: [],
       children: [
         {
@@ -2249,20 +2437,17 @@
     const editing = !!editMode[bag];
 
     items.forEach(item => {
-      const dbKey = `chk-${item.id}`;
-      const isChecked = localStorage.getItem(dbKey) === 'true';
-
+      const isKit = !!(item.children && item.children.length);
+      const isChecked = localStorage.getItem(`chk-${item.id}`) === 'true';
       const priorityClass = item.priority ? 'priority-item' : '';
       const favClass = item.freq ? 'fav-item' : '';
       const wrapper = document.createElement('div');
-      wrapper.className = `arsenal-item packable ${isChecked ? 'checked' : ''} ${priorityClass} ${favClass}`;
+      wrapper.className = `arsenal-item ${isKit ? 'kit-item' : 'packable'} ${!isKit && isChecked ? 'checked' : ''} ${priorityClass} ${favClass}`;
       wrapper.id = `wrap-${item.id}`;
 
       let imagesHTML = '';
       if (item.images && item.images.length > 0) {
         imagesHTML = `<div class="arsenal-images">${item.images.map(src => `<img src="${src}" alt="${item.title}">`).join('')}</div>`;
-      } else {
-        imagesHTML = `<div style="display:none;"></div>`;
       }
 
       let buyButtonHTML = '';
@@ -2272,19 +2457,19 @@
           `</div>`;
       }
 
-      const childrenHTML = (item.children && item.children.length) ? `
+      const childrenHTML = isKit ? `
         <div class="sub-items">
-          <div class="sub-items-label">${item.children.length} ${item.kit ? 'inside this kit' : 'sub-items'} — tap to pack each</div>
           ${item.children.map(ch => {
             const childKey = `chk-${ch.id}`;
             const childChecked = localStorage.getItem(childKey) === 'true';
             const thumb = (ch.images && ch.images[0])
               ? `<img class="sub-thumb" src="${ch.images[0]}" alt="">`
               : `<span class="sub-thumb-empty">•</span>`;
-            return `<div class="sub-item packable ${childChecked ? 'checked' : ''}" id="wrap-${ch.id}">
-              <input type="checkbox" class="custom-checkbox sub-checkbox" id="${childKey}" ${childChecked ? 'checked' : ''} onclick="handleCheck('${ch.id}', '${childKey}', event, '${bag}')">
+            const childClass = ch.freq ? 'fav-child' : (ch.priority ? 'priority-child' : '');
+            return `<div class="sub-item packable ${childChecked ? 'checked' : ''} ${childClass}" id="wrap-${ch.id}" onclick="togglePack('${ch.id}', '${bag}', event)">
               ${thumb}
               <div class="sub-titles"><span class="sub-title">${ch.title}</span><span class="sub-spec">${ch.spec || ''}</span></div>
+              <span class="sub-state">✓</span>
               ${editing ? `<button class="mini-btn sub-edit" type="button" onclick="openItemForm('${bag}', '${ch.id}', event)">✎</button>` : ''}
             </div>`;
           }).join('')}
@@ -2295,14 +2480,18 @@
         <button class="mini-btn" type="button" onclick="openItemForm('${bag}', null, event, '${item.id}')">＋ ADD INSIDE</button>
       </div>` : '';
 
+      const rightMeta = isKit
+        ? `<span class="kit-chip">${item.children.length} inside</span>`
+        : `<span class="packed-tag">PACKED ✓</span>`;
+
       wrapper.innerHTML = `
-        <div class="arsenal-header" onclick="toggleCard('${item.id}', event)">
-          <input type="checkbox" class="custom-checkbox" id="${dbKey}" ${isChecked ? 'checked' : ''} onclick="handleCheck('${item.id}', '${dbKey}', event, '${bag}')">
+        <div class="arsenal-header" role="button" tabindex="0" onclick="onItemTap('${item.id}', '${bag}', event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();onItemTap('${item.id}','${bag}',event);}">
           <div class="header-titles">
             <span class="title">${item.title}</span>
             <span class="spec">${item.spec}</span>
           </div>
-          <span class="expand-icon">+</span>
+          ${rightMeta}
+          <button class="expand-btn" type="button" aria-label="Open details" onclick="toggleCard('${item.id}', event)">+</button>
         </div>
         ${editRow}
         <div class="arsenal-body">
@@ -2338,28 +2527,32 @@
     if (wrap) wrap.classList.toggle('done', items.length > 0 && checked.length === items.length);
   }
 
+  function onItemTap(id, bag, event) {
+    if (event.target.closest('button')) return;
+    const wrapper = document.getElementById(`wrap-${id}`);
+    if (!wrapper) return;
+    if (wrapper.classList.contains('kit-item')) {
+      toggleCard(id, event);
+    } else {
+      togglePack(id, bag, event);
+    }
+  }
+
   function toggleCard(id, event) {
-    if (event.target.type === 'checkbox' || event.target.closest('button')) return;
+    if (event) event.stopPropagation();
     const wrapper = document.getElementById(`wrap-${id}`);
     if (!wrapper) return;
     wrapper.classList.toggle('open');
-    const icon = wrapper.querySelector('.expand-icon');
-    if (icon) icon.textContent = wrapper.classList.contains('open') ? '✕' : '+';
   }
 
-  function handleCheck(id, dbKey, event, bag) {
-    event.stopPropagation();
-    const isChecked = event.target.checked;
-    localStorage.setItem(dbKey, isChecked);
+  function togglePack(id, bag, event) {
+    if (event) event.stopPropagation();
+    if (event && event.target.closest('button')) return;
+    const key = `chk-${id}`;
+    const next = localStorage.getItem(key) !== 'true';
+    localStorage.setItem(key, next);
     const wrapper = document.getElementById(`wrap-${id}`);
-    if (wrapper) {
-      wrapper.classList.toggle('checked', isChecked);
-      if (isChecked) {
-        wrapper.classList.remove('open');
-        const icon = wrapper.querySelector('.expand-icon');
-        if (icon) icon.textContent = '+';
-      }
-    }
+    if (wrapper) wrapper.classList.toggle('checked', next);
     updateBagProgress(bag === 'suitcase' ? 'arsenal-suitcase' : 'arsenal-laptop');
   }
 
@@ -2455,7 +2648,7 @@
 
   function deleteItemForm() {
     if (!formCtx || !formCtx.itemId) return;
-    if (!confirm('Delete this item? Its packed checkbox will also be cleared.')) return;
+    if (!confirm('Delete this item? Its packed state will also be cleared.')) return;
     const id = formCtx.itemId;
     const bag = formCtx.bag;
     delete itemStore.edits[id];
@@ -2473,7 +2666,7 @@
   }
 
   function resetItemEdits() {
-    if (!confirm('Reset every item edit, added item and deletion? Packed checkboxes stay as they are.')) return;
+    if (!confirm('Reset every item edit, added item and deletion? Packed states stay as they are.')) return;
     itemStore = emptyItemStore();
     saveItemStore();
     renderBag('suitcase');
@@ -2532,7 +2725,7 @@
   }
 
   function resetChecklists() {
-    if (!confirm('Clear every packing checkbox? Notes and expenses are kept.')) return;
+    if (!confirm('Clear every packed item? Notes and expenses are kept.')) return;
     Object.keys(localStorage).filter(k => k.startsWith('chk-')).forEach(k => localStorage.removeItem(k));
     location.reload();
   }
