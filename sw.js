@@ -1,6 +1,6 @@
 /* Jaipur Deployment — offline shell.
    Network-first for pages, stale-while-revalidate for static assets. */
-const CACHE = 'jaipur-deployment-v1';
+const CACHE = 'jaipur-deployment-v2';
 const CORE = [
   './',
   './index.html',
