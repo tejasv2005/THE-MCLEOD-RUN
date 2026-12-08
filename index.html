@@ -261,10 +261,11 @@
   .lw-cond { font-family: 'Fira Code', monospace; font-size: 0.62rem; color: var(--gold-light); line-height: 1.35; }
 
   /* BAG PROGRESS */
-  .bag-progress { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--ink-muted); }
-  .bp-track { flex: 1; height: 10px; background: rgba(0,0,0,0.1); border: 2px solid var(--ink-main); position: relative; }
-  .bp-fill { height: 100%; width: 0%; background: var(--jaipur-pink); transition: width 0.35s var(--lux-ease); }
+  .bag-progress { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--ink-muted); }
+  .bp-track { flex: 1; height: 18px; background: repeating-linear-gradient(45deg, rgba(0,0,0,0.07) 0 5px, rgba(0,0,0,0.02) 5px 10px); border: 2px solid var(--ink-main); position: relative; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.8); overflow: hidden; }
+  .bp-fill { height: 100%; width: 0%; background: var(--jaipur-pink); transition: width 0.35s var(--lux-ease); box-shadow: inset 0 -4px 0 rgba(0,0,0,0.14); }
   .bag-progress.done .bp-fill { background: var(--tactical-green); }
+  .bp-pct { min-width: 34px; text-align: right; font-weight: 700; color: var(--ink-main); }
 
   /* DATA TOOLS */
   .data-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
@@ -940,7 +941,7 @@
       <button class="bag-tool-btn" type="button" id="add-item-suitcase" onclick="openItemForm('suitcase')" style="display:none;">＋ ADD ITEM</button>
       <button class="bag-tool-btn danger" type="button" id="reset-items-suitcase" onclick="resetItemEdits()" style="display:none;">RESET EDITS</button>
     </div>
-    <div class="bag-progress" id="progress-suitcase"><span id="progress-suitcase-label">0 / 0 packed</span><div class="bp-track"><div class="bp-fill" id="progress-suitcase-fill"></div></div></div>
+    <div class="bag-progress" id="progress-suitcase"><span id="progress-suitcase-label">0 / 0 packed</span><div class="bp-track"><div class="bp-fill" id="progress-suitcase-fill"></div></div><span class="bp-pct" id="progress-suitcase-pct">0%</span></div>
     <div id="arsenal-suitcase"></div>
   </div>
 
@@ -982,7 +983,7 @@
       <button class="bag-tool-btn" type="button" id="add-item-laptop" onclick="openItemForm('laptop')" style="display:none;">＋ ADD ITEM</button>
       <button class="bag-tool-btn danger" type="button" id="reset-items-laptop" onclick="resetItemEdits()" style="display:none;">RESET EDITS</button>
     </div>
-    <div class="bag-progress" id="progress-laptop"><span id="progress-laptop-label">0 / 0 packed</span><div class="bp-track"><div class="bp-fill" id="progress-laptop-fill"></div></div></div>
+    <div class="bag-progress" id="progress-laptop"><span id="progress-laptop-label">0 / 0 packed</span><div class="bp-track"><div class="bp-fill" id="progress-laptop-fill"></div></div><span class="bp-pct" id="progress-laptop-pct">0%</span></div>
     <div id="arsenal-laptop"></div>
   </div>
 
@@ -2328,9 +2329,12 @@
     const label = document.getElementById(`progress-${bag}-label`);
     const fill = document.getElementById(`progress-${bag}-fill`);
     const wrap = document.getElementById(`progress-${bag}`);
+    const pct = document.getElementById(`progress-${bag}-pct`);
     if (!label || !fill) return;
+    const ratio = items.length ? Math.round((checked.length / items.length) * 100) : 0;
     label.textContent = `${checked.length} / ${items.length} packed`;
-    fill.style.width = items.length ? `${(checked.length / items.length) * 100}%` : '0%';
+    fill.style.width = `${ratio}%`;
+    if (pct) pct.textContent = `${ratio}%`;
     if (wrap) wrap.classList.toggle('done', items.length > 0 && checked.length === items.length);
   }
 
