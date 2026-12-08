@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="round"><rect x="16" y="16" width="480" height="480" rx="96"/></clipPath>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="#121212"/>
+
+  <g clip-path="url(#round)">
+    <!-- Delhi half -->
+    <rect x="16" y="16" width="240" height="480" fill="#1B2A4A"/>
+    <!-- Jaipur half -->
+    <rect x="256" y="16" width="240" height="480" fill="#C86B6B"/>
+
+    <!-- Jaipur sun -->
+    <circle cx="382" cy="146" r="44" fill="#E8D09A" opacity="0.35"/>
+
+    <!-- India Gate, Delhi -->
+    <g fill="#E8D09A">
+      <rect x="84" y="332" width="144" height="28" rx="5"/>
+      <rect x="96" y="212" width="120" height="120"/>
+      <rect x="120" y="190" width="72" height="22" rx="4"/>
+      <rect x="146" y="162" width="20" height="28" rx="4"/>
+      <circle cx="156" cy="152" r="9"/>
+      <rect x="78" y="232" width="16" height="100" rx="4"/>
+      <rect x="218" y="232" width="16" height="100" rx="4"/>
+      <!-- arches cut out -->
+      <path d="M134 332 L134 284 Q156 252 178 284 L178 332 Z" fill="#1B2A4A"/>
+      <path d="M104 332 L104 304 Q114 290 124 304 L124 332 Z" fill="#1B2A4A"/>
+      <path d="M188 332 L188 304 Q198 290 208 304 L208 332 Z" fill="#1B2A4A"/>
+    </g>
+
+    <!-- Hawa Mahal, Jaipur -->
+    <g fill="#F5E6D3">
+      <rect x="286" y="332" width="140" height="28" rx="5"/>
+      <rect x="298" y="302" width="116" height="30"/>
+      <rect x="310" y="272" width="92" height="30"/>
+      <rect x="322" y="242" width="68" height="30"/>
+      <path d="M338 242 Q356 212 374 242 Z"/>
+      <path d="M354 212 Q366 192 378 212 Z"/>
+      <!-- windows -->
+      <g fill="#C86B6B">
+        <rect x="306" y="310" width="10" height="16" rx="5"/>
+        <rect x="324" y="310" width="10" height="16" rx="5"/>
+        <rect x="342" y="310" width="10" height="16" rx="5"/>
+        <rect x="360" y="310" width="10" height="16" rx="5"/>
+        <rect x="378" y="310" width="10" height="16" rx="5"/>
+        <rect x="396" y="310" width="10" height="16" rx="5"/>
+
+        <rect x="318" y="280" width="10" height="16" rx="5"/>
+        <rect x="336" y="280" width="10" height="16" rx="5"/>
+        <rect x="354" y="280" width="10" height="16" rx="5"/>
+        <rect x="372" y="280" width="10" height="16" rx="5"/>
+        <rect x="390" y="280" width="10" height="16" rx="5"/>
+
+        <rect x="330" y="250" width="10" height="16" rx="5"/>
+        <rect x="348" y="250" width="10" height="16" rx="5"/>
+        <rect x="366" y="250" width="10" height="16" rx="5"/>
+      </g>
+    </g>
+
+    <!-- divider -->
+    <rect x="250" y="16" width="12" height="480" fill="#C9A84C"/>
+  </g>
+
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="#C9A84C" stroke-width="12"/>
+</svg>

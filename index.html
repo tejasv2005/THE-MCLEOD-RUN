@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jake's Rishikesh Deployment</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/200/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎒</text></svg>">
+<title>Jake's Jaipur Deployment</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 
 <!-- PWA / Add-to-Home-Screen: makes this open as its own standalone app window, not a browser tab -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#3B452B">
+<meta name="theme-color" content="#C86B6B">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Rishikesh Dep.">
+<meta name="apple-mobile-web-app-title" content="Jaipur Dep.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,49 +57,6 @@
     z-index: 10000; transition: transform 0.6s cubic-bezier(0.85, 0, 0.15, 1);
   }
 
-  /* SAVE SLOT / RESUME PROMPT */
-  .resume-gate {
-    position: fixed; inset: 0; z-index: 21000;
-    display: grid; place-items: center;
-    background: rgba(18, 18, 18, 0.86);
-    backdrop-filter: blur(8px);
-    padding: 20px;
-  }
-  .resume-gate[hidden] { display: none !important; }
-  .resume-card {
-    width: min(520px, 100%);
-    background: var(--tactical-green);
-    color: var(--surface);
-    border: 4px solid var(--safety-orange);
-    box-shadow: 12px 12px 0 rgba(0,0,0,0.55);
-    padding: 34px;
-    box-sizing: border-box;
-    text-align: center;
-  }
-  .resume-card h2 {
-    font-size: clamp(2rem, 8vw, 3.4rem);
-    color: var(--surface);
-    margin-bottom: 10px;
-  }
-  .resume-card p {
-    font-family: 'Fira Code', monospace;
-    color: var(--gold-light);
-    margin: 0 0 24px;
-  }
-  .resume-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-  .resume-actions .btn {
-    width: 100%;
-    box-shadow: 4px 4px 0 var(--ink-main);
-  }
-  @media (max-width: 480px) {
-    .resume-card { padding: 26px 20px; }
-    .resume-actions { grid-template-columns: 1fr; }
-  }
-  
   .pre-flight-box {
     background: var(--ink-main); border: 4px solid var(--safety-orange); padding: 40px;
     max-width: 500px; width: 90%; box-shadow: 12px 12px 0px rgba(0,0,0,0.5); text-align: center; box-sizing: border-box;
@@ -635,20 +592,55 @@
     .custom-checkbox { min-width: 26px; height: 26px; margin-right: 15px; }
     .custom-checkbox:checked::after { font-size: 20px; top: -3px; left: 2px; }
   }
+
+  /* ─── JAIPUR HOME: QUICK ACCESS + LIVE NOTES ─── */
+  .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+  .quick-tile {
+    background: var(--surface); border: var(--border-heavy); padding: 16px; cursor: pointer;
+    box-shadow: var(--shadow-brutal); transition: all 0.25s var(--lux-ease); text-align: left;
+    font-family: 'Oswald', sans-serif; color: var(--ink-main);
+  }
+  .quick-tile:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hover); }
+  .quick-tile .qt-icon { font-size: 1.6rem; display: block; margin-bottom: 6px; line-height: 1; }
+  .quick-tile .qt-title { font-size: 1.1rem; letter-spacing: 0.5px; display: block; }
+  .quick-tile .qt-sub { font-family: 'Fira Code', monospace; font-size: 0.66rem; color: var(--ink-muted); margin-top: 4px; text-transform: none; display: block; }
+
+  .event-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+  .event-card { background: #fff; border: var(--border-light); padding: 16px; border-left: 6px solid var(--safety-orange); cursor: pointer; transition: all 0.25s var(--lux-ease); }
+  .event-card:hover { transform: translateY(-2px); box-shadow: 4px 6px 0 rgba(0,0,0,0.12); }
+  .event-card .ev-day { font-family: 'Fira Code', monospace; font-size: 0.68rem; color: var(--ink-muted); letter-spacing: 1px; text-transform: uppercase; }
+  .event-card .ev-name { font-family: 'Oswald', sans-serif; font-size: 1.45rem; margin: 4px 0; line-height: 1.1; }
+  .event-card .ev-time { font-family: 'Fira Code', monospace; font-size: 0.9rem; font-weight: bold; color: var(--safety-orange); }
+  .event-card .ev-venue { font-size: 0.84rem; color: var(--ink-muted); margin-top: 4px; }
+
+  .update-box {
+    width: 100%; min-height: 120px; padding: 14px; border: 2px solid var(--ink-main);
+    font-family: 'Karla', sans-serif; font-size: 0.95rem; box-sizing: border-box; resize: vertical; background: #fff;
+  }
+  .update-meta { font-family: 'Fira Code', monospace; font-size: 0.68rem; color: var(--ink-muted); margin-top: 6px; }
+
+  .home-countdown { font-family: 'Oswald', sans-serif; font-size: 1.6rem; color: var(--safety-orange); letter-spacing: 1px; }
+
+  .info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 14px 0; }
+  .info-cell { background: #f9f9f9; padding: 12px; border: 1px solid #ddd; }
+  .info-cell .ic-label { font-family: 'Fira Code', monospace; font-size: 0.66rem; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .info-cell .ic-value { font-family: 'Oswald', sans-serif; font-size: 1.2rem; line-height: 1.15; }
+  .info-cell .ic-sub { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--safety-orange); font-weight: bold; margin-top: 2px; }
+
+  .etiquette-list { padding-left: 20px; }
+  .etiquette-list li { margin-bottom: 10px; }
+  .script-box { background: var(--ink-main); color: var(--surface); padding: 16px 18px; border-left: 6px solid var(--gold); font-family: 'Karla', sans-serif; font-size: 1.05rem; line-height: 1.6; }
+  .script-box strong { color: var(--gold); }
+
+  @media (max-width: 480px) {
+    .quick-grid { grid-template-columns: 1fr 1fr; }
+    .quick-tile { padding: 12px; }
+    .quick-tile .qt-title { font-size: 0.95rem; }
+    .home-countdown { font-size: 1.25rem; }
+  }
 </style>
 </head>
 <body>
-
-<div class="resume-gate" id="resume-gate" hidden>
-  <div class="resume-card">
-    <h2>Save Slot Found</h2>
-    <p id="resume-copy">Resume where you left off, or start fresh from Home Base.</p>
-    <div class="resume-actions">
-      <button class="btn" onclick="startOverDeployment()">Start Over</button>
-      <button class="btn btn-orange" onclick="resumeDeployment()">Resume</button>
-    </div>
-  </div>
-</div>
 
 <script src="https://www.youtube.com/iframe_api"></script>
 
@@ -693,369 +685,303 @@
 <div class="hud-container" id="main-hud">
   <header>
     <div class="header-left" onclick="activatePanel('panel-home')">
-      <h1 title="Return to Basecamp" onclick="handleSecretTap(event, 'pug')">RISHIKESH DEPLOYMENT</h1>
-      <p style="cursor:pointer;" onclick="activatePanel('panel-home')" title="Return to Home Base">OP AREA: RISHIKESH, UTTARAKHAND // VOLUNTEERSHIP</p>
+      <h1 title="Return Home" onclick="handleSecretTap(event, 'pug')">JAIPUR DEPLOYMENT</h1>
+      <p style="cursor:pointer;" onclick="activatePanel('panel-home')" title="Return to Home Base">OP AREA: LOHAGARH FORT, JAIPUR // WEDDING</p>
     </div>
-    <div class="timer-module" id="countdown-timer" onclick="addToCalendar()" style="cursor:pointer;" title="Click to add bus departure to your calendar">SYNCING CLOCK...</div>
+    <div class="timer-module" id="countdown-timer" onclick="addToCalendar()" style="cursor:pointer;" title="Click to add the Haldi to your calendar">SYNCING CLOCK...</div>
   </header>
 
   <nav class="nav-console">
     <button class="nav-btn active" onclick="activatePanel('panel-home')"><span>00. HOME BASE</span></button>
-    <button class="nav-btn" onclick="activatePanel('panel-guide')"><span>01. EDC BRIEFING</span></button>
-    <button class="nav-btn" onclick="activatePanel('panel-bag1')"><span>02. SAFARI BASECAMP</span></button>
-    <button class="nav-btn" onclick="activatePanel('panel-bag2')"><span>03. SAFARI DAYPACK</span></button>
-    <button class="nav-btn" onclick="activatePanel('panel-logistics')"><span>04. LOGISTICS & COMMS</span></button>
-    <button class="nav-btn" onclick="activatePanel('panel-finances')"><span>05. FINANCES</span></button>
-    <button class="nav-btn" onclick="activatePanel('panel-itinerary')"><span>06. THE ITINERARY</span></button>
-    <button class="nav-btn" onclick="activatePanel('panel-volunteer')"><span>07. VOLUNTEER PLAYBOOK</span></button>
+    <button class="nav-btn" onclick="activatePanel('panel-bag1')"><span>01. THE SUITCASE</span></button>
+    <button class="nav-btn" onclick="activatePanel('panel-bag2')"><span>02. LAPTOP BAG</span></button>
+    <button class="nav-btn" onclick="activatePanel('panel-logistics')"><span>03. LOGISTICS & COMMS</span></button>
+    <button class="nav-btn" onclick="activatePanel('panel-finances')"><span>04. FINANCES</span></button>
+    <button class="nav-btn" onclick="activatePanel('panel-itinerary')"><span>05. THE ITINERARY</span></button>
+    <button class="nav-btn" onclick="activatePanel('panel-etiquette')"><span>06. ETIQUETTE BRIEF</span></button>
+    <button class="nav-btn" onclick="activatePanel('panel-guide')"><span>07. EDC BRIEFING</span></button>
   </nav>
 
   <div id="panel-home" class="panel active">
-    <div class="data-card home-manifesto" style="background: var(--ink-main); color: var(--surface); border-color: var(--safety-orange);">
-      <h2 style="color: var(--surface);">LET'S ROCK THE WORLD FREAKING HELL.</h2>
-      <div class="highlight-text">DEPLOYMENT MANIFESTO // JAKE NEST</div>
-      
-      <p style="border-color: var(--safety-orange);">We don't do comfort zones. We do grit, street food, and the raw pulse of the mountains. Travel isn't about escaping life; it's about making sure life doesn't escape us.</p>
-      
-      <p style="border-color: var(--amazon-yellow);">Seek the unknown—in places, in people, in the untamed chaos of it all.</p>
-
-      <div class="quote">
-        "Travel isn’t always pretty. It isn’t always comfortable. Sometimes it hurts, it even breaks your heart. But that’s okay. The journey changes you; it should change you. It leaves marks on your memory, on your consciousness, on your heart, and on your body. You take something with you. Hopefully, you leave something good behind."
+    <div class="data-card" style="background: var(--ink-main); color: var(--surface); border-color: var(--safety-orange);">
+      <div style="display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:flex-end;">
+        <div style="flex:1 1 320px;">
+          <div style="font-family:'Fira Code'; color: var(--gold); font-size:0.72rem; letter-spacing:3px; text-transform:uppercase;">26–30 DEC 2026 // LOHAGARH FORT, JAIPUR</div>
+          <h2 style="color: var(--surface); font-size: clamp(2.1rem, 6vw, 3.8rem); margin-top:8px;">THE JAIPUR WEDDING</h2>
+          <p style="font-family:'Fira Code'; color: rgba(245,245,240,0.72); margin:12px 0 0; font-size:0.9rem;">Haldi → Sangeet → Shaadi → After Party. Five days, two trains, one suitcase. Everything below is one tap away.</p>
+        </div>
+        <div style="text-align:right; flex:0 0 auto;">
+          <div style="font-family:'Fira Code'; font-size:0.66rem; color: var(--gold); letter-spacing:2px; text-transform:uppercase;">Haldi Countdown</div>
+          <div id="home-countdown" class="home-countdown">SYNCING…</div>
+          <div style="font-family:'Fira Code'; font-size:0.66rem; color: rgba(245,245,240,0.45); margin-top:4px;">27 DEC // 11:00 AM IST</div>
+        </div>
       </div>
-
-      <p class="slogan">Life is short and fast, so run and chase every second; be mad and you have ADHD asshole.</p>
     </div>
 
     <div class="data-card">
-      <h2>FIELD NOTES</h2>
-      <p style="font-family:'Fira Code',monospace; font-size:0.82rem; color: var(--ink-muted); margin-bottom:12px;">Quick scratchpad — jot anything down. Only lives in this tab, clears on refresh.</p>
-      <textarea id="field-notes" placeholder="Type here..." style="width:100%; min-height:100px; padding:12px; border:2px solid var(--ink-main); font-family:'Karla',sans-serif; font-size:0.95rem; box-sizing:border-box; resize:vertical;"></textarea>
+      <h2>THE EVENTS</h2>
+      <p style="font-family:'Fira Code'; font-size:0.82rem; color: var(--ink-muted);">All at Lohagarh Fort, Jaipur. Tap any card to add it to Google Calendar.</p>
+      <div class="event-strip">
+        <div class="event-card" onclick="addEventToCalendar('Haldi — Lohagarh Fort','20261227T053000Z','20261227T073000Z','Haldi ceremony. 11:00 AM IST. Lohagarh Fort, Jaipur.','Lohagarh Fort, Jaipur')">
+          <div class="ev-day">Sun 27 Dec 2026</div>
+          <div class="ev-name">Haldi</div>
+          <div class="ev-time">11:00 AM</div>
+          <div class="ev-venue">Lohagarh Fort, Jaipur</div>
+        </div>
+        <div class="event-card" onclick="addEventToCalendar('Sangeet — Lohagarh Fort','20261227T140000Z','20261227T173000Z','Sangeet. 7:30 PM IST. Lohagarh Fort, Jaipur.','Lohagarh Fort, Jaipur')">
+          <div class="ev-day">Sun 27 Dec 2026</div>
+          <div class="ev-name">Sangeet</div>
+          <div class="ev-time">7:30 PM</div>
+          <div class="ev-venue">Lohagarh Fort, Jaipur</div>
+        </div>
+        <div class="event-card" onclick="addEventToCalendar('Shaadi — Lohagarh Fort','20261228T093000Z','20261228T173000Z','Baraat 3:00 PM IST. Pheras 6:00 PM IST. Lohagarh Fort, Jaipur.','Lohagarh Fort, Jaipur')">
+          <div class="ev-day">Mon 28 Dec 2026</div>
+          <div class="ev-name">Shaadi</div>
+          <div class="ev-time">3:00 PM Baraat</div>
+          <div class="ev-venue">6:00 PM Pheras • Lohagarh Fort</div>
+        </div>
+        <div class="event-card" onclick="addEventToCalendar('After Party — Lohagarh Fort','20261228T133000Z','20261228T182900Z','After party. 7:00 PM IST onwards. Lohagarh Fort, Jaipur.','Lohagarh Fort, Jaipur')">
+          <div class="ev-day">Mon 28 Dec 2026</div>
+          <div class="ev-name">After Party</div>
+          <div class="ev-time">7:00 PM onwards</div>
+          <div class="ev-venue">Lohagarh Fort, Jaipur</div>
+        </div>
+      </div>
     </div>
 
     <div class="data-card">
-      <h2>CALL IT</h2>
-      <p style="font-family:'Fira Code',monospace; font-size:0.82rem; color: var(--ink-muted); margin-bottom:14px;">Can't decide? Let the deployment gods decide for you.</p>
-      <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <button class="btn btn-orange" onclick="flipCoin()">FLIP A COIN</button>
-        <button class="btn btn-orange" onclick="rollDice()">ROLL A D6</button>
+      <h2>QUICK ACCESS</h2>
+      <p style="font-family:'Fira Code'; font-size:0.82rem; color: var(--ink-muted);">Jump straight to what you need.</p>
+      <div class="quick-grid">
+        <button class="quick-tile" onclick="activatePanel('panel-itinerary')"><span class="qt-icon">🗓️</span><span class="qt-title">Itinerary</span><span class="qt-sub">26–30 Dec, day by day</span></button>
+        <button class="quick-tile" onclick="activatePanel('panel-logistics')"><span class="qt-icon">🚆</span><span class="qt-title">Logistics</span><span class="qt-sub">Trains, venue, weather</span></button>
+        <button class="quick-tile" onclick="activatePanel('panel-bag1')"><span class="qt-icon">🧳</span><span class="qt-title">Suitcase</span><span class="qt-sub">Main luggage + clothing</span></button>
+        <button class="quick-tile" onclick="activatePanel('panel-bag2')"><span class="qt-icon">🎒</span><span class="qt-title">Laptop Bag</span><span class="qt-sub">Tech, meds, daily carry</span></button>
+        <button class="quick-tile" onclick="activatePanel('panel-etiquette')"><span class="qt-icon">🥂</span><span class="qt-title">Etiquette</span><span class="qt-sub">Old-money NCR brief</span></button>
+        <button class="quick-tile" onclick="activatePanel('panel-finances')"><span class="qt-icon">💰</span><span class="qt-title">Finances</span><span class="qt-sub">Budget + expense log</span></button>
+        <button class="quick-tile" onclick="activatePanel('panel-guide')"><span class="qt-icon">🎬</span><span class="qt-title">EDC Briefing</span><span class="qt-sub">Reference videos</span></button>
       </div>
-      <p id="decision-result" style="font-family:'Oswald',sans-serif; font-size:1.8rem; margin-top:16px; min-height:1.2em; color: var(--tactical-green);"></p>
     </div>
-  </div>
 
-  <script>
-    function flipCoin() {
-      document.getElementById('decision-result').textContent = Math.random() < 0.5 ? 'HEADS' : 'TAILS';
-    }
-    function rollDice() {
-      document.getElementById('decision-result').textContent = 'ROLLED: ' + (Math.floor(Math.random() * 6) + 1);
-    }
-  </script>
-
-  <div id="panel-guide" class="panel">
-    <div class="data-card">
-      <h2>Frequent Flyer EDC Masterclass</h2>
-      <p>Select any video to begin. The global media widget (bottom right) will sync automatically to control whichever stream is currently active.</p>
-      
-      <div class="video-container"> 
-        <div id="yt-player-0"></div>
+    <div class="grid-2col">
+      <div class="data-card">
+        <h2>CURRENT UPDATE</h2>
+        <p style="font-family:'Fira Code'; font-size:0.8rem; color: var(--ink-muted); margin-bottom:12px;">What's changed, what's pending, what you need to know right now. Saves in this browser.</p>
+        <textarea id="current-update" class="update-box" placeholder="e.g. Suitcase images pending. Confirm hotel. Gift envelope ready."></textarea>
+        <div class="update-meta" id="current-update-meta">Saved locally.</div>
       </div>
-
-      <div class="secondary-videos">
-        <h3>Supplementary Briefings</h3>
-        <div class="video-container">
-          <div id="yt-player-1"></div>
-        </div>
-        <div class="video-container">
-          <div id="yt-player-2"></div>
-        </div>
-        <div class="video-container">
-          <div id="yt-player-4"></div>
-        </div>
+      <div class="data-card">
+        <h2>CURRENT THINKING</h2>
+        <p style="font-family:'Fira Code'; font-size:0.8rem; color: var(--ink-muted); margin-bottom:12px;">Open questions, decisions, reminders. Saves in this browser.</p>
+        <textarea id="current-thinking" class="update-box" placeholder="e.g. What to wear for Haldi? Gift amount? Cab from station?"></textarea>
+        <div class="update-meta" id="current-thinking-meta">Saved locally.</div>
       </div>
     </div>
   </div>
 
   <div id="panel-bag1" class="panel">
-    <div class="data-card" style="background: var(--ink-main); color: var(--surface);">
-      <h2 style="color: var(--safety-orange);">SAFARI SEEK BACKPACK</h2>
-      <p style="font-family: 'Fira Code';">ROLE: Static Storage. Remains in hostel locker.</p>
+    <div class="data-card" style="background: var(--ink-main); color: var(--surface); border-color: var(--safety-orange);">
+      <h2 style="color: var(--safety-orange);">THE SUITCASE</h2>
+      <p style="font-family: 'Fira Code';">ROLE: Main luggage. Stays at the stay — not carried to the events.</p>
+      <p style="font-family: 'Fira Code'; color: rgba(245,245,240,0.6); font-size:0.8rem; margin-top:8px;">Suitcase model, images and final details coming soon.</p>
     </div>
-    
-    <div class="sop-header" onclick="toggleSOP('sop-safari', this)">
-      <span>[+] VIEW PACKING SOP: SAFARI BAG</span>
+
+    <div style="background: rgba(59, 69, 43, 0.1); color: var(--ink-main); border-left: 4px solid var(--tactical-green); padding: 15px; margin-bottom: 20px; font-family: 'Karla', sans-serif; font-size: 1.1rem;">
+      <strong>INTEL:</strong> Wedding outfits + five days of clothing. Pack it once, live out of it. The laptop bag is the daily carry.
     </div>
-    <div class="sop-body" id="sop-safari">
+
+    <div class="sop-header" onclick="toggleSOP('sop-suitcase', this)">
+      <span>[+] VIEW PACKING SOP: SUITCASE</span>
+    </div>
+    <div class="sop-body" id="sop-suitcase">
       <div class="sop-step">
-        <h4><span class="badge">STEP 1</span> The Base Layer (Heavy/Shoes)</h4>
-        <p>Place your Woodland Casual Lace-Ups and Miniso Clogs (white) at the very bottom of the bag. This grounds the weight and protects the bottom of your backpack.</p>
+        <h4><span class="badge">STEP 1</span> The Base Layer (Shoes + Heavy)</h4>
+        <p>Woodland Birkenstock-style sandals and any dress shoes go at the bottom, soles down. This grounds the weight and protects the base of the suitcase.</p>
       </div>
       <div class="sop-step">
         <h4><span class="badge">STEP 2</span> The Ranger Roll (Clothing)</h4>
-        <p>Take your undergarments and outerwear. Tightly Ranger Roll each item. Stack them vertically side by side in the main compartment.</p>
+        <p>Ranger-roll the day clothes and stack them vertically so you can see everything at a glance. Keep the three wedding outfits flat and on top, in garment bags if you have them.</p>
       </div>
       <div class="sop-step">
         <h4><span class="badge">STEP 3</span> The Top Layer (Quick Access)</h4>
-        <p>Place your Toiletry Kit at the very top. When you arrive at goSTOPS, this is the first item you will need to access to freshen up.</p>
+        <p>Toiletry kit, JBL Flip Essential 2, chargers and the laundry bag go on top. The speaker is bulky — wrap it in a shirt so it doesn't knock around in transit.</p>
       </div>
     </div>
 
-    <div id="arsenal-safari"></div>
+    <div id="arsenal-suitcase"></div>
   </div>
 
   <div id="panel-bag2" class="panel">
     <div class="data-card" style="background: var(--ink-main); color: var(--surface); border-color: var(--safety-orange);">
-      <h2 style="color: var(--safety-orange);">SAFARI DAYPACK BACKPACK 15L</h2>
-      <p style="font-family: 'Fira Code';">ROLE: 24/7 Tactical Carry. (Replaces the old Decathlon 15L Messenger.)</p>
-    </div>
-    
-    <div style="background: rgba(59, 69, 43, 0.1); color: var(--ink-main); border-left: 4px solid var(--tactical-green); padding: 15px; margin-bottom: 20px; font-family: 'Karla', sans-serif; font-size: 1.1rem;">
-      <strong>INTEL:</strong> This rig and its contents are your primary operational carry. Keep it on your person at all times.
+      <h2 style="color: var(--safety-orange);">SAFARI SOLACE 30L LAPTOP BACKPACK</h2>
+      <p style="font-family: 'Fira Code';">ROLE: Daily carry. Tech, meds, and everything you keep on you.</p>
+      <p style="font-family: 'Fira Code'; color: rgba(245,245,240,0.65); font-size:0.8rem; margin-top:8px;">2 compartments • Raincover • Organizer • Anti-theft pocket • Trolley sleeve • Bottle holder • Front pocket • Dark Grey</p>
     </div>
 
-    <div class="sop-header" onclick="toggleSOP('sop-decathlon', this)" style="background: var(--ink-main); color: var(--amazon-yellow); border-color: var(--amazon-yellow);">
-      <span>[+] VIEW PACKING SOP: SAFARI DAYPACK RIG</span>
+    <div style="background: rgba(59, 69, 43, 0.1); color: var(--ink-main); border-left: 4px solid var(--tactical-green); padding: 15px; margin-bottom: 20px; font-family: 'Karla', sans-serif; font-size: 1.1rem;">
+      <strong>INTEL:</strong> This is your personal item on both trains and your day bag at the fort. Keep it on you — meds, phone, laptop, power bank, and the tech pouch all live here.
     </div>
-    <div class="sop-body" id="sop-decathlon">
+
+    <div class="sop-header" onclick="toggleSOP('sop-laptop', this)" style="background: var(--ink-main); color: var(--amazon-yellow); border-color: var(--amazon-yellow);">
+      <span>[+] VIEW PACKING SOP: LAPTOP BAG</span>
+    </div>
+    <div class="sop-body" id="sop-laptop">
       <div class="sop-step">
         <h4><span class="badge">STEP 1</span> The Core (Tech Hub)</h4>
-        <p>Drop the Anker Power Bank (20K/87W), Xiaomi 45W Mini GaN Charger, and MacBook charging cables right to the bottom of the main compartment for weight distribution.</p>
+        <p>MacBook Air in the padded laptop compartment. Anker power bank, Xiaomi 45W charger and the tech pouch go at the bottom of the main compartment for weight distribution.</p>
       </div>
       <div class="sop-step">
         <h4><span class="badge">STEP 2</span> Sustainment Pillars</h4>
-        <p>Stand the <strong style="color: var(--gold);">Borosil Hydra (Black) and Borosil Nova (Blue)</strong> vertically on the left and right interior edges of the main compartment. Slide the folded umbrella between them.</p>
+        <p>Stand the <strong style="color: var(--gold);">Borosil Hydra (Black) and Borosil Nova (Blue)</strong> vertically in the bottle holders or against the interior edges. Blue Tokai and the SuperYou bars go in the internal mesh pockets.</p>
       </div>
       <div class="sop-step">
-        <h4><span class="badge">STEP 3</span> Nutrition & Literature</h4>
-        <p>Drop Albert Camus's "The Stranger" flat against the front wall. Tuck the Blue Tokai bags, Yoga Bars, Max Protein, Chips, and Oreos into the internal mesh/zip pockets so they don't get crushed.</p>
+        <h4><span class="badge">STEP 3</span> The Tech Pouch</h4>
+        <p>Keep the Sennheiser IE 200, Snowsky Echo Mini, Portronics DAC, FiiO BTR11 and Marshall Milton ANC in the tech pouch. One grab gets you the whole audio kit on the train.</p>
       </div>
       <div class="sop-step">
         <h4><span class="badge">STEP 4</span> Front Quick Access (Critical)</h4>
-        <p>Load the exterior front pockets with the items you need immediately: Morning/Evening Meds (PRIORITY CHECK), ID, Cash, Nothing Phone 2a, <strong style="color: var(--gold);">OnePlus Buds 2 Pro</strong>, Sennheiser IE 200, DAC, Snowsky Echo Mini, and the <strong style="color: var(--gold);">Marshall Milton ANC</strong> headphones — your daily-driver audio, so keep them easiest to reach.</p>
+        <p>Exterior/front pockets: Morning + Evening Meds (PRIORITY CHECK), Vivo V60, ID, cash, and the Classmate notebook + pen. These are the things you reach for without opening the main compartment.</p>
       </div>
     </div>
 
-    <div id="arsenal-decathlon"></div>
+    <div id="arsenal-laptop"></div>
   </div>
 
   <div id="panel-logistics" class="panel">
     <div class="data-card">
-      <h2>TRANSPORT & LODGING SECURED</h2>
-      
+      <h2>TRANSPORT, VENUE & WEATHER</h2>
+      <p style="font-family:'Fira Code'; font-size:0.82rem; color: var(--ink-muted);">Two trains, one venue. Tap any train card to add it to Google Calendar.</p>
+
       <div class="grid-2col" style="margin-top: 20px;">
         <div class="logistics-box">
           <div class="logistics-header">
-            <img src="https://d1flzashw70bti.cloudfront.net/next-gen/images/zingbus-name-logo.webp" class="log-logo" alt="zingbus">
-            <h3>ONWARD BUS (DELHI -> RISHIKESH)</h3>
+            <span style="font-size:1.6rem;">🚆</span>
+            <h3>ONWARD — DELHI → JAIPUR</h3>
           </div>
-          <p><strong>Date:</strong> 29 Jul 2026</p>
-          <p><strong>Pickup Time:</strong> 12:10 AM</p>
-          <p><strong>PNR:</strong> ZB260721182119536</p>
-          <p><strong>Seat:</strong> UD5</p>
-          <p><strong>Pickup Point:</strong> Counter number 54, Anand Vihar ISBT</p>
-          <p><strong>Marshal Number:</strong> <a href="tel:8287009889">8287009889</a> (activates 3 hrs before journey)</p>
-          <p><strong>Track Bus:</strong> <a href="https://z.zingbus.com/WuUu" target="_blank">z.zingbus.com/WuUu</a></p>
+          <p><strong>Date:</strong> Sat, 26 Dec 2026</p>
+          <p><strong>Train:</strong> 12958 / Swaran J Rajdhani</p>
+          <p><strong>Departs:</strong> New Delhi (NDLS) 19:55</p>
+          <p><strong>Arrives:</strong> Jaipur (JP) 23:45</p>
+          <p><strong>Class:</strong> AC 3 Tier</p>
+          <p><strong>PNR:</strong> 2747679333</p>
+          <p><strong>Coach / Seats:</strong> B4 / 15 &amp; 16</p>
+          <p><strong>Passengers:</strong> Tejasv Sopory + Navneet Sopory</p>
+          <p><strong>Check PNR:</strong> <a href="https://www.confirmtkt.com/pnr-status/2747679333" target="_blank" rel="noopener">confirmtkt.com/pnr-status/2747679333</a></p>
+          <button class="btn btn-orange" style="margin-top:10px; font-size:0.85rem; padding:10px 14px;" onclick="addEventToCalendar('Train 12958 — Delhi to Jaipur','20261226T142500Z','20261226T181500Z','Train 12958 Swaran J Rajdhani. NDLS 19:55 → JP 23:45. PNR 2747679333. Coach B4, seats 15 & 16.','New Delhi Railway Station (NDLS)')">ADD TO CALENDAR</button>
         </div>
-        
+
         <div class="logistics-box">
           <div class="logistics-header">
-            <img src="https://d1flzashw70bti.cloudfront.net/next-gen/images/zingbus-name-logo.webp" class="log-logo" alt="zingbus">
-            <h3>RETURN BUS (RISHIKESH -> DELHI)</h3>
+            <span style="font-size:1.6rem;">🚆</span>
+            <h3>RETURN — JAIPUR → DELHI</h3>
           </div>
-          <p><strong>Date:</strong> 05 Aug 2026</p>
-          <p><strong>Pickup Time:</strong> 12:00 PM</p>
-          <p><strong>PNR:</strong> ZB260729125703825</p>
-          <p><strong>Seat:</strong> UD8</p>
-          <p><strong>Pickup Point:</strong> zingbus Lounge Rishikesh</p>
-          <p><strong>Marshal Number:</strong> <a href="tel:8287009889">8287009889</a> (activates 3 hrs before journey)</p>
-          <p><strong>Track Bus:</strong> <a href="https://z.zingbus.com/X09k" target="_blank">z.zingbus.com/X09k</a></p>
-          <p><strong>Cancellation & Luggage Policy:</strong> <a href="https://z.zingbus.com/cl/X09k" target="_blank">z.zingbus.com/cl/X09k</a></p>
-          <p style="font-size:0.85rem; color: var(--ink-muted);">🛺 goSTOPS → zingbus Lounge Rishikesh by auto: approx ₹100–150. Budget 15-20 min buffer.</p>
+          <p><strong>Date:</strong> Wed, 30 Dec 2026</p>
+          <p><strong>Train:</strong> 12985 / Double Decker</p>
+          <p><strong>Departs:</strong> Jaipur (JP) 05:45</p>
+          <p><strong>Arrives:</strong> Delhi Sarai Rohilla (DEE) 10:25</p>
+          <p><strong>Class:</strong> AC Chair Car</p>
+          <p><strong>PNR:</strong> 2100546421</p>
+          <p><strong>Coach / Seats:</strong> C6 / 90 &amp; 89</p>
+          <p><strong>Passengers:</strong> Tejasv Sopory + Navneet Sopory</p>
+          <p><strong>Check PNR:</strong> <a href="https://www.confirmtkt.com/pnr-status/2100546421" target="_blank" rel="noopener">confirmtkt.com/pnr-status/2100546421</a></p>
+          <button class="btn btn-orange" style="margin-top:10px; font-size:0.85rem; padding:10px 14px;" onclick="addEventToCalendar('Train 12985 — Jaipur to Delhi','20261230T001500Z','20261230T045500Z','Train 12985 Double Decker. JP 05:45 → DEE 10:25. PNR 2100546421. Coach C6, seats 90 & 89.','Jaipur Railway Station (JP)')">ADD TO CALENDAR</button>
         </div>
+      </div>
+
+      <div class="logistics-box" style="margin-top:20px;">
+        <div class="logistics-header">
+          <span style="font-size:1.6rem;">🏰</span>
+          <h3>VENUE — LOHAGARH FORT, JAIPUR</h3>
+        </div>
+        <p><strong>Address:</strong> Lohagarh Fort Resort &amp; Spa, Tonk Road, Jaipur, Rajasthan</p>
+        <p><strong>Events:</strong> Haldi + Sangeet (27 Dec) • Shaadi + After Party (28 Dec)</p>
+        <p><strong>Maps:</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=Lohagarh+Fort+Jaipur" target="_blank" rel="noopener">Open in Google Maps</a></p>
+        <p style="font-size:0.85rem; color: var(--ink-muted);">Confirm the gate, parking and whether the stay is on-property. If a shuttle is provided, use it — the fort is off Tonk Road and cabs can be sparse late at night.</p>
       </div>
 
       <div class="logistics-box">
         <div class="logistics-header">
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9ZwTPKF917evI9mOkIxru2PcNPPxe7pOVoQ&s" class="log-logo" alt="goSTOPS" style="border-radius: 4px;">
-          <h3>BASECAMP: HOSTEL RESERVATION</h3>
+          <span style="font-size:1.6rem;">🛏️</span>
+          <h3>LODGING — TBD</h3>
         </div>
-
-        <!-- Confirmation Banner -->
-        <div style="background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 10px 15px; margin-bottom: 14px; font-family: 'Fira Code', monospace; font-size: 0.85rem;">
-          ✅ <strong style="color:#2e7d32;">BOOKING CONFIRMED — PAID IN FULL</strong> — Ref: RISLJ51761
-        </div>
-
-        <!-- Core Details -->
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
-          <div style="background:#f9f9f9; padding:12px; border:1px solid #ddd;">
-            <div style="font-family:'Fira Code',monospace; font-size:0.7rem; color:#888; text-transform:uppercase; margin-bottom:4px;">Check-In</div>
-            <div style="font-family:'Oswald',sans-serif; font-size:1.3rem;">WED, 29 JUL 2026</div>
-            <div style="font-family:'Fira Code',monospace; font-size:0.85rem; color:var(--safety-orange); font-weight:bold;">01:00 PM</div>
-          </div>
-          <div style="background:#f9f9f9; padding:12px; border:1px solid #ddd;">
-            <div style="font-family:'Fira Code',monospace; font-size:0.7rem; color:#888; text-transform:uppercase; margin-bottom:4px;">Check-Out</div>
-            <div style="font-family:'Oswald',sans-serif; font-size:1.3rem;">WED, 05 AUG 2026</div>
-            <div style="font-family:'Fira Code',monospace; font-size:0.85rem; color:var(--safety-orange); font-weight:bold;">10:00 AM</div>
-          </div>
-        </div>
-
-        <p><strong>Property:</strong> goSTOPS Rishikesh Lakshaman Jhula — beside Chatsang Cafe, Lakshaman Jhula, Rishikesh 249302, Uttarakhand, India</p>
-        <p><strong>Duration:</strong> 7 Nights Stay</p>
-        <p><strong>Room:</strong> Bed in 6 Bed Mixed AC Dormitory Room with Ensuite Bathroom - EP (Bed Only)</p>
-        <p><strong>Guest:</strong> Tejasv Sopory (1 Adult)</p>
-        <p><strong>Arrival Time:</strong> 01:00 PM</p>
-
-        <!-- Booking IDs -->
-        <div style="background: var(--surface); border: 1px dashed #aaa; padding: 10px 14px; margin: 12px 0; font-family: 'Fira Code', monospace; font-size: 0.82rem;">
-          <span style="color:#888;">BOOKING REF:</span> <strong>RISLJ51761</strong>
-        </div>
-
-        <!-- Cancellation Policy -->
-        <div style="background: #fff8e1; border-left: 4px solid var(--amazon-yellow); padding: 10px 14px; margin-bottom: 12px; font-family: 'Fira Code', monospace; font-size: 0.82rem;">
-          ⚠️ <strong>FREE CANCELLATION</strong> up to 5 days / 120 hrs before the 1 PM check-in. Early departures are non-refundable. No amendments honoured for reservation errors.
-        </div>
-
-        <!-- Contact -->
-        <p><strong>Hostel Phone:</strong> <a href="tel:7428882828">7428882828</a></p>
-        <p><strong>Hostel Email:</strong> <a href="mailto:hello@gostops.com">hello@gostops.com</a></p>
-        <p style="font-size:0.88rem; color: var(--ink-muted);">⚠ Carry a valid original govt photo ID (PAN cards and local IDs NOT accepted). Guests under 18 cannot be accommodated. No outside food/beverages in the cafe area. Digital door locks need a smartphone with the property app.</p>
-
-        <!-- Price Breakup -->
-        <div style="margin-top:14px; border-top: 2px dashed #ccc; padding-top:12px;">
-          <div style="font-family:'Oswald',sans-serif; font-size:1rem; margin-bottom:8px; color:var(--tactical-green);">PRICE BREAKUP</div>
-          <div style="font-family:'Fira Code',monospace; font-size:0.82rem; display:grid; gap:4px;">
-            <div style="display:flex; justify-content:space-between; font-weight:bold; padding-top:6px; font-size:0.9rem;"><span>TOTAL — PAID IN FULL, NOTHING DUE AT CHECK-IN</span><span>₹0.00</span></div>
-          </div>
-        </div>
+        <p><strong>Status:</strong> To be confirmed.</p>
+        <p style="font-size:0.85rem; color: var(--ink-muted);">Add the hotel/property name, check-in/out times and booking ref here once confirmed. If staying at Lohagarh Fort itself, note the check-in desk and checkout time.</p>
       </div>
 
       <div class="logistics-box">
         <div class="logistics-header">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Delhi_Metro_logo.svg/500px-Delhi_Metro_logo.svg.png?_=20100309023850" class="log-logo" alt="DMRC">
-          <h3>DELHI METRO ROUTING (ANAND VIHAR ISBT)</h3>
+          <span style="font-size:1.6rem;">🚕</span>
+          <h3>LOCAL TRANSFER — JAIPUR JUNCTION → LOHAGARH FORT</h3>
         </div>
-        
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 15px;">
-           <div style="background: #f9f9f9; padding: 15px; border-left: 4px solid var(--tactical-green);">
-             <h4 style="color: var(--tactical-green); margin-bottom: 10px; font-family: 'Oswald', sans-serif;">GOING (ONWARD)</h4>
-             <p><strong>From Faridabad (Mewla Maharajpur):</strong> Board Violet Line to Mandi House -> Interchange to Blue Line (towards Noida/Vaishali branch) -> Exit Anand Vihar ISBT. (1 Interchange, ~60 mins).</p>
-             <p style="margin-top:10px;"><strong>From Ghaziabad (Vaishali):</strong> Board Blue Line directly towards Dwarka -> Exit Anand Vihar ISBT. (0 Interchanges, ~15 mins).</p>
-           </div>
-           
-           <div style="background: #f9f9f9; padding: 15px; border-left: 4px solid var(--safety-orange);">
-             <h4 style="color: var(--safety-orange); margin-bottom: 10px; font-family: 'Oswald', sans-serif;">COMING BACK (RETURN)</h4>
-             <p><strong>To Faridabad (Mewla Maharajpur):</strong> Board Blue Line from Anand Vihar towards Dwarka -> Interchange at Mandi House to Violet Line -> exit Mewla Maharajpur.</p>
-             <p style="margin-top:10px;"><strong>To Ghaziabad (Vaishali):</strong> Board Blue Line from Anand Vihar directly towards Vaishali. (0 Interchanges, ~15 mins).</p>
-           </div>
-        </div>
+        <p><strong>On arrival (26 Dec, 23:45):</strong> Pre-book a cab or use the venue shuttle if provided. The fort is on Tonk Road, roughly 45–60 minutes from Jaipur Junction — confirm the exact drive time with the hotel.</p>
+        <p><strong>On departure (30 Dec, 05:45):</strong> Leave the stay by ~04:45. Pre-book the cab the night before; do not rely on last-minute availability at that hour.</p>
+        <p style="font-size:0.85rem; color: var(--ink-muted);">Carry the train PNR and a screenshot of the ticket offline. Keep original photo ID on you — IRCTC requires it.</p>
       </div>
 
       <div class="logistics-box">
         <div class="logistics-header">
-          <span style="font-size: 1.6rem;">⛈️</span>
-          <h3>WEATHER BRIEFING: TRANSIT & RISHIKESH (MONSOON)</h3>
+          <span style="font-size: 1.6rem;">☀️</span>
+          <h3>WEATHER BRIEFING: JAIPUR, LATE DECEMBER</h3>
         </div>
-        <p style="margin-bottom: 10px;">Peak monsoon for the entire window. Expect warm, humid days with a real chance of a thunderstorm or heavy downpour most afternoons — pack the poncho and umbrella accordingly. <strong>Tap any card below to jump to that spot's live AccuWeather page</strong> for the latest update.</p>
+        <p style="margin-bottom: 10px;">Cold mornings and nights, pleasant afternoons. Expect roughly <strong>8–11°C at night</strong> and <strong>22–24°C by day</strong> — pack layers and a jacket for the evening functions. <strong>Tap any card for the live AccuWeather page.</strong></p>
 
-        <div class="wx-day-label">Wed 29 Jul — Departure Day</div>
+        <div class="wx-day-label">Sat 26 Dec — Arrival Night</div>
         <div class="wx-row">
-          <a class="weather-card" href="https://www.accuweather.com/en/in/anand-vihar/3588482/daily-weather-forecast/3588482" target="_blank" rel="noopener">
-            <div class="wx-loc">ANAND VIHAR</div>
-            <div class="wx-temp">33° / 27°C</div>
-            <div class="wx-cond">⛈️ Evening thunderstorm likely</div>
-            <div class="wx-rain">~65% rain chance</div>
-          </a>
-          <a class="weather-card" href="https://www.accuweather.com/en/in/rishikesh/191356/daily-weather-forecast/191356" target="_blank" rel="noopener">
-            <div class="wx-loc">RISHIKESH</div>
-            <div class="wx-temp">31° / 24°C</div>
-            <div class="wx-cond">🌧️ Rain periods, humid</div>
-            <div class="wx-rain">~65% rain chance</div>
+          <a class="weather-card" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
+            <div class="wx-loc">JAIPUR</div>
+            <div class="wx-temp">24° / 10°C</div>
+            <div class="wx-cond">🌙 Clear, cold night</div>
+            <div class="wx-rain">~0% rain</div>
           </a>
         </div>
 
-        <div class="wx-day-label">Thu 30 Jul</div>
+        <div class="wx-day-label">Sun 27 Dec — Haldi + Sangeet</div>
         <div class="wx-row">
-          <a class="weather-card" href="https://www.accuweather.com/en/in/rishikesh/191356/daily-weather-forecast/191356" target="_blank" rel="noopener">
-            <div class="wx-loc">RISHIKESH</div>
-            <div class="wx-temp">29° / 25°C</div>
-            <div class="wx-cond">⛈️ Thunderstorms, heavy at times</div>
-            <div class="wx-rain">~75% rain chance</div>
+          <a class="weather-card" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
+            <div class="wx-loc">JAIPUR</div>
+            <div class="wx-temp">24° / 10°C</div>
+            <div class="wx-cond">☀️ Sunny, cool evening</div>
+            <div class="wx-rain">~0% rain</div>
           </a>
         </div>
 
-        <div class="wx-day-label">Fri 31 Jul</div>
+        <div class="wx-day-label">Mon 28 Dec — Shaadi + After Party</div>
         <div class="wx-row">
-          <a class="weather-card" href="https://www.accuweather.com/en/in/rishikesh/191356/daily-weather-forecast/191356" target="_blank" rel="noopener">
-            <div class="wx-loc">RISHIKESH</div>
-            <div class="wx-temp">30° / 25°C</div>
-            <div class="wx-cond">🌦️ Scattered showers</div>
-            <div class="wx-rain">~50% rain chance</div>
+          <a class="weather-card" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
+            <div class="wx-loc">JAIPUR</div>
+            <div class="wx-temp">23° / 9°C</div>
+            <div class="wx-cond">☀️ Clear, jacket weather</div>
+            <div class="wx-rain">~0% rain</div>
           </a>
         </div>
 
-        <div class="wx-day-label">Sat 01 Aug</div>
+        <div class="wx-day-label">Tue 29 Dec — Buffer + Return Prep</div>
         <div class="wx-row">
-          <a class="weather-card" href="https://www.accuweather.com/en/in/rishikesh/191356/daily-weather-forecast/191356" target="_blank" rel="noopener">
-            <div class="wx-loc">RISHIKESH</div>
-            <div class="wx-temp">31° / 25°C</div>
-            <div class="wx-cond">🌤️ Some sun, isolated shower</div>
-            <div class="wx-rain">~40% rain chance</div>
+          <a class="weather-card" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
+            <div class="wx-loc">JAIPUR</div>
+            <div class="wx-temp">23° / 9°C</div>
+            <div class="wx-cond">☀️ Clear</div>
+            <div class="wx-rain">~0% rain</div>
           </a>
         </div>
 
-        <div class="wx-day-label">Sun 02 Aug</div>
+        <div class="wx-day-label">Wed 30 Dec — Early Return</div>
         <div class="wx-row">
-          <a class="weather-card" href="https://www.accuweather.com/en/in/rishikesh/191356/daily-weather-forecast/191356" target="_blank" rel="noopener">
-            <div class="wx-loc">RISHIKESH</div>
-            <div class="wx-temp">31° / 25°C</div>
-            <div class="wx-cond">🌦️ Humid, afternoon showers</div>
-            <div class="wx-rain">~45% rain chance (est.)</div>
+          <a class="weather-card" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
+            <div class="wx-loc">JAIPUR</div>
+            <div class="wx-temp">22° / 8°C</div>
+            <div class="wx-cond">🌅 Cold, clear morning</div>
+            <div class="wx-rain">~0% rain</div>
+          </a>
+          <a class="weather-card" href="https://www.accuweather.com/en/in/new-delhi/202396/daily-weather-forecast/202396" target="_blank" rel="noopener">
+            <div class="wx-loc">DELHI</div>
+            <div class="wx-temp">20° / 8°C</div>
+            <div class="wx-cond">🌫️ Cool, hazy</div>
+            <div class="wx-rain">~0% rain</div>
           </a>
         </div>
 
-        <div class="wx-day-label">Mon 03 Aug</div>
-        <div class="wx-row">
-          <a class="weather-card" href="https://www.accuweather.com/en/in/rishikesh/191356/daily-weather-forecast/191356" target="_blank" rel="noopener">
-            <div class="wx-loc">RISHIKESH</div>
-            <div class="wx-temp">30° / 25°C</div>
-            <div class="wx-cond">⛈️ Thunderstorm risk returns</div>
-            <div class="wx-rain">~55% rain chance (est.)</div>
-          </a>
-        </div>
-
-        <div class="wx-day-label">Tue 04 Aug — Wrap-Up Day</div>
-        <div class="wx-row">
-          <a class="weather-card" href="https://www.accuweather.com/en/in/rishikesh/191356/daily-weather-forecast/191356" target="_blank" rel="noopener">
-            <div class="wx-loc">RISHIKESH</div>
-            <div class="wx-temp">30° / 25°C</div>
-            <div class="wx-cond">🌦️ Rain likely, no severe signal</div>
-            <div class="wx-rain">~50% rain chance (est.)</div>
-          </a>
-        </div>
-
-        <div class="wx-day-label">Wed 05 Aug — Checkout & Return via Delhi</div>
-        <div class="wx-row">
-          <a class="weather-card" href="https://www.accuweather.com/en/in/rishikesh/191356/daily-weather-forecast/191356" target="_blank" rel="noopener">
-            <div class="wx-loc">RISHIKESH</div>
-            <div class="wx-temp">31° / 25°C</div>
-            <div class="wx-cond">🌦️ Morning showers taper</div>
-            <div class="wx-rain">~45% rain chance (est.)</div>
-          </a>
-          <a class="weather-card" href="https://www.accuweather.com/en/in/faridabad/202446/daily-weather-forecast/202446" target="_blank" rel="noopener">
-            <div class="wx-loc">FARIDABAD</div>
-            <div class="wx-temp">35° / 27°C</div>
-            <div class="wx-cond">⛈️ Evening thunderstorm risk</div>
-            <div class="wx-rain">~50% rain chance (est.)</div>
-          </a>
-          <a class="weather-card" href="https://www.accuweather.com/en/in/kashmiri-gate/3588483/daily-weather-forecast/3588483" target="_blank" rel="noopener">
-            <div class="wx-loc">KASHMIRI GATE</div>
-            <div class="wx-temp">35° / 26°C</div>
-            <div class="wx-cond">🌥️ Hazy, humid, patchy rain</div>
-            <div class="wx-rain">~40% rain chance (est.)</div>
-          </a>
-        </div>
-
-        <p style="font-size: 0.82rem; color: var(--ink-muted); margin-top: 14px;">Numbers above are a monsoon-season working estimate pulled from current AccuWeather trends — days marked "(est.)" sit near or past the edge of a reliable forecast window as of today (28 Jul). Delhi/NCR readings (Anand Vihar, Faridabad, Kashmiri Gate) run hotter and more humid than the hill-town readings for Rishikesh — don't pack for the same climate on both ends. Tap through and re-check each card 1-2 days before you actually travel for the live numbers.</p>
+        <p style="font-size: 0.82rem; color: var(--ink-muted); margin-top: 14px;">Late-December Jaipur is dry and cool, not monsoon — the numbers above are a working seasonal estimate. Re-check the live AccuWeather cards 1–2 days before travel. A light jacket is non-negotiable for the Sangeet and After Party.</p>
       </div>
     </div>
   </div>
@@ -1072,8 +998,8 @@
 
     <div id="finances-content" style="display:none;">
     <div class="data-card" style="background: var(--ink-main); color: var(--surface); border-color: var(--tactical-green);">
-      <h2 style="color: var(--surface);">DEPLOYMENT BUDGET</h2>
-      <p style="font-family: 'Fira Code'; color: rgba(245,245,240,0.7); font-size: 0.95rem;">Carry a mix of digital + physical cash. Keep the backup reserve separate from the main wallet at all times.</p>
+      <h2 style="color: var(--surface);">WEDDING BUDGET</h2>
+      <p style="font-family: 'Fira Code'; color: rgba(245,245,240,0.7); font-size: 0.95rem;">Blanked for the Jaipur run — set your own numbers below. Keep the gift envelope separate from daily spend.</p>
     </div>
 
     <div class="data-card">
@@ -1083,17 +1009,17 @@
             <span style="font-size: 1.4rem;">💰</span>
             <h3>MAIN BUDGET</h3>
           </div>
-          <p style="font-family:'Oswald',sans-serif; font-size: 2rem; margin: 6px 0;">₹3,800</p>
-          <p style="font-size: 0.85rem; color: var(--ink-muted);">Primary spend for the trip — food, local transport, goLOCAL Experiences, incidentals.</p>
+          <p style="font-family:'Oswald',sans-serif; font-size: 2rem; margin: 6px 0;">₹ —</p>
+          <p style="font-size: 0.85rem; color: var(--ink-muted);">Travel, food, local transport and incidentals.</p>
         </div>
 
         <div class="logistics-box" style="border-left: 4px solid var(--safety-orange);">
           <div class="logistics-header" style="border-bottom: none; margin-bottom: 4px;">
-            <span style="font-size: 1.4rem;">🎒</span>
-            <h3>BACKUP RESERVE</h3>
+            <span style="font-size: 1.4rem;">🎁</span>
+            <h3>GIFT / SHAGUN</h3>
           </div>
-          <p style="font-family:'Oswald',sans-serif; font-size: 2rem; margin: 6px 0;">₹1,250</p>
-          <p style="font-size: 0.85rem; color: var(--ink-muted);">Kept separate from the main wallet — only touched if the main budget runs short.</p>
+          <p style="font-family:'Oswald',sans-serif; font-size: 2rem; margin: 6px 0;">₹ —</p>
+          <p style="font-size: 0.85rem; color: var(--ink-muted);">Cash envelope for the couple. Keep it separate and ready before the wedding.</p>
         </div>
 
         <div class="logistics-box" style="border-left: 4px solid var(--med-alert);">
@@ -1101,24 +1027,24 @@
             <span style="font-size: 1.4rem;">🚨</span>
             <h3>EMERGENCY CASH</h3>
           </div>
-          <p style="font-family:'Oswald',sans-serif; font-size: 2rem; margin: 6px 0;">₹500</p>
-          <p style="font-size: 0.85rem; color: var(--ink-muted);">Untouched unless it's a genuine emergency. Stash separately from daily spending cash.</p>
+          <p style="font-family:'Oswald',sans-serif; font-size: 2rem; margin: 6px 0;">₹ —</p>
+          <p style="font-size: 0.85rem; color: var(--ink-muted);">Untouched unless it's a genuine emergency. Stash separately.</p>
         </div>
 
         <div class="logistics-box" style="border-left: 4px solid var(--gold);">
           <div class="logistics-header" style="border-bottom: none; margin-bottom: 4px;">
             <span style="font-size: 1.4rem;">💵</span>
-            <h3>CASH ON HAND (APPROX)</h3>
+            <h3>CASH ON HAND</h3>
           </div>
-          <p style="font-family:'Oswald',sans-serif; font-size: 2rem; margin: 6px 0;">₹500 – ₹600</p>
-          <p style="font-size: 0.85rem; color: var(--ink-muted);">Loose physical cash for day-to-day use — chai, small vendors, places that don't take UPI.</p>
+          <p style="font-family:'Oswald',sans-serif; font-size: 2rem; margin: 6px 0;">₹ —</p>
+          <p style="font-size: 0.85rem; color: var(--ink-muted);">Loose physical cash for chai, tips and places that don't take UPI.</p>
         </div>
       </div>
 
       <div style="margin-top:14px; border-top: 2px dashed #ccc; padding-top:12px;">
         <div style="font-family:'Oswald',sans-serif; font-size:1rem; margin-bottom:8px; color:var(--tactical-green);">TOTAL CARRIED</div>
         <div style="font-family:'Fira Code',monospace; font-size:0.95rem; display:flex; justify-content:space-between; font-weight:bold;">
-          <span>MAIN + BACKUP + EMERGENCY</span><span>₹5,550</span>
+          <span>MAIN + GIFT + EMERGENCY</span><span>₹ —</span>
         </div>
       </div>
     </div>
@@ -1131,10 +1057,11 @@
         <input type="text" id="exp-name" placeholder="What'd you spend on?" style="padding:10px; border:2px solid var(--ink-main); font-family:'Karla',sans-serif; font-size:0.95rem; box-sizing:border-box; width:100%;">
         <input type="number" id="exp-amount" placeholder="₹ amount" onkeydown="if(event.key==='Enter') addExpense()" style="padding:10px; border:2px solid var(--ink-main); font-family:'Fira Code',monospace; font-size:0.95rem; box-sizing:border-box; width:100%;">
         <select id="exp-category" style="padding:10px; border:2px solid var(--ink-main); font-family:'Karla',sans-serif; font-size:0.9rem; box-sizing:border-box; width:100%;">
+          <option>Travel</option>
+          <option>Stay</option>
           <option>Food</option>
-          <option>Transport</option>
-          <option>Experience</option>
-          <option>Gear</option>
+          <option>Gift</option>
+          <option>Outfit</option>
           <option>Other</option>
         </select>
         <button class="btn btn-orange" onclick="addExpense()">ADD</button>
@@ -1148,7 +1075,7 @@
         <div style="font-family:'Fira Code',monospace; font-size:0.95rem; font-weight:bold; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           LOGGED: <span id="expense-total">₹0</span>
           <span style="color: var(--ink-muted); font-weight:normal;">/ ₹</span>
-          <input type="number" id="expense-cap" value="3800" oninput="renderExpenseLog()" style="width:80px; padding:4px 6px; border:2px solid var(--ink-main); font-family:'Fira Code',monospace; font-size:0.9rem;">
+          <input type="number" id="expense-cap" value="0" oninput="renderExpenseLog()" style="width:80px; padding:4px 6px; border:2px solid var(--ink-main); font-family:'Fira Code',monospace; font-size:0.9rem;">
           <span style="color: var(--ink-muted); font-weight:normal;">budget</span>
         </div>
         <div style="flex: 1 1 200px; background:#dcdcdc; height:14px; border:2px solid var(--ink-main); position:relative; min-width:150px;">
@@ -1215,140 +1142,187 @@
 
   <div id="panel-itinerary" class="panel">
     <div class="data-card">
-      <h2>THE 8 DAY DEPLOYMENT</h2>
-      <p>Rishikesh, volunteership edition. Structure below is a working draft around the confirmed bus/hostel windows — slot in your actual program schedule as it's confirmed.</p>
+      <h2>THE 5-DAY JAIPUR RUN</h2>
+      <p>26–30 December 2026. Two trains, two wedding days, one buffer day. Tap the event cards on Home to push them to Google Calendar.</p>
       <hr style="border: 1px solid #ccc; margin: 20px 0;">
 
       <div class="itinerary-day">
-        <h3>DAY 1: TRANSIT & ARRIVAL (Wed, 29 Jul)</h3>
+        <h3>DAY 1: TRANSIT (Sat, 26 Dec)</h3>
         <ul>
-          <li><strong>12:10 AM:</strong> zingbus departs Anand Vihar ISBT (Counter 54) for Rishikesh.</li>
-          <li><strong>Morning:</strong> Arrive in Rishikesh. Grab breakfast/chai near Lakshman Jhula while waiting for check-in.</li>
-          <li><strong>01:00 PM:</strong> Check in at goSTOPS Rishikesh Lakshaman Jhula. Drop the Safari bag, deploy the Safari Daypack.</li>
-          <li><strong>Evening:</strong> Orientation with the volunteer program (confirm point of contact & first work-day timing). Walk to the Ganga ghats for the evening Aarti.</li>
+          <li><strong>Evening:</strong> Reach New Delhi (NDLS) with buffer. Train 12958 Swaran J Rajdhani departs at <strong>19:55</strong>.</li>
+          <li><strong>23:45:</strong> Arrive Jaipur (JP). Cab/shuttle to the stay — pre-booked, ~45–60 min.</li>
+          <li><strong>Night:</strong> Check in, unpack the laptop bag, keep the wedding outfits flat in the suitcase. Sleep.</li>
         </ul>
       </div>
 
       <div class="itinerary-day">
-        <h3>DAY 2-6: VOLUNTEER DUTY (Thu 30 Jul - Mon 3 Aug)</h3>
+        <h3>DAY 2: HALDI + SANGEET (Sun, 27 Dec)</h3>
         <ul>
-          <li><strong>Daytime:</strong> Volunteer work hours — <em>slot in the program's actual schedule once confirmed by your coordinator.</em></li>
-          <li><strong>Evenings:</strong> Free time — Ganga Aarti at Triveni/Parmarth Ghat, cafes around Lakshman Jhula & Ram Jhula, Beatles Ashram, short walks along the river.</li>
-          <li><strong>Ongoing:</strong> Keep meds on schedule (Priority items in both bags). Poncho + umbrella on standby — high rain chance most afternoons this week.</li>
+          <li><strong>11:00 AM:</strong> Haldi at Lohagarh Fort. Light colours, comfortable shoes, something you don't mind getting turmeric on.</li>
+          <li><strong>Afternoon:</strong> Back to the stay, shower, eat, nap. The Sangeet is a long night.</li>
+          <li><strong>7:30 PM:</strong> Sangeet at Lohagarh Fort. Festive outfit, jacket for the cold, arrive on time.</li>
+          <li><strong>Late:</strong> Leave when the main performances wind down — don't be the last guest.</li>
         </ul>
       </div>
 
       <div class="itinerary-day">
-        <h3>DAY 7: WRAP-UP (Tue, 4 Aug)</h3>
+        <h3>DAY 3: SHAADI + AFTER PARTY (Mon, 28 Dec)</h3>
         <ul>
-          <li><strong>Daytime:</strong> Final volunteer day / handover, if applicable.</li>
-          <li><strong>Evening:</strong> Pack the Safari bag back to deployment standard. Last Ganga-side walk.</li>
+          <li><strong>Afternoon:</strong> Eat properly and hydrate before the wedding. Keep the gift envelope ready.</li>
+          <li><strong>3:00 PM:</strong> Baraat at Lohagarh Fort. Stay at the edges, greet the hosts, don't block the dancers.</li>
+          <li><strong>6:00 PM:</strong> Pheras. Be seated before they start. Phone on silent.</li>
+          <li><strong>7:00 PM onwards:</strong> After Party at the same venue. One or two drinks max, then switch to water.</li>
+          <li><strong>Night:</strong> Say a specific thank-you to the hosts and leave at a reasonable hour.</li>
         </ul>
       </div>
 
       <div class="itinerary-day">
-        <h3>DAY 8: EXTRACTION (Wed, 5 Aug)</h3>
+        <h3>DAY 4: BUFFER + RETURN PREP (Tue, 29 Dec)</h3>
         <ul>
-          <li><strong>10:00 AM:</strong> Check out of goSTOPS Rishikesh.</li>
-          <li><strong>~11:30 AM:</strong> Auto from goSTOPS to zingbus Lounge Rishikesh — approx ₹100–150, budget 15-20 min buffer.</li>
-          <li><strong>12:00 PM:</strong> zingbus departs from zingbus Lounge Rishikesh, back to Delhi (Anand Vihar ISBT).</li>
+          <li><strong>Morning:</strong> Slow start. Optional Jaipur walk if you have the energy — otherwise rest.</li>
+          <li><strong>Afternoon:</strong> Pack the suitcase and laptop bag. Charge everything. Lay out the travel outfit.</li>
+          <li><strong>Evening:</strong> Early dinner, confirm the 04:45 cab, set two alarms. Sleep early.</li>
+        </ul>
+      </div>
+
+      <div class="itinerary-day">
+        <h3>DAY 5: EXTRACTION (Wed, 30 Dec)</h3>
+        <ul>
+          <li><strong>~04:45:</strong> Leave the stay for Jaipur Junction. Pre-booked cab — don't gamble on 5 AM availability.</li>
+          <li><strong>05:45:</strong> Train 12985 Double Decker departs Jaipur (JP).</li>
+          <li><strong>10:25:</strong> Arrive Delhi Sarai Rohilla (DEE). Home.</li>
         </ul>
       </div>
 
     </div>
   </div>
 
-  <div id="panel-volunteer" class="panel">
-    <div class="data-card" style="background: var(--ink-main); color: var(--surface); border-color: var(--tactical-green);">
-      <h2 style="color: var(--surface);">VOLUNTEER PLAYBOOK</h2>
-      <p style="font-family: 'Fira Code'; color: rgba(245,245,240,0.7); font-size: 0.95rem;">goSTOPS Rishikesh, Lakshman Jhula — no assumed prerequisites, no extra equipment. Everything below runs on what's already in the hostel.</p>
+  <div id="panel-etiquette" class="panel">
+    <div class="data-card" style="background: var(--ink-main); color: var(--surface); border-color: var(--gold);">
+      <h2 style="color: var(--surface);">THE OLD-MONEY NCR WEDDING BRIEF</h2>
+      <p style="font-family: 'Fira Code'; color: rgba(245,245,240,0.75); font-size: 0.95rem;">You're a guest, not inner circle. Be warm, be brief, be well turned out. Manners read louder than money at this kind of wedding.</p>
     </div>
 
     <div class="data-card">
-      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">🎯 PROMOTING PROPERTY BOOKINGS & goLOCAL EXPERIENCES</h3>
-      <p style="margin-bottom: 14px;">goSTOPS runs its own version of tour packages under <strong>goLOCAL Experiences</strong> (part of the goEXPERIENCES program) — third-party-vetted activities like the Kunjapuri sunrise trek, Vashisht Cave tour, rafting, and food/heritage walks, bookable through the property or the goSTOPS app's community space, <strong>Caravan</strong>. As a volunteer, the pitch isn't "sell rooms" — it's making guests who are already here book the next thing and tell their friends. A few ways in:</p>
-      <ul style="padding-left: 20px;">
-        <li style="margin-bottom: 10px;"><strong>Common-area concierge hour:</strong> a low-key evening slot where you sit in the common area with the goLOCAL board/menu and talk guests through it over chai — peer recommendation converts far better than a poster on the wall.</li>
-        <li style="margin-bottom: 10px;"><strong>Group-up whiteboard:</strong> a hand-written "who's doing what tomorrow" board near reception so solo travelers self-organize into the same sunrise-trek or rafting slot — bigger groups make the upsell easier and cost the hostel nothing.</li>
-        <li style="margin-bottom: 10px;"><strong>Guest reel capture:</strong> a 10-second phone-camera testimonial right after check-in or after a goLOCAL activity, edited same evening and handed to the property's social/marketing volunteer or posted to Caravan — real footage beats stock photos.</li>
-        <li><strong>Farewell story wall:</strong> handwritten notes from checking-out guests about their favourite experience, pinned near reception — social proof for the next arrival, and a nice keepsake wall for the property itself.</li>
+      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">🎩 THE READ</h3>
+      <p>Old-money NCR families, understated luxury, a lot of people who have known each other for decades. Nobody is impressed by flash. They notice <strong>how you carry yourself</strong>: punctuality, a clean outfit, a calm voice, and not overstaying.</p>
+      <p style="margin-top:10px;">You don't have an extreme-close relationship with them, so the move is <strong>respectful, low-maintenance, and easy to host</strong>. Don't try to become the centre of the wedding. Be the guest they're glad they invited.</p>
+    </div>
+
+    <div class="data-card">
+      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">👔 DRESS</h3>
+      <ul class="etiquette-list">
+        <li><strong>Your outfits are already planned</strong> — the job now is execution: ironed, altered, polished shoes, no creases.</li>
+        <li><strong>Err formal.</strong> Old-money crowds rarely underdress for a wedding. A jacket or a well-finished kurta will never be wrong.</li>
+        <li><strong>Muted luxury over loud labels.</strong> No giant logos, no all-white (mourning), no bridal red. Deep greens, navy, ivory, beige and muted gold all work.</li>
+        <li><strong>Cold evenings:</strong> carry a stole or a tailored jacket for the Sangeet and After Party. Jaipur drops to ~9°C after dark.</li>
+        <li><strong>Shoes matter.</strong> Clean, polished, comfortable enough to stand through a baraat.</li>
       </ul>
     </div>
 
     <div class="data-card">
-      <h3 style="color: var(--safety-orange); font-size: 1.4rem; margin-bottom: 6px;">🎲 DAILY ENTERTAINMENT ROSTER — MIDDAY & EVENING (TILL 10 PM)</h3>
-      <p style="margin-bottom: 14px;">2-3 options per slot per day, so there's always a backup if the first idea doesn't land. Built for a mixed room — solo backpackers, families, and the more well-read/well-off crowd alike — using only the common area, rooftop, yoga space, games room, and whatever's already lying around.</p>
+      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">🎁 GIFT</h3>
+      <ul class="etiquette-list">
+        <li><strong>Cash in a shagun envelope</strong> is the safest, most correct gift. For a not-very-close guest, <strong>₹2,100–₹5,100</strong> is a sensible range. Round amounts in 1s, 11s or 21s are traditional.</li>
+        <li><strong>Hand it to the host or the designated gift table</strong> — not to the bride or groom in the middle of the ceremony. A simple "Congratulations, this is for the couple" is enough.</li>
+        <li><strong>Don't announce the amount</strong> and don't ask what others are giving.</li>
+        <li>A small wrapped gift is optional; cash is safer unless you know their taste. Avoid alcohol unless you know they drink.</li>
+        <li>Carry the envelope <strong>separate from daily cash</strong> so you're not digging through notes at the venue.</li>
+      </ul>
+    </div>
 
-      <div class="itinerary-day">
-        <h3>VOLUNTEER DAY 1 — THU 30 JUL</h3>
-        <ul>
-          <li><strong>Midday:</strong> "Desk Job Roulette" — guests write one odd skill on a chit, shuffle, redistribute, and guess who wrote what over lunch. <em>Backup:</em> an impromptu rooftop tea-tasting flight using the café's existing chai/coffee menu, with you narrating a story per cup.</li>
-          <li><strong>Evening:</strong> Piggyback on the hostel's existing movie/sports night with a 10-minute "guess the film from 3 emojis" warm-up round. <em>Backup:</em> a self-seeded billiards/pool-table knockout ladder on the whiteboard — scales from 4 to 40 people.</li>
-        </ul>
+    <div class="data-card">
+      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">⏱️ TIMING &amp; PRESENCE</h3>
+      <ul class="etiquette-list">
+        <li><strong>Haldi:</strong> arrive 10–15 minutes early, greet the hosts, stay through the main photo moment, then slip out when it winds down. It's a daytime function — don't treat it like a night out.</li>
+        <li><strong>Sangeet:</strong> arrive on time. Sit where the ushers point you. Don't block the stage or the photographer. Clap for every performance.</li>
+        <li><strong>Wedding:</strong> be seated <em>before</em> the pheras start. The baraat is loud and crowded — stay at the edges, greet people, don't push in.</li>
+        <li><strong>After Party:</strong> go, be pleasant, but leave at a reasonable hour. The hosts are exhausted; don't be the last guest standing.</li>
+        <li><strong>Phone:</strong> silent during the ceremony. Don't take calls at the table. Ask before posting anyone's face on social media.</li>
+      </ul>
+    </div>
+
+    <div class="data-card">
+      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">💬 CONVERSATION</h3>
+      <ul class="etiquette-list">
+        <li><strong>Safe topics:</strong> the venue, the food, the couple, Delhi/Jaipur, travel, cricket, films, good coffee.</li>
+        <li><strong>Avoid:</strong> politics, religion, property prices, how much the wedding cost, and unsolicited career advice.</li>
+        <li><strong>If asked about work:</strong> one clear line, then turn it back — "I work in X. What about you?" People remember how you made them feel, not your job title.</li>
+        <li><strong>Compliment specifically:</strong> "The fort looks incredible at night" beats "great wedding".</li>
+        <li><strong>Alcohol:</strong> one or two, slowly, with food and water. Never drunk at an old-money wedding. Holding a glass is enough.</li>
+        <li><strong>Don't corner the couple.</strong> A short, warm greeting and a photo is plenty. They have 300 other people to get to.</li>
+      </ul>
+    </div>
+
+    <div class="data-card">
+      <h3 style="color: var(--safety-orange); font-size: 1.4rem; margin-bottom: 12px;">🚪 ARRIVAL &amp; EXIT</h3>
+      <ul class="etiquette-list">
+        <li><strong>Arrive:</strong> greet the hosts first, then find your seat. Don't wander into rooms that aren't open to guests.</li>
+        <li><strong>Exit:</strong> thank the hosts with something specific — "The Sangeet was beautifully done, thank you for having me." Then leave.</li>
+        <li><strong>Next day:</strong> a short message is enough. "Lovely to see you last night — the wedding was beautiful. Congratulations to the family."</li>
+        <li><strong>Since you're not inner circle:</strong> don't ask for favours, don't expect to be in family photos, and don't overstay. Being easy to host is the whole game.</li>
+      </ul>
+    </div>
+
+    <div class="data-card">
+      <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">🗣️ POCKET SCRIPT</h3>
+      <div class="script-box">
+        <p><strong>On arrival:</strong> "Thank you for having me — the fort looks incredible."</p>
+        <p style="margin-top:10px;"><strong>To the couple:</strong> "Congratulations. You both look wonderful — wishing you a very happy life together."</p>
+        <p style="margin-top:10px;"><strong>To a stranger:</strong> "How do you know the family?" — then listen.</p>
+        <p style="margin-top:10px;"><strong>On leaving:</strong> "Beautiful evening. Thank you again — I'll let you get back to your guests."</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-guide" class="panel">
+    <div class="data-card">
+      <h2>EDC BRIEFING</h2>
+      <p>Reference material only — travel-EDC videos to watch before you pack. The global media widget (bottom right) controls whichever stream is active.</p>
+
+      <div class="video-container">
+        <div id="yt-player-0"></div>
       </div>
 
-      <div class="itinerary-day">
-        <h3>VOLUNTEER DAY 2 — FRI 31 JUL</h3>
-        <ul>
-          <li><strong>Midday:</strong> "Postcard You'll Never Send" — spare paper, guests write to their past/future self, a few read anonymously later. <em>Backup:</em> a 10-minute guided breathing/stretch session in the existing yoga space, no instructor required.</li>
-          <li><strong>Evening:</strong> goLOCAL pitch session over chai (ties directly into the promotion ideas above). <em>Backup:</em> board-game speed-swap — tables rotate games from the existing games-room stock every 15 minutes.</li>
-        </ul>
-      </div>
-
-      <div class="itinerary-day">
-        <h3>VOLUNTEER DAY 3 — SAT 01 AUG</h3>
-        <ul>
-          <li><strong>Midday:</strong> A 20-minute Ganga ghat walk with one real question per person ("best decision you made this year") to spark conversation among strangers. <em>Backup:</em> common-area trivia — Rishikesh/Himalaya/Beatles Ashram facts, written up in the Classmate notebook, zero internet needed.</li>
-          <li><strong>Evening:</strong> Live-jamming night (already scheduled) with you MC-ing a 2-song "audience requests only" segment to pull in non-musicians. <em>Backup:</em> a Silent Reading Party — everyone reads whatever they've got (or borrows from the hostel shelf) for 30 minutes, then a 10-minute share-out — a hit with the quieter, well-read crowd.</li>
-        </ul>
-      </div>
-
-      <div class="itinerary-day">
-        <h3>VOLUNTEER DAY 4 — SUN 02 AUG</h3>
-        <ul>
-          <li><strong>Midday:</strong> A "watch me get this wrong" cook-along with the café staff (chai or a simple snack) that guests can join. <em>Backup:</em> a photo scavenger hunt confined entirely to hostel property — rooftop, courtyard, signage — so it works for every fitness level.</li>
-          <li><strong>Evening:</strong> Sports night (existing) plus a low-stakes "hostel Olympics" round — arm wrestling, paper-plane distance throw, one-leg balance. <em>Backup:</em> "Debate Club Lite" — a harmless topic like "is a hot dog a sandwich", two random guests argue it for 3 minutes each — scales well for the sharper, more argumentative crowd without alienating anyone else.</li>
-        </ul>
-      </div>
-
-      <div class="itinerary-day">
-        <h3>VOLUNTEER DAY 5 — MON 03 AUG</h3>
-        <ul>
-          <li><strong>Midday:</strong> An informal sun-salutation/stretch session in the yoga space, framed as a "pre-lunch reset." <em>Backup:</em> a quiet rooftop journaling hour, using your own notebook as the visual prompt — good for solo travelers who'd rather not join a group activity.</li>
-          <li><strong>Evening:</strong> Movie night (existing) with a "predict the ending" side bet on paper before the film starts. <em>Backup:</em> an "Ask a Local(ish)" open Q&A where you and any long-stay guests field newcomers' questions about Rishikesh — genuinely useful and good goodwill for the property.</li>
-        </ul>
-      </div>
-
-      <div class="itinerary-day">
-        <h3>VOLUNTEER DAY 6 — TUE 04 AUG (WRAP-UP)</h3>
-        <ul>
-          <li><strong>Midday:</strong> A "pack-and-swap" table where departing guests leave unwanted-but-useful items (chargers, snacks, guidebooks) for others. <em>Backup:</em> the rooftop farewell photo/note wall from the promotion section above.</li>
-          <li><strong>Evening:</strong> Lights-dimmed "campfire stories" in the common area — no fire needed, just chairs and one real travel story per person. <em>Backup:</em> an acoustic sing-along using whatever guests can hum or remember the words to — no mic or backing track required.</li>
-        </ul>
+      <div class="secondary-videos">
+        <h3>Supplementary Briefings</h3>
+        <div class="video-container">
+          <div id="yt-player-1"></div>
+        </div>
+        <div class="video-container">
+          <div id="yt-player-2"></div>
+        </div>
+        <div class="video-container">
+          <div id="yt-player-3"></div>
+        </div>
+        <div class="video-container">
+          <div id="yt-player-4"></div>
+        </div>
       </div>
     </div>
   </div>
 
 </div>
+</div>
 
 <footer id="site-footer" style="display:block;">
   <div class="footer-logo" onclick="activatePanel('panel-home')" style="cursor:pointer; padding: 25px 20px 5px; text-align:center;">
-    <div style="font-family:'Oswald',sans-serif; font-size:2.2rem; color:var(--surface); letter-spacing:2px; text-transform:uppercase; line-height:1;">RISHIKESH DEPLOYMENT</div>
-    <div style="font-family:'Fira Code',monospace; font-size:0.75rem; color:var(--safety-orange); letter-spacing:3px; margin-top:5px;">OP AREA: RISHIKESH, UTTARAKHAND // VOLUNTEERSHIP</div>
+    <div style="font-family:'Oswald',sans-serif; font-size:2.2rem; color:var(--surface); letter-spacing:2px; text-transform:uppercase; line-height:1;">JAIPUR DEPLOYMENT</div>
+    <div style="font-family:'Fira Code',monospace; font-size:0.75rem; color:var(--safety-orange); letter-spacing:3px; margin-top:5px;">OP AREA: LOHAGARH FORT, JAIPUR // WEDDING</div>
   </div>
   <div style="font-family:'Karla',sans-serif; font-style:italic; color:#FFD700; font-size:1.05rem; margin: 12px auto 20px; max-width:500px; text-align:center; padding:0 20px;">
-    Life is short and fast, so run and chase every second; be mad.
+    Two trains, two wedding days, one good jacket.
   </div>
   <div class="sitemap">
     <a onclick="activatePanel('panel-home')">Home</a> |
-    <a onclick="activatePanel('panel-guide')">EDC Briefing</a> |
-    <a onclick="activatePanel('panel-bag1')">Safari Basecamp</a> |
-    <a onclick="activatePanel('panel-bag2')">Safari Daypack</a> |
+    <a onclick="activatePanel('panel-bag1')">Suitcase</a> |
+    <a onclick="activatePanel('panel-bag2')">Laptop Bag</a> |
     <a onclick="activatePanel('panel-logistics')">Logistics</a> |
     <a onclick="activatePanel('panel-finances')">Finances</a> |
     <a onclick="activatePanel('panel-itinerary')">Itinerary</a> |
-    <a onclick="activatePanel('panel-volunteer')">Volunteer Playbook</a> |
-    <a href="mailto:tsopory@gmail.com?subject=Message from RISHIKESH DEPLOYMENT webpage&body=Hi,%0A%0AI'm reaching out from the RISHIKESH DEPLOYMENT webpage.%0A%0A">Contact Us</a>
+    <a onclick="activatePanel('panel-etiquette')">Etiquette</a> |
+    <a onclick="activatePanel('panel-guide')">EDC Briefing</a> |
+    <a href="mailto:tsopory@gmail.com?subject=Message from JAIPUR DEPLOYMENT webpage&body=Hi,%0A%0AI'm reaching out from the JAIPUR DEPLOYMENT webpage.%0A%0A">Contact Us</a>
   </div>
   <div class="footer-branding">MADE BY JAKE FOR JAKE</div>
   <div class="footer-disclaimer">
@@ -1543,151 +1517,33 @@
     }
   }
 
-  // SAVE SLOT / RESUME LOGIC
-  const SAVE_SLOT_KEY = 'rishikesh-deployment-save-slot-v1';
-  let saveSlotReady = false;
-  let pendingSaveSlot = null;
-  let scrollSaveTimer = null;
-
-  function getActivePanelId() {
-    const activePanel = document.querySelector('.panel.active');
-    return activePanel ? activePanel.id : 'panel-home';
-  }
-
-  function getOpenIds(selector, prefixToRemove = '') {
-    return Array.from(document.querySelectorAll(selector)).map((node) => {
-      return prefixToRemove && node.id.startsWith(prefixToRemove)
-        ? node.id.slice(prefixToRemove.length)
-        : node.id;
-    }).filter(Boolean);
-  }
-
-  function readSaveSlot() {
-    try {
-      const raw = localStorage.getItem(SAVE_SLOT_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch (error) {
-      localStorage.removeItem(SAVE_SLOT_KEY);
-      return null;
-    }
-  }
-
-  function writeSaveSlot() {
-    if (!saveSlotReady) return;
-
-    const saveData = {
-      panelId: getActivePanelId(),
-      scrollY: Math.max(0, Math.round(window.scrollY || 0)),
-      openCards: getOpenIds('.arsenal-item.open', 'wrap-'),
-      openSops: getOpenIds('.sop-body.open'),
-      savedAt: new Date().toISOString()
-    };
-
-    localStorage.setItem(SAVE_SLOT_KEY, JSON.stringify(saveData));
-  }
-
-  function showResumeGate(saveData) {
-    pendingSaveSlot = saveData;
-
-    const panelName = saveData.panelId
-      ? saveData.panelId.replace('panel-', '').replace(/-/g, ' ').toUpperCase()
-      : 'HOME BASE';
-    const copy = document.getElementById('resume-copy');
-    copy.textContent = `Last checkpoint: ${panelName}. Resume where you left off, or start fresh from Home Base.`;
-
-    document.getElementById('resume-gate').hidden = false;
-  }
-
-  function hideResumeGate() {
-    document.getElementById('resume-gate').hidden = true;
-  }
-
-  function restoreOpenState(saveData) {
-    document.querySelectorAll('.arsenal-item.open').forEach((card) => {
-      card.classList.remove('open');
-      const icon = card.querySelector('.expand-icon');
-      if (icon) icon.textContent = '+';
-    });
-
-    (saveData.openCards || []).forEach((id) => {
-      const card = document.getElementById(`wrap-${id}`);
-      if (!card) return;
-      card.classList.add('open');
-      const icon = card.querySelector('.expand-icon');
-      if (icon) icon.textContent = '✕';
-    });
-
-    document.querySelectorAll('.sop-body.open').forEach((sop) => sop.classList.remove('open'));
-    document.querySelectorAll('.sop-header span').forEach((span) => {
-      span.textContent = span.textContent.replace('[-]', '[+]');
-    });
-
-    (saveData.openSops || []).forEach((id) => {
-      const sop = document.getElementById(id);
-      if (!sop) return;
-      sop.classList.add('open');
-
-      const header = document.querySelector(`.sop-header[onclick*="${id}"]`);
-      const span = header ? header.querySelector('span') : null;
-      if (span) span.textContent = span.textContent.replace('[+]', '[-]');
-    });
-  }
-
-  function startOverDeployment() {
-    localStorage.removeItem(SAVE_SLOT_KEY);
-    pendingSaveSlot = null;
-    hideResumeGate();
-    saveSlotReady = true;
-    activatePanel('panel-home', { scroll: false, persist: false });
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    writeSaveSlot();
-  }
-
-  function resumeDeployment() {
-    const saveData = pendingSaveSlot || readSaveSlot();
-    hideResumeGate();
-    saveSlotReady = true;
-
-    if (!saveData || !document.getElementById(saveData.panelId)) {
-      startOverDeployment();
-      return;
-    }
-
-    activatePanel(saveData.panelId, { scroll: false, persist: false });
-    restoreOpenState(saveData);
-    requestAnimationFrame(() => {
-      window.scrollTo({ top: saveData.scrollY || 0, behavior: 'auto' });
-      writeSaveSlot();
-    });
-  }
-
-  function bootSaveSlot() {
-    const saveData = readSaveSlot();
-    if (saveData && document.getElementById(saveData.panelId)) {
-      showResumeGate(saveData);
-    } else {
-      localStorage.removeItem(SAVE_SLOT_KEY);
-      saveSlotReady = true;
-      writeSaveSlot();
-    }
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!saveSlotReady) return;
-    clearTimeout(scrollSaveTimer);
-    scrollSaveTimer = setTimeout(writeSaveSlot, 180);
-  }, { passive: true });
-
-  window.addEventListener('beforeunload', writeSaveSlot);
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') writeSaveSlot();
-  });
-
   // BOOT SEQUENCE (login/loading screens removed — HUD is visible immediately)
   window.onload = () => {
     setTimeout(() => document.getElementById('media-widget').classList.add('visible'), 800);
-    bootSaveSlot();
   };
+
+  /* ── CURRENT UPDATE / CURRENT THINKING (localStorage) ── */
+  function bindLiveNote(inputId, metaId, storageKey) {
+    const input = document.getElementById(inputId);
+    const meta = document.getElementById(metaId);
+    if (!input) return;
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) input.value = saved;
+    } catch (e) {}
+    let timer = null;
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        try {
+          localStorage.setItem(storageKey, input.value);
+          if (meta) meta.textContent = 'Saved locally — ' + new Date().toLocaleTimeString();
+        } catch (e) {}
+      }, 400);
+    });
+  }
+  bindLiveNote('current-update', 'current-update-meta', 'jaipur-current-update-v1');
+  bindLiveNote('current-thinking', 'current-thinking-meta', 'jaipur-current-thinking-v1');
 
   /* ── OPERATOR BADGE ── */
   function toggleBadge(e) {
@@ -1700,25 +1556,37 @@
     document.getElementById('badge-dropdown').classList.remove('open');
   });
 
-  // CLOCK
-  const tZero = new Date('July 29, 2026 00:10:00').getTime();
+  // CLOCK — Haldi, 27 Dec 2026, 11:00 AM IST
+  const tZero = new Date('2026-12-27T11:00:00+05:30').getTime();
   function syncClock() {
     const now = new Date().getTime();
     const delta = tZero - now;
-    if (delta < 0) return document.getElementById('countdown-timer').innerHTML = "STATUS: DEPLOYED";
+    const header = document.getElementById('countdown-timer');
+    const home = document.getElementById('home-countdown');
+    if (delta < 0) {
+      if (header) header.innerHTML = "STATUS: WEDDING MODE";
+      if (home) home.textContent = "WEDDING MODE";
+      return;
+    }
     const d = Math.floor(delta / (1000 * 60 * 60 * 24)), h = Math.floor((delta % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const m = Math.floor((delta % (1000 * 60 * 60)) / (1000 * 60)), s = Math.floor((delta % (1000 * 60)) / 1000);
-    document.getElementById('countdown-timer').innerHTML = `T MINUS: ${d}D : ${String(h).padStart(2,'0')}H : ${String(m).padStart(2,'0')}M : ${String(s).padStart(2,'0')}S`;
+    const text = `${d}D : ${String(h).padStart(2,'0')}H : ${String(m).padStart(2,'0')}M : ${String(s).padStart(2,'0')}S`;
+    if (header) header.innerHTML = `HALDI T MINUS: ${text}`;
+    if (home) home.textContent = text;
   }
   setInterval(syncClock, 1000); syncClock();
 
-  function addToCalendar() {
+  function addEventToCalendar(title, start, end, details, location) {
     const gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-      '&text=zingbus+%E2%80%93+Delhi+to+Rishikesh' +
-      '&dates=20260728T184000Z%2F20260728T191000Z' +
-      '&details=zingbus%0APNR%3A+ZB260721182119536%0ASeat%3A+UD5%0A%F0%9F%9A%8C+Pickup%3A+Counter+54%2C+Anand+Vihar+ISBT+at+12%3A10+AM%0AMarshal%3A+8287009889' +
-      '&location=Anand+Vihar+ISBT%2C+New+Delhi';
+      '&text=' + encodeURIComponent(title) +
+      '&dates=' + start + '%2F' + end +
+      '&details=' + encodeURIComponent(details) +
+      '&location=' + encodeURIComponent(location);
     window.open(gcalUrl, '_blank');
+  }
+
+  function addToCalendar() {
+    addEventToCalendar('Haldi — Lohagarh Fort', '20261227T053000Z', '20261227T073000Z', 'Haldi ceremony. 11:00 AM IST. Lohagarh Fort, Jaipur.', 'Lohagarh Fort, Jaipur');
   }
 
   // NAV & SOP TOGGLERS
@@ -1740,10 +1608,6 @@
     if (options.scroll !== false) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    if (options.persist !== false) {
-      requestAnimationFrame(writeSaveSlot);
-    }
   }
 
   function toggleSOP(sopId, headerElement) {
@@ -1756,88 +1620,60 @@
       body.classList.add('open');
       span.textContent = span.textContent.replace('[+]', '[-]');
     }
-    requestAnimationFrame(writeSaveSlot);
   }
 
   // PRODUCT DATABASE
-  const dataSafari = [
+  const dataSuitcase = [
     {
-      id: "saf-med1", title: "CRITICAL: Morning Meds", spec: "Oxcarbazepine 450 mg", priority: true,
-      images: ["https://cdn.platinumrx.in/meds-prescription/2a370f51-bf1a-4d88-96bc-2eb5e8c84afa_wm.png"],
-      desc: "Backup/Primary reserve. DO NOT FORGET. Consume immediately upon waking.",
-      details: "Dosage: 450mg | Schedule: Morning Routine",
-      buyLinks: []
-    },
-    {
-      id: "saf-med2", title: "CRITICAL: Evening Meds", spec: "Oxcarbazepine 600mg & Clobazam 10mg", priority: true,
-      images: [
-        "https://5.imimg.com/data5/SELLER/Default/2024/5/418719156/BB/OW/RV/121550351/oxcarbazepine-600mg-tablet.jpeg",
-        "https://images.dawaadost.com/cdn-cgi/image/fit=cover,height=300,format=webp/https://storage.googleapis.com/dawaadost.appspot.com/main_images/1699249769002_I91793.jpeg"
-      ],
-      desc: "Backup/Primary reserve. DO NOT FORGET. Consume post dinner before sleep.",
-      details: "Dosage: 600mg + 10mg | Schedule: Evening Routine",
-      buyLinks: []
-    },
-    {
-      id: "saf-1", title: "Safari Seek Backpack", spec: "Primary Overnighter Bag",
-      images: ["https://cdn.shopify.com/s/files/1/0651/0847/6121/products/Seek_BP_PDP-02_3000x.jpg?v=1658913811"],
-      desc: "Your main basecamp bag. Stores all clothing and non essential daily items.",
-      details: "Capacity: Approx 30 40L | Features: Laptop compartment, easy access zips.",
-      buyLinks: []
-    },
-    {
-      id: "saf-3", title: "Main Clothing Matrix", spec: "8 Day Outerwear & Undergarments",
-      images: ["https://images.unsplash.com/photo-1544441893-675973e31985?w=400&q=80"], 
-      desc: "<strong>What to pack:</strong> 5-6x Quick dry t-shirts & shirts, 3x Shorts/knickers, 5-6x Underwear, 5-6x Undershirts (vests), 2-3x Cut-sleeve t-shirts, 1x Pajama, 2-3x Pairs of socks.<br><br><strong>Why:</strong> Quick dry materials are essential as there will be no laundry facilities used during the deployment.",
-      details: "Method: Army Ranger Roll (Pack tightly as vertical logs for visual access).",
-      buyLinks: []
-    },
-    {
-      id: "saf-4", title: "Woodland Casual Lace-Up", spec: "Transit Footwear",
+      id: "suit-1", title: "Suitcase", spec: "Main Luggage — model, size & images coming soon",
       images: [],
-      desc: "Woodland lace-ups for transit and dry walks — same wearing pattern as before (Bata slot). Packed flat at the base of the bag.",
-      details: "Layer: Bottom Base Layer | Protects bag structure.",
+      desc: "Your main checked luggage for the Jaipur run. The model, size and images will be added as soon as they're confirmed. Until then, use this as the checklist anchor for everything that stays at the stay.",
+      details: "Role: Main luggage | Stays: At the stay, not at the events | Status: Details pending",
+      buyLinks: []
+    },
+    {
+      id: "suit-2", title: "JBL Flip Essential 2", spec: "Portable Bluetooth Speaker",
+      images: ["https://in.jbl.com/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw64161158/JBL_FLIP_ESSENTIAL_2_3_4_RIGHT_36370_x6.png?sw=535&sh=535"],
+      desc: "Music for the room and the buffer day. Wrap it in a shirt so it doesn't knock around in transit. Charge it before you leave.",
+      details: "Type: Portable Bluetooth speaker | Role: Room / downtime | Charging: USB-C",
+      buyLinks: [{ text: "VIEW ON JBL", link: "https://in.jbl.com/" }]
+    },
+    {
+      id: "suit-3", title: "Woodland Birkenstock-Style Sandals", spec: "Replaces the Woodland Casual Lace-Up",
+      images: [],
+      desc: "The Birkenstock-style Woodland pair — easy on/off for the Haldi, the fort, and the buffer day. Packed at the base of the suitcase.",
+      details: "Brand: Woodland | Style: Birkenstock-style casual sandal | Role: Day footwear",
       buyLinks: [
-        { text: "VIEW ON WOODLAND", link: "https://www.woodlandworldwide.com/collections/men/casuals_lace_up" },
-        { text: "SEARCH ON AMAZON", link: "https://www.amazon.in/s?k=woodland+casual+lace+up+shoes+men" }
+        { text: "VIEW ON WOODLAND", link: "https://www.woodlandworldwide.com/" },
+        { text: "SEARCH ON AMAZON", link: "https://www.amazon.in/s?k=woodland+birkenstock+sandals+men" }
       ]
     },
     {
-      id: "saf-5", title: "Miniso Clogs (White)", spec: "Hostel & Monsoon Footwear — Miniso's Crocs-style Clogs",
-      images: [
-        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT7TfadX05mNNX1Py900pFPurzNF01mtvbwmLGqG5z9NA8tuIOjULR-q8qDjv7tIXko9bJhZqRj4q3MqpjzVqHhyAvDePGIEGQEEXb0cZba0hXgbpyAas3gKQ",
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIjmc5w0w50lkDy6_hLTCdX77d6NKKvQyH3mMM2iOwu7fTJvqaaSzV4bA&s=10"
-      ],
-      desc: "<span class='highlight' style='background: var(--med-alert);'>[WORN ALWAYS & ON DEPARTURE]</span> White clogs for constant hostel use and heavy rain conditions — Miniso's own version of the Crocs-style clog.",
-      details: "Status: On Person / Base Layer when packed.",
+      id: "suit-4", title: "Clothing Matrix", spec: "5 Days + 3 Wedding Outfits",
+      images: ["https://images.unsplash.com/photo-1544441893-675973e31985?w=400&q=80"],
+      desc: "<strong>Travel (26 Dec):</strong> comfortable layers — chinos/joggers, t-shirt, light jacket, sneakers.<br><br><strong>Haldi (27 AM):</strong> light-coloured kurta or linen shirt + chinos. Something you don't mind getting turmeric on. Sandals.<br><br><strong>Sangeet (27 PM):</strong> festive Indo-Western / embroidered kurta / bandhgala + loafers. Jacket or stole for the cold.<br><br><strong>Wedding (28):</strong> formal sherwani / suit / kurta-jacket + dress shoes. Pocket square, watch, belt.<br><br><strong>After Party (28 PM):</strong> smart casual — change into something comfortable but still put-together.<br><br><strong>Buffer + Return (29–30):</strong> casual travel clothes, hoodie, comfortable shoes.<br><br><strong>Basics:</strong> 5–6x innerwear, 4–5x undershirts, 3–4x socks, 1–2x sleepwear, 1x belt, 1x watch, 1x stole/jacket.",
+      details: "Method: Ranger-roll day clothes; keep the three wedding outfits flat on top. Jaipur nights drop to ~9°C — layers are non-negotiable.",
       buyLinks: []
     },
     {
-      id: "saf-6", title: "MacBook Air M2", spec: "16GB RAM / 256GB Storage",
-      images: ["https://inspireonline.in/cdn/shop/files/MacBook_Air_13_in_Midnight_PDP_Image_Position-3_caEN.jpg?v=1730310961&width=2890"],
-      desc: "Main laptop. Stays in the Safari Basecamp bag, not the daily carry — pull it out only when you're actually settled somewhere to work.",
-      details: "Chip: Apple M2 | RAM: 16GB | Storage: 256GB",
-      buyLinks: []
-    },
-    {
-      id: "saf-7", title: "Decathlon MT50 Poncho", spec: "Pale Blue Rain Shield",
-      images: ["https://contents.mediadecathlon.com/p2393309/966d9acbce8e559977cf3c42ce6b3177/p2393309.jpg"],
-      desc: "Moved over from the daypack. Fold flat and store near the top of the bag for quick access on rainy days.",
-      details: "Fit: Adult | Waterproof full-body coverage.",
+      id: "suit-5", title: "Toiletry Kit", spec: "Freshen-Up + Cold-Weather Skin",
+      images: [],
+      desc: "Brush, paste, face wash, moisturiser, lip balm, deodorant, razor and any personal meds. Jaipur is dry and cold — moisturiser and lip balm matter more than you think.",
+      details: "Role: Top layer of the suitcase | Keep: Liquids in a leak-proof pouch",
       buyLinks: []
     }
   ];
 
-  const dataDecathlon = [
+  const dataLaptopBag = [
     {
-      id: "dec-med1", title: "CRITICAL: Morning Meds", spec: "Oxcarbazepine 450 mg", priority: true,
+      id: "lap-med1", title: "CRITICAL: Morning Meds", spec: "Oxcarbazepine 450 mg", priority: true,
       images: ["https://cdn.platinumrx.in/meds-prescription/2a370f51-bf1a-4d88-96bc-2eb5e8c84afa_wm.png"],
       desc: "DO NOT FORGET. Consume immediately upon waking.",
       details: "Dosage: 450mg | Schedule: Morning Routine",
       buyLinks: []
     },
     {
-      id: "dec-med2", title: "CRITICAL: Evening Meds", spec: "Oxcarbazepine 600mg & Clobazam 10mg", priority: true,
+      id: "lap-med2", title: "CRITICAL: Evening Meds", spec: "Oxcarbazepine 600mg & Clobazam 10mg", priority: true,
       images: [
         "https://5.imimg.com/data5/SELLER/Default/2024/5/418719156/BB/OW/RV/121550351/oxcarbazepine-600mg-tablet.jpeg",
         "https://images.dawaadost.com/cdn-cgi/image/fit=cover,height=300,format=webp/https://storage.googleapis.com/dawaadost.appspot.com/main_images/1699249769002_I91793.jpeg"
@@ -1847,155 +1683,119 @@
       buyLinks: []
     },
     {
-      id: "dec-1", title: "Safari Daypack Backpack 15L", spec: "Tactical EDC Rig",
+      id: "lap-1", title: "Safari Solace 30L Laptop Backpack", spec: "Daily Carry — Dark Grey",
+      images: [
+        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71cw9gH8flL._SL1500_.jpg",
+        "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/712G1xU9tCL._SL1500_.jpg"
+      ],
+      desc: "2 compartments, raincover, organizer, anti-theft pocket, trolley sleeve, bottle holder, front pocket. Your personal item on both trains and your day bag at the fort.",
+      details: "Brand: Safari | Capacity: 30L | Colour: Dark Grey | Features: 2 compartments, raincover, organizer, anti-theft pocket, trolley sleeve, bottle holder, front pocket",
+      buyLinks: [{ text: "VIEW ON AMAZON", link: "https://www.amazon.in/s?k=safari+solace+30l+laptop+backpack" }]
+    },
+    {
+      id: "lap-2", title: "MacBook Air M2", spec: "16GB RAM / 256GB Storage",
+      images: ["https://inspireonline.in/cdn/shop/files/MacBook_Air_13_in_Midnight_PDP_Image_Position-3_caEN.jpg?v=1730310961&width=2890"],
+      desc: "Main laptop. Lives in the padded compartment of the Safari Solace. Pull it out only when you're settled — not at the wedding.",
+      details: "Chip: Apple M2 | RAM: 16GB | Storage: 256GB",
+      buyLinks: []
+    },
+    {
+      id: "lap-3", title: "Borosil Hydra & Nova Flasks", spec: "Dual Hydration Pillars", freq: true,
+      images: ["https://rukmini1.flixcart.com/image/1500/1500/xif0q/bottle/w/w/3/400-vacuum-insulated-stainless-steel-tea-coffee-thermos-flask-original-imag9ey2hxruchaj.jpeg?q=70"],
+      desc: "Black 260ml for coffee. Blue 500ml for water. Stand them vertically in the bottle holders or against the interior edges.",
+      details: "Material: Double Wall Stainless Steel Vacuum Insulated.",
+      buyLinks: []
+    },
+    {
+      id: "lap-4", title: "Anker Power Bank (20K, 87W)", spec: "Built-In USB-C Cable",
+      images: ["https://cdn.shopify.com/s/files/1/0493/9834/9974/files/A1383011-F0_A1383H11_Product_Image.png?v=1773225296&width=1600"],
+      desc: "Pack at the bottom of the main compartment for weight distribution. Strong enough to fully charge the MacBook Air once if needed.",
+      details: "Capacity: 20,000mAh | Output: 87W USB-C PD | Built-in USB-C cable.",
+      buyLinks: []
+    },
+    {
+      id: "lap-5", title: "Tech Pouch", spec: "Audio + Cable Organizer",
       images: [],
-      desc: "Carries all daily essentials. Replaces the old Decathlon 15L Messenger. DO NOT leave this bag unattended.",
-      details: "Brand: Safari | Capacity: 15L | Form: Daypack.",
+      desc: "Holds the Sennheiser IE 200, Snowsky Echo Mini, Portronics DAC, FiiO BTR11, Marshall Milton ANC and the Xiaomi charger. One grab gets the whole audio kit on the train.",
+      details: "Role: Tech organization | Contents: IEMs, DAP, DAC, BT amp, headphones, charger, cables",
       buyLinks: []
     },
     {
-      id: "dec-2", title: "Nothing Phone 2a Plus", spec: "Primary Comms",
-      images: ["https://www.androidcrunch.com/wp-content/uploads/2024/07/Nothing-Phone-2a-Plus-back.webp"],
-      desc: "Houses your Jio SIM, digital tickets, and emergency contacts. Keep in front pocket.",
-      details: "SoC: Dimensity 7350 Pro | OS: Nothing OS | Battery: 5000mAh.",
-      buyLinks: []
-    },
-    {
-      id: "dec-4", title: "OnePlus Buds 2 Pro", spec: "Wireless Audio / ANC", freq: true,
-      images: ["https://img.tatacliq.com/images/i11/437Wx649H/MP000000017613597_437Wx649H_202305191657424.jpeg"],
-      desc: "Primary wireless audio for bus rides and noise cancellation.",
-      details: "ANC: Up to 48dB | Audio: Spatial Audio Support | Format: TWS.",
-      buyLinks: []
-    },
-    {
-      id: "dec-5", title: "Sennheiser IE 200", spec: "Audiophile IEM",
+      id: "lap-6", title: "Sennheiser IE 200", spec: "Audiophile IEM",
       images: ["https://in.sennheiser-hearing.com/cdn/shop/products/IE200_FC04.png?v=1752514125"],
-      desc: "Zero latency, high fidelity audio.",
+      desc: "Zero latency, high fidelity audio. Lives in the tech pouch.",
       details: "Type: Wired In Ear Monitor | Sound: Diffuse field equalization.",
       buyLinks: []
     },
     {
-      id: "dec-5b", title: "Snowsky Echo Mini", spec: "Digital Audio Player / DAC",
-      images: [], 
-      desc: "Dedicated audio engine. Pair with the IE 200s for focused listening.",
+      id: "lap-7", title: "Snowsky Echo Mini", spec: "Digital Audio Player / DAC",
+      images: [],
+      desc: "Dedicated audio engine. Pair with the IE 200s for focused listening on the train.",
       details: "Type: DAP / DAC | Connection: Type C / 3.5mm.",
       buyLinks: []
     },
     {
-      id: "dec-5c", title: "Portronics Type C to 3.5mm DAC", spec: "Wired Audio Dongle",
+      id: "lap-8", title: "Portronics Type C to 3.5mm DAC", spec: "Wired Audio Dongle",
       images: ["https://m.media-amazon.com/images/I/61Lfhj2LdxL._SL1500_.jpg"],
-      desc: "Wired link for the IE 200s to the Nothing Phone 2a Plus. Compact, no-fuss dongle carry.",
+      desc: "Wired link for the IE 200s to the Vivo V60. Compact, no-fuss dongle carry.",
       details: "Type: USB-C to 3.5mm Headphone Jack Adapter with DAC | Brand: Portronics",
       buyLinks: []
     },
     {
-      id: "dec-5d", title: "FiiO BTR11", spec: "Portable Bluetooth DAC / AMP",
+      id: "lap-9", title: "FiiO BTR11", spec: "Portable Bluetooth DAC / AMP",
       images: ["https://www.headphonezone.in/cdn/shop/files/Headphone-Zone-FiiO-BRT11-black-09.jpg?v=1728382591&width=1000"],
       desc: "Clip-on wireless DAC/AMP. Pairs over Bluetooth for IEM/headphone use on the go.",
       details: "⏳ Battery Life: Upto 15 Hours | 🔋 Battery Capacity: 120mAh | Connection: Bluetooth + 3.5mm",
       buyLinks: []
     },
     {
-      id: "dec-marshall", title: "Marshall Milton ANC", spec: "Over-Ear Wireless ANC Headphones", freq: true,
+      id: "lap-10", title: "Marshall Milton ANC", spec: "Over-Ear Wireless ANC Headphones", freq: true,
       images: ["https://images.ctfassets.net/javen7msabdh/15dV36hVmwdjn4g15QQXh9/5d3c40f3dad73752b5784567ffa8a814/milton-anc_pdp_gallery_desktop_01_2x.jpg?w=2880&fm=avif&q=100"],
-      desc: "Long-haul comfort pick for the overnight zingbus ride and quiet evenings at the hostel.",
+      desc: "Long-haul comfort for the train and quiet evenings at the stay. The ANC is the point — use it.",
       details: "Type: Over-Ear Wireless | Feature: Active Noise Cancellation",
       buyLinks: []
     },
     {
-      id: "dec-psp", title: "Sony PSP 3000 & Case", spec: "Retro Handheld Gaming",
-      images: [
-        "https://m.media-amazon.com/images/I/615gWr9r13L._SL1500_.jpg",
-        "https://m.media-amazon.com/images/I/41czNHD99GL._SL1024_.jpg"
-      ],
-      desc: "PSP 3000 in case, with games loaded and saves. Running Homebrew/CFW. Confirmed for this trip.",
-      details: "Pros: Offline entertainment for downtime between duty hours. Cons: Extra weight, another battery to manage.",
-      buyLinks: []
-    },
-    {
-      id: "dec-psp-cable", title: "PSP Charging Cable", spec: "Proprietary Power",
-      images: ["https://m.media-amazon.com/images/I/61fTYT1o3xL._SL1500_.jpg"],
-      desc: "Required to keep the PSP alive alongside it.",
-      details: "Connection: USB to DC Barrel Jack.",
-      buyLinks: []
-    },
-    {
-      id: "dec-notebook", title: "Classmate Long Notebook + Pen & Mechanical Pencil", spec: "Field Journal / Notes",
-      images: ["https://m.media-amazon.com/images/I/71eUzzHnzEL._SL1500_.jpg"],
-      desc: "For volunteer notes, journaling, and jotting down research/book ideas on the go. Keep with the pen and mechanical pencil in the same pocket as the Camus book.",
-      details: "Format: Classmate Long Notebook | Includes: 1x Pen, 1x Mechanical Pencil",
-      buyLinks: [{ text: "RESTOCK ON AMAZON", link: "https://www.amazon.in/s?k=classmate+long+notebook" }]
-    },
-    {
-      id: "dec-11", title: "Xiaomi 45W Mini GaN Charger", spec: "Hostel & Transit Charger",
+      id: "lap-11", title: "Xiaomi 45W Mini GaN Charger", spec: "Compact Fast Charger",
       images: ["https://i03.appmifile.com/75_item_in/09/02/2026/7d1ebdef99348f9309e89f29dd265514.png?thumb=1&f=webp&q=85"],
-      desc: "Compact high-speed charging block. Replaces the old Apple 30W adapter. Kept in the daypack for emergency quick charges.",
+      desc: "Compact high-speed charging block. One charger for the laptop, phone and power bank. Lives in the tech pouch.",
       details: "Wattage: 45W | Port: USB C | Format: Indian Plug | Type: Mini GaN.",
       buyLinks: []
     },
     {
-      id: "dec-umbrella", title: "Umbrella", spec: "Compact Rain Cover",
-      images: [],
-      desc: "Lives in the daypack for daily carry — the MT50 poncho stays back in the Safari basecamp bag.",
-      details: "Type: Compact folding umbrella.",
+      id: "lap-12", title: "Vivo V60 + 256GB", spec: "Primary Comms",
+      images: ["https://sell.gameloot.in/wp-content/uploads/sites/2/2026/04/Vivo-V60-5G.jpg"],
+      desc: "Houses your SIM, digital tickets and emergency contacts. Keep it in the front pocket, not the main compartment.",
+      details: "Storage: 256GB | Role: Primary phone | Keep: Front pocket / on person",
       buyLinks: []
     },
     {
-      id: "dec-tote", title: "Decathlon 15L Foldable Tote", spec: "Emergency / Extras Shopping Bag",
-      images: ["https://contents.mediadecathlon.com/p1757608/a8125e8c825ce24150b4399cfc9d5a00/p1757608.jpg"],
-      desc: "Packs flat inside the daypack, unfolds when you need extra carry capacity — overflow shopping, wet clothes, extra snacks, whatever comes up. <br><br><span style='font-size:0.8rem; color: var(--ink-muted); font-style: italic;'>★ Reference image only — actual bag is grey and blue in colour. Same function/use, could be a different model or slightly different from what's pictured.</span>",
-      details: "Capacity: 15L | Form: Foldable Tote / Shopping Bag | Colour: Grey & Blue",
-      buyLinks: [{ text: "VIEW ON DECATHLON", link: "https://www.decathlon.in/" }]
+      id: "lap-13", title: "Classmate Long Notebook + Pen & Mechanical Pencil", spec: "Field Journal / Notes",
+      images: ["https://m.media-amazon.com/images/I/71eUzzHnzEL._SL1500_.jpg"],
+      desc: "For notes, reminders and the occasional thought worth keeping. Keep it with the pen and mechanical pencil in the same pocket.",
+      details: "Format: Classmate Long Notebook | Includes: 1x Pen, 1x Mechanical Pencil",
+      buyLinks: [{ text: "RESTOCK ON AMAZON", link: "https://www.amazon.in/s?k=classmate+long+notebook" }]
     },
     {
-      id: "dec-6", title: "Blue Tokai Easy Pour", spec: "Monsoon Malabar Mixed Bags",
+      id: "lap-14", title: "Blue Tokai Easy Pour", spec: "Mixed Bags",
       images: ["https://bluetokaicoffee.com/cdn/shop/files/MixedBag__Front_c9b610f1-ce4a-4b53-8b30-f6ca758eb6bb.jpg?v=1717566490&width=1800"],
-      desc: "Daily ration: 3 to 6 bags a day. Keep in internal mesh pockets.",
+      desc: "Daily coffee ration. Keep the bags in an internal mesh pocket so they don't get crushed.",
       details: "Format: Pour over | Roast: Mixed/Medium | Pack: 10 Bags.",
       buyLinks: [{ text: "RESTOCK BLUE TOKAI", link: "https://bluetokaicoffee.com/products/easy-pour-mixed-box" }]
     },
     {
-      id: "dec-food1", title: "Tactical Rations: Carbs & Sugar", spec: "Lays, Too Yumm & Oreos",
-      images: [
-        "https://m.media-amazon.com/images/I/61Avcwja1BL._SL1000_.jpg",
-        "https://www.bbassets.com/media/uploads/p/l/40217413_3-too-yumm-potato-chips-spanish-tomato.jpg",
-        "https://www.quickpantry.in/cdn/shop/products/cadbury-oreo-creame-biscuit-vanilla-46-3-g-quick-pantry.jpg?v=1710538227"
-      ],
-      desc: "Quick carb energy and morale boosters. Keep in outer zip to prevent crushing.",
-      details: "Contents: 1x Lays, 1x Too Yumm (Spanish Tomato/Masala), 1x Oreo Pack",
-      buyLinks: [
-        { text: "RESTOCK LAYS", link: "https://www.amazon.in/s?k=lays+chips" },
-        { text: "RESTOCK TOO YUMM", link: "https://www.zeptonow.com/search?q=too%20yumm" },
-        { text: "RESTOCK OREOS", link: "https://www.amazon.in/s?k=oreo+biscuits" }
-      ]
+      id: "lap-15", title: "SuperYou Wafer Protein Bars", spec: "Travel Nutrition",
+      images: ["https://superyou.in/cdn/shop/files/1_56560ed0-a49d-4e8f-8478-76fe3cdffbb8.jpg?v=1788931033"],
+      desc: "Light, low-mess protein for train rides and the gap between functions. Keep a couple in the front pocket and the rest in the main compartment.",
+      details: "Brand: SuperYou | Format: Wafer protein bars | Role: Travel nutrition",
+      buyLinks: [{ text: "VIEW ON SUPERYOU", link: "https://superyou.in/" }]
     },
     {
-      id: "dec-food2", title: "Tactical Rations: Protein", spec: "Yoga Bar & Max Protein",
-      images: [
-        "https://www.bbassets.com/media/uploads/p/l/30012170_11-yoga-bar-multigrain-energy-bar-chocolate-chunk-nut.jpg",
-        "https://images.apollo247.in/pub/media/catalog/product/R/I/RIT0154_1-AUG23_1.jpg",
-      ],
-      desc: "Heavy sustainment for treks. Do not consume casually.",
-      details: "Contents: Yogabar Multigrain (Choco Chunk), Max Protein Daily (Choco Classic), Max Protein Daily (Choco Almond)",
-      buyLinks: [
-        { text: "YOGABAR (ZEPTO)", link: "https://www.zeptonow.com/search?q=yogabar" },
-        { text: "MAX PROTEIN CLASSIC (AMAZON)", link: "https://www.amazon.in/s?k=max+protein+choco+classic" },
-        { text: "MAX PROTEIN ALMOND (AMAZON)", link: "https://www.amazon.in/s?k=max+protein+choco+almond" }
-      ]
-    },
-    {
-      id: "dec-7", title: "Borosil Hydra & Nova Flasks", spec: "Dual Hydration Pillars", freq: true,
-      images: ["https://rukmini1.flixcart.com/image/1500/1500/xif0q/bottle/w/w/3/400-vacuum-insulated-stainless-steel-tea-coffee-thermos-flask-original-imag9ey2hxruchaj.jpeg?q=70"],
-      desc: "Black 260ml for Coffee. Blue 500ml for Water. Pack vertically on the sides of the messenger bag.",
-      details: "Material: Double Wall Stainless Steel Vacuum Insulated.",
-      buyLinks: []
-    },
-    {
-      id: "dec-8", title: "Anker Power Bank (20K, 87W)", spec: "Built-In USB-C Cable",
-      images: ["https://cdn.shopify.com/s/files/1/0493/9834/9974/files/A1383011-F0_A1383H11_Product_Image.png?v=1773225296&width=1600"],
-      desc: "Pack at the very bottom of the bag for weight distribution. Strong enough to fully charge the MacBook Air once if needed.",
-      details: "Capacity: 20,000mAh | Output: 87W USB-C PD | Built-in USB-C cable.",
-      buyLinks: []
+      id: "lap-16", title: "Decathlon 15L Foldable Tote", spec: "Emergency / Extras Shopping Bag",
+      images: ["https://contents.mediadecathlon.com/p1757608/a8125e8c825ce24150b4399cfc9d5a00/p1757608.jpg"],
+      desc: "Packs flat inside the laptop bag, unfolds when you need extra carry capacity — overflow shopping, gifts, extra snacks. <br><br><span style='font-size:0.8rem; color: var(--ink-muted); font-style: italic;'>★ Reference image only — actual bag is grey and blue. Same function, could be a different model.</span>",
+      details: "Capacity: 15L | Form: Foldable Tote / Shopping Bag | Colour: Grey & Blue",
+      buyLinks: [{ text: "VIEW ON DECATHLON", link: "https://www.decathlon.in/" }]
     }
   ];
 
@@ -2004,24 +1804,24 @@
     items.forEach(item => {
       const dbKey = `chk-${item.id}`;
       const isChecked = localStorage.getItem(dbKey) === 'true';
-      
+
       const priorityClass = item.priority ? 'priority-item' : '';
       const favClass = item.freq ? 'fav-item' : '';
       const wrapper = document.createElement('div');
       wrapper.className = `arsenal-item ${isChecked ? 'checked' : ''} ${priorityClass} ${favClass}`;
       wrapper.id = `wrap-${item.id}`;
-      
+
       let imagesHTML = '';
       if (item.images && item.images.length > 0) {
          imagesHTML = `<div class="arsenal-images">${item.images.map(src => `<img src="${src}" alt="${item.title}">`).join('')}</div>`;
       } else {
          imagesHTML = `<div style="display:none;"></div>`;
       }
-      
+
       let buyButtonHTML = '';
       if (item.buyLinks && item.buyLinks.length > 0) {
-         buyButtonHTML = `<div class="buy-links-container">` + 
-           item.buyLinks.map(b => `<a href="${b.link}" target="_blank" class="btn btn-amazon">${b.text}</a>`).join('') + 
+         buyButtonHTML = `<div class="buy-links-container">` +
+           item.buyLinks.map(b => `<a href="${b.link}" target="_blank" class="btn btn-amazon">${b.text}</a>`).join('') +
            `</div>`;
       }
 
@@ -2053,7 +1853,6 @@
     wrapper.classList.toggle('open');
     const icon = wrapper.querySelector('.expand-icon');
     icon.textContent = wrapper.classList.contains('open') ? '✕' : '+';
-    requestAnimationFrame(writeSaveSlot);
   }
 
   function handleCheck(id, dbKey, event) {
@@ -2062,16 +1861,15 @@
     const wrapper = document.getElementById(`wrap-${id}`);
     if (isChecked) {
       wrapper.classList.add('checked');
-      wrapper.classList.remove('open'); 
+      wrapper.classList.remove('open');
       wrapper.querySelector('.expand-icon').textContent = '+';
     } else {
       wrapper.classList.remove('checked');
     }
-    requestAnimationFrame(writeSaveSlot);
   }
 
-  renderArsenal('arsenal-safari', dataSafari);
-  renderArsenal('arsenal-decathlon', dataDecathlon);
+  renderArsenal('arsenal-suitcase', dataSuitcase);
+  renderArsenal('arsenal-laptop', dataLaptopBag);
 
   // ─── hidden, harmless. type it on desktop, or tap it on mobile. ───
   const secrets = {

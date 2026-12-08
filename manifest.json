@@ -1,13 +1,13 @@
 {
-  "name": "Rishikesh Deployment",
-  "short_name": "Rishikesh Dep.",
-  "description": "Jake's packing, weather, logistics and volunteer HQ for the Rishikesh trip.",
+  "name": "Jaipur Deployment",
+  "short_name": "Jaipur Dep.",
+  "description": "Jake's packing, trains, wedding schedule and etiquette HQ for the Jaipur wedding.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#121212",
-  "theme_color": "#3B452B",
+  "theme_color": "#C86B6B",
   "icons": [
     {
       "src": "icon-192.png",
