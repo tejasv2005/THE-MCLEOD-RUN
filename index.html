@@ -35,6 +35,10 @@
     --gold: #C9A84C;
     --gold-light: #E8D09A;
     --gold-dim: rgba(201,168,76,0.18);
+    --jaipur-pink: #C86B6B;
+    --jaipur-pink-deep: #A94E52;
+    --jaipur-navy: #1B2A41;
+    --jaipur-sand: #F3E7DA;
     --lux-ease: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -83,7 +87,8 @@
   .btn-hover-fx:hover { box-shadow: 4px 4px 0px var(--surface); transform: translate(-2px, -2px); }
   
   /* MAIN HUD */
-  .hud-container { max-width: 1200px; margin: 0 auto; padding: 30px 30px 100px 30px; display: block; }
+  .hud-container { max-width: 1200px; margin: 0 auto; padding: 30px 30px 100px 30px; display: block; transition: padding-top 0.3s var(--lux-ease); }
+  body.np-open .hud-container { padding-top: 120px; }
   header { border-bottom: var(--border-heavy); padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; }
   
   .header-left h1 { font-size: 4rem; letter-spacing: 1px; cursor: pointer; transition: color 0.2s; }
@@ -201,65 +206,96 @@
   .weather-card .wx-cond { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--safety-orange); line-height: 1.3; }
   .weather-card .wx-rain { font-family: 'Fira Code', monospace; font-size: 0.68rem; color: var(--ink-muted); margin-top: 2px; }
 
-  /* NOTIFICATION MEDIA PLAYER */
-  .media-player-widget {
-    position: fixed; bottom: 20px; right: 20px; width: 380px; /* Widened for desktop text fit */
-    background: rgba(20, 20, 20, 0.95);
-    backdrop-filter: blur(10px); border-radius: 16px; padding: 15px; display: flex; flex-direction: column; gap: 10px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 9999; border: 1px solid rgba(255,255,255,0.1);
-    transform: translateY(150%); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
-    box-sizing: border-box;
+  /* LIVE WEATHER STRIP */
+  .live-wx { margin: 14px 0 6px; border: 2px solid var(--ink-main); background: var(--jaipur-navy); color: #fff; padding: 12px; }
+  .live-wx-head { font-family: 'Fira Code', monospace; font-size: 0.66rem; letter-spacing: 1px; color: var(--gold); display: flex; align-items: center; gap: 7px; margin-bottom: 9px; flex-wrap: wrap; }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--jaipur-pink); display: inline-block; animation: livePulse 2s infinite; }
+  @keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(200,107,107,0.65); }
+    70% { box-shadow: 0 0 0 8px rgba(200,107,107,0); }
+    100% { box-shadow: 0 0 0 0 rgba(200,107,107,0); }
   }
-  .media-player-widget.visible { transform: translateY(0); opacity: 1; pointer-events: auto; }
-  .media-player-widget.hidden { transform: translateY(150px) scale(0.8); opacity: 0; pointer-events: none; }
-  
-  .media-top-row { display: flex; align-items: center; gap: 15px; width: 100%; position: relative; }
-  
-  .media-thumb { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; background: #000; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2); }
-  .media-info { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding-right: 5px; }
-  .media-info .title { color: #fff; font-family: 'Karla', sans-serif; font-weight: 700; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
-  /* Subtitle text wrapping fixed */
-  .media-info .subtitle { color: #aaa; font-family: 'Fira Code', monospace; font-size: 0.75rem; white-space: normal; line-height: 1.2; }
-  
-  .media-controls { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
-  .ctrl-btn { background: rgba(255,255,255,0.1); border: none; width: 36px; height: 36px; border-radius: 50%; color: #fff; cursor: pointer; display: grid; place-items: center; font-size: 1rem; transition: background 0.2s; padding: 0;}
-  .ctrl-btn:hover { background: rgba(255,255,255,0.2); }
-  .ctrl-btn.active-state { background: var(--safety-orange); }
-  
-  /* Absolute Corner Close Badge */
-  .ctrl-btn-close { 
-    width: 28px; height: 28px; font-size: 0.8rem; background: var(--ink-main); color: #fff; 
-    position: absolute; top: -25px; right: -25px; border-radius: 50%; 
-    border: 2px solid rgba(255,255,255,0.2); cursor: pointer; display: grid; place-items: center; 
-    z-index: 10; transition: transform 0.2s, background 0.2s; 
-  }
-  .ctrl-btn-close:hover { transform: scale(1.1); background: var(--safety-orange); }
+  .live-wx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+  .live-wx-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.13); padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+  .lw-city { font-family: 'Fira Code', monospace; font-size: 0.6rem; letter-spacing: 1px; color: rgba(255,255,255,0.6); }
+  .lw-temp { font-family: 'Oswald', sans-serif; font-size: 1.35rem; }
+  .lw-cond { font-family: 'Fira Code', monospace; font-size: 0.62rem; color: var(--gold-light); line-height: 1.35; }
 
-  /* Media Progress Bar */
-  .media-progress { display: flex; align-items: center; gap: 10px; width: 100%; }
-  .media-time { color: #888; font-family: 'Fira Code', monospace; font-size: 0.75rem; width: 35px; text-align: center; flex-shrink: 0; }
-  .progress-slider { 
-    flex-grow: 1; -webkit-appearance: none; appearance: none; height: 4px; background: rgba(255,255,255,0.2); 
-    border-radius: 2px; outline: none; cursor: pointer;
-  }
-  .progress-slider::-webkit-slider-thumb {
-    -webkit-appearance: none; appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--safety-orange); cursor: pointer;
-  }
-  .progress-slider::-moz-range-thumb {
-    width: 12px; height: 12px; border-radius: 50%; background: var(--safety-orange); cursor: pointer; border: none;
-  }
+  /* BAG PROGRESS */
+  .bag-progress { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--ink-muted); }
+  .bp-track { flex: 1; height: 10px; background: rgba(0,0,0,0.1); border: 2px solid var(--ink-main); position: relative; }
+  .bp-fill { height: 100%; width: 0%; background: var(--jaipur-pink); transition: width 0.35s var(--lux-ease); }
+  .bag-progress.done .bp-fill { background: var(--tactical-green); }
 
-  /* FLOATING SHOW MEDIA BUTTON (FAB) */
-  .fab-media {
-    position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px; background: var(--safety-orange);
-    color: #fff; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.4); cursor: pointer; z-index: 9998; border: 2px solid var(--ink-main);
-    transform: scale(0); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* DATA TOOLS */
+  .data-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .data-tools .btn { font-size: 0.82rem; padding: 10px 14px; }
+  .data-note { font-family: 'Fira Code', monospace; font-size: 0.7rem; color: var(--ink-muted); margin-top: 10px; }
+
+  /* PERSONAL CARD */
+  .personal-card { border-left: 6px solid var(--jaipur-pink) !important; background: linear-gradient(135deg, #fff 0%, var(--jaipur-sand) 100%); }
+  .personal-card h3 { color: var(--jaipur-pink-deep) !important; }
+
+  /* ─── NOW PLAYING: top bar, collapses to a corner pill, hidden until playback ─── */
+  .now-playing {
+    position: fixed; top: 14px; left: 50%; z-index: 9999;
+    width: min(680px, calc(100vw - 28px));
+    display: grid; grid-template-columns: 46px minmax(0,1fr) auto;
+    grid-template-areas: "thumb meta controls" "progress progress progress";
+    align-items: center; gap: 10px 14px;
+    padding: 10px 14px 12px;
+    background: rgba(18,18,18,0.97);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid rgba(201,168,76,0.55);
+    border-radius: 14px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+    color: #fff; box-sizing: border-box;
+    transform: translate(-50%, -150%); opacity: 0; pointer-events: none;
+    transition: transform 0.35s var(--lux-ease), opacity 0.25s var(--lux-ease);
   }
-  .fab-media.visible { transform: scale(1); }
-  
-  @keyframes spinAnimation { 100% { transform: rotate(360deg); } }
-  .spin-icon { animation: spinAnimation 2s linear infinite; display: inline-block; }
+  .now-playing.visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  .now-playing.pill-mode { display: none; }
+
+  .np-thumb { grid-area: thumb; width: 46px; height: 46px; border-radius: 9px; object-fit: cover; background: #000; border: 1px solid rgba(255,255,255,0.16); }
+  .np-meta { grid-area: meta; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .np-kicker { font-family: 'Fira Code', monospace; font-size: 0.58rem; letter-spacing: 1.4px; color: var(--gold); }
+  .np-title { font-family: 'Karla', sans-serif; font-weight: 700; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .np-controls { grid-area: controls; display: flex; align-items: center; gap: 6px; }
+  .np-btn {
+    width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06); color: #fff; cursor: pointer; display: grid; place-items: center;
+    font-size: 0.9rem; line-height: 1; padding: 0; transition: background 0.18s, border-color 0.18s, transform 0.15s;
+  }
+  .np-btn:hover { background: rgba(255,255,255,0.16); border-color: var(--gold); transform: translateY(-1px); }
+  .np-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .np-btn.np-play { background: var(--gold); border-color: var(--gold); color: var(--ink-main); }
+  .np-btn.np-play:hover { background: var(--gold-light); }
+  .np-btn.np-close { border-color: rgba(200,107,107,0.5); color: var(--jaipur-pink); }
+  .np-btn.np-close:hover { background: var(--jaipur-pink); color: #fff; }
+
+  .np-progress { grid-area: progress; display: flex; align-items: center; gap: 8px; width: 100%; }
+  .np-time { font-family: 'Fira Code', monospace; font-size: 0.66rem; color: rgba(255,255,255,0.55); width: 34px; text-align: center; flex-shrink: 0; }
+  .np-slider {
+    flex: 1; -webkit-appearance: none; appearance: none; height: 3px; border-radius: 2px;
+    background: rgba(255,255,255,0.18); outline: none; cursor: pointer;
+  }
+  .np-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 11px; height: 11px; border-radius: 50%; background: var(--jaipur-pink); cursor: pointer; }
+  .np-slider::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; background: var(--jaipur-pink); cursor: pointer; border: none; }
+
+  /* Corner pill shown after scroll */
+  .np-pill {
+    position: fixed; bottom: 22px; right: 22px; z-index: 9998;
+    width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--ink-main);
+    background: conic-gradient(var(--jaipur-pink) calc(var(--np-progress, 0) * 1%), rgba(255,255,255,0.16) 0);
+    cursor: pointer; display: grid; place-items: center; padding: 3px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+    transform: scale(0); opacity: 0; pointer-events: none;
+    transition: transform 0.28s var(--lux-ease), opacity 0.2s;
+  }
+  .np-pill.visible { transform: scale(1); opacity: 1; pointer-events: auto; }
+  .np-pill-core { width: 100%; height: 100%; border-radius: 50%; background: var(--ink-main); color: #fff; display: grid; place-items: center; font-size: 1.15rem; }
+  .np-pill.playing .np-pill-core { color: var(--gold); }
+  .np-pill:hover { transform: scale(1.06); }
 
   /* YOUTUBE CONTAINER */
   .video-container { position: relative; padding-bottom: 56.25%; height: 0; border: var(--border-heavy); box-shadow: var(--shadow-brutal); margin-bottom: 30px; background: #000; overflow: hidden; }
@@ -563,6 +599,7 @@
   @media (max-width: 768px) {
     .header-left h1 { font-size: 2.8rem; }
     .hud-container { padding: 20px 15px 10px 15px; }
+    body.np-open .hud-container { padding-top: 100px; }
     .pre-flight-box h1 { font-size: 2.2rem; }
     .data-card { padding: 20px; }
     .home-manifesto h2 { font-size: 2.5rem; }
@@ -576,16 +613,17 @@
     .home-manifesto h2 { font-size: 2rem; }
     .home-manifesto .slogan { font-size: 1.4rem; }
     
-    .media-player-widget {
-      width: calc(100% - 20px); left: 10px; right: 10px; bottom: 15px; padding: 12px; gap: 8px;
+    .now-playing {
+      top: 8px; width: calc(100vw - 16px); padding: 8px 10px 9px; gap: 7px 9px;
+      grid-template-columns: 40px minmax(0,1fr) auto; border-radius: 12px;
     }
-    .media-thumb { width: 45px; height: 45px; }
-    .media-info .title { font-size: 0.85rem; }
-    .media-info .subtitle { font-size: 0.7rem; }
-    .media-controls { gap: 5px; }
-    .ctrl-btn { width: 32px; height: 32px; font-size: 0.85rem; }
-    /* Corner absolute fix for mobile widget */
-    .ctrl-btn-close { width: 26px; height: 26px; font-size: 0.75rem; top: -15px; right: -5px; }
+    .np-thumb { width: 40px; height: 40px; }
+    .np-title { font-size: 0.82rem; }
+    .np-kicker { font-size: 0.52rem; }
+    .np-controls { gap: 4px; }
+    .np-btn { width: 29px; height: 29px; font-size: 0.78rem; }
+    .np-time { width: 28px; font-size: 0.6rem; }
+    .np-pill { bottom: 16px; right: 16px; width: 50px; height: 50px; }
     
     .header-titles .title { font-size: 1.1rem; }
     .arsenal-header { padding: 12px 15px; }
@@ -657,28 +695,27 @@
   </div>
 </div>
 
-<div class="fab-media" id="fab-media" onclick="toggleMediaPlayer()">🎵</div>
+<button class="np-pill" id="np-pill" type="button" onclick="expandNowPlaying()" title="Now playing — tap to expand" aria-label="Now playing, tap to expand">
+  <span class="np-pill-core" id="np-pill-core">▶</span>
+</button>
 
-<div class="media-player-widget" id="media-widget">
-  <div class="media-top-row">
-    <button class="ctrl-btn-close" onclick="toggleMediaPlayer()" title="Minimize Player">▼</button>
-    <img src="https://img.youtube.com/vi/HQLuuEd1fsY/0.jpg" alt="Video Thumbnail" class="media-thumb" id="widget-thumb">
-    <div class="media-info">
-      <div class="title" id="widget-title">Frequent Flyer's EDC</div>
-      <div class="subtitle" id="widget-sub">⏹ Ready to Play</div>
-    </div>
-    <div class="media-controls">
-      <button class="ctrl-btn" onclick="skipActiveVideo(-10)" title="Rewind 10s">⏪</button>
-      <button class="ctrl-btn" id="btn-playpause" onclick="toggleActivePlayPause()" title="Play/Pause">▶</button>
-      <button class="ctrl-btn" onclick="skipActiveVideo(10)" title="Skip 10s">⏩</button>
-      <button class="ctrl-btn" id="btn-mute" onclick="toggleActiveMute()" title="Mute/Unmute">🔊</button>
-    </div>
+<div class="now-playing" id="now-playing" role="region" aria-label="Now playing" aria-hidden="true">
+  <img class="np-thumb" id="np-thumb" alt="" src="https://img.youtube.com/vi/HQLuuEd1fsY/mqdefault.jpg">
+  <div class="np-meta">
+    <span class="np-kicker">NOW PLAYING</span>
+    <span class="np-title" id="np-title">—</span>
   </div>
-  
-  <div class="media-progress">
-    <span class="media-time" id="time-current">0:00</span>
-    <input type="range" class="progress-slider" id="progress-bar" value="0" step="1" max="100">
-    <span class="media-time" id="time-duration">0:00</span>
+  <div class="np-controls">
+    <button class="np-btn" type="button" onclick="skipActiveVideo(-10)" title="Back 10 seconds" aria-label="Back 10 seconds">↺</button>
+    <button class="np-btn np-play" id="np-play" type="button" onclick="toggleActivePlayPause()" title="Play or pause" aria-label="Play or pause">▶</button>
+    <button class="np-btn" type="button" onclick="skipActiveVideo(10)" title="Forward 10 seconds" aria-label="Forward 10 seconds">↻</button>
+    <button class="np-btn" id="np-mute" type="button" onclick="toggleActiveMute()" title="Mute or unmute" aria-label="Mute or unmute">🔊</button>
+    <button class="np-btn np-close" type="button" onclick="stopNowPlaying()" title="Stop and hide" aria-label="Stop and hide">✕</button>
+  </div>
+  <div class="np-progress">
+    <span class="np-time" id="np-current">0:00</span>
+    <input type="range" class="np-slider" id="np-slider" value="0" step="1" max="100" aria-label="Seek">
+    <span class="np-time" id="np-duration">0:00</span>
   </div>
 </div>
 
@@ -715,6 +752,17 @@
           <div id="home-countdown" class="home-countdown">SYNCING…</div>
           <div style="font-family:'Fira Code'; font-size:0.66rem; color: rgba(245,245,240,0.45); margin-top:4px;">27 DEC // 11:00 AM IST</div>
         </div>
+      </div>
+    </div>
+
+    <div class="data-card" style="border-left: 6px solid var(--med-alert); background: var(--jaipur-sand); cursor:pointer;" onclick="activatePanel('panel-logistics')">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+        <div>
+          <div style="font-family:'Fira Code'; font-size:0.66rem; letter-spacing:2px; color:var(--med-alert);">FIRST THING // SAT 26 DEC</div>
+          <div style="font-family:'Oswald',sans-serif; font-size:1.45rem; text-transform:uppercase; margin-top:2px;">IGNOU EXAM · BCOS184 · 10:00–13:00</div>
+          <div style="font-family:'Fira Code'; font-size:0.74rem; color:var(--ink-muted); margin-top:3px;">Smt. Sushma Swaraj Govt College, Sector 2, Faridabad · reach by 9:15 AM</div>
+        </div>
+        <div class="btn btn-orange" style="font-size:0.8rem; padding:10px 14px; white-space:nowrap;">VIEW PLAN →</div>
       </div>
     </div>
 
@@ -777,6 +825,18 @@
         <div class="update-meta" id="current-thinking-meta">Saved locally.</div>
       </div>
     </div>
+
+    <div class="data-card">
+      <h2>DATA &amp; BACKUP</h2>
+      <p style="font-family:'Fira Code'; font-size:0.8rem; color: var(--ink-muted);">Notes and packing checklists live in this browser only. Export a JSON backup before you switch phones or clear site data.</p>
+      <div class="data-tools">
+        <button class="btn btn-orange" onclick="exportDeploymentData()">EXPORT BACKUP</button>
+        <button class="btn" onclick="document.getElementById('import-file').click()" style="background:var(--ink-main); color:#fff; border:2px solid var(--ink-main);">IMPORT BACKUP</button>
+        <button class="btn" onclick="resetChecklists()" style="background:#fff; color:var(--med-alert); border:2px solid var(--med-alert);">RESET CHECKLISTS</button>
+        <input type="file" id="import-file" accept="application/json" style="display:none" onchange="importDeploymentData(this)">
+      </div>
+      <div class="data-note" id="data-note">Includes Current Update, Current Thinking and every packing checkbox.</div>
+    </div>
   </div>
 
   <div id="panel-bag1" class="panel">
@@ -808,6 +868,7 @@
       </div>
     </div>
 
+    <div class="bag-progress" id="progress-suitcase"><span id="progress-suitcase-label">0 / 0 packed</span><div class="bp-track"><div class="bp-fill" id="progress-suitcase-fill"></div></div></div>
     <div id="arsenal-suitcase"></div>
   </div>
 
@@ -844,13 +905,45 @@
       </div>
     </div>
 
+    <div class="bag-progress" id="progress-laptop"><span id="progress-laptop-label">0 / 0 packed</span><div class="bp-track"><div class="bp-fill" id="progress-laptop-fill"></div></div></div>
     <div id="arsenal-laptop"></div>
   </div>
 
   <div id="panel-logistics" class="panel">
     <div class="data-card">
       <h2>TRANSPORT, VENUE & WEATHER</h2>
-      <p style="font-family:'Fira Code'; font-size:0.82rem; color: var(--ink-muted);">Two trains, one venue. Tap any train card to add it to Google Calendar.</p>
+      <p style="font-family:'Fira Code'; font-size:0.82rem; color: var(--ink-muted);">Two trains, one exam, one venue. Tap any card to add it to Google Calendar.</p>
+
+      <div class="logistics-box" style="border-left: 4px solid var(--med-alert); background: var(--jaipur-sand); margin-top: 18px;">
+        <div class="logistics-header">
+          <span style="font-size:1.6rem;">🎓</span>
+          <h3>EXAM BEFORE DEPARTURE — SAT 26 DEC</h3>
+        </div>
+        <p><strong>IGNOU TEE Dec 2026</strong> · BCA_NEW · Pen &amp; Paper</p>
+        <p><strong>Course:</strong> BCOS184</p>
+        <p><strong>Time:</strong> 10:00 AM – 1:00 PM (reach by 9:15 AM)</p>
+        <p><strong>Centre:</strong> 07G020 — Smt. Sushma Swaraj Govt. College, Sector 2, near Trikha Colony, Faridabad, Haryana 121002</p>
+        <p><strong>Enrolment:</strong> 2451953341</p>
+        <p><strong>Carry:</strong> Admit card + IGNOU or government photo ID. Phones and electronics are banned inside the hall.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+          <button class="btn btn-orange" style="font-size:0.85rem; padding:10px 14px;" onclick="addEventToCalendar('IGNOU TEE — BCOS184','20261226T043000Z','20261226T073000Z','IGNOU TEE Dec 2026. BCOS184. 10:00 AM – 1:00 PM. Centre 07G020, Smt. Sushma Swaraj Govt College, Sector 2, Faridabad. Carry admit card + photo ID.','Smt Sushma Swaraj Govt College, Sector 2, Faridabad')">ADD TO CALENDAR</button>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Smt+Sushma+Swaraj+Govt+College+Sector+2+Faridabad" target="_blank" rel="noopener" style="background:var(--ink-main); color:#fff; text-decoration:none; font-size:0.85rem; padding:10px 14px;">OPEN CENTRE</a>
+        </div>
+      </div>
+
+      <div class="logistics-box" style="border-left: 4px solid var(--tactical-green); margin-top: 18px;">
+        <div class="logistics-header">
+          <span style="font-size:1.6rem;">🚇</span>
+          <h3>METRO — FARIDABAD → NDLS (AFTER THE EXAM)</h3>
+        </div>
+        <p><strong>Board:</strong> Raja Nahar Singh (Ballabhgarh) — Violet Line, about 2 km from the centre.</p>
+        <p><strong>Ride:</strong> Violet Line toward Kashmere Gate, roughly 55–65 minutes.</p>
+        <p><strong>Change:</strong> Kashmere Gate → Yellow Line toward Samaypur Badli, one stop to New Delhi.</p>
+        <p><strong>Total:</strong> ~75–90 minutes door to platform. Budget ₹60–80.</p>
+        <p><strong>Plan:</strong> exam ends 13:00 → lunch → Raja Nahar Singh by ~14:45 → NDLS by ~16:30. Train is 19:55, so about three hours of buffer.</p>
+        <p style="font-size:0.85rem; color:var(--ink-muted);">Metro only from Faridabad — no Vaishali leg on this run.</p>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Smt+Sushma+Swaraj+Government+College+Sector+2+Faridabad&amp;destination=New+Delhi+Railway+Station&amp;travelmode=transit" target="_blank" rel="noopener">OPEN TRANSIT DIRECTIONS</a>
+      </div>
 
       <div class="grid-2col" style="margin-top: 20px;">
         <div class="logistics-box">
@@ -867,6 +960,7 @@
           <p><strong>Coach / Seats:</strong> B4 / 15 &amp; 16</p>
           <p><strong>Passengers:</strong> Tejasv Sopory + Navneet Sopory</p>
           <p><strong>Check PNR:</strong> <a href="https://www.confirmtkt.com/pnr-status/2747679333" target="_blank" rel="noopener">confirmtkt.com/pnr-status/2747679333</a></p>
+          <p><strong>Live train:</strong> <a href="https://www.confirmtkt.com/train-running-status/12958" target="_blank" rel="noopener">12958 running status</a> · <a href="https://enquiry.indianrail.gov.in/ntes/" target="_blank" rel="noopener">NTES</a></p>
           <button class="btn btn-orange" style="margin-top:10px; font-size:0.85rem; padding:10px 14px;" onclick="addEventToCalendar('Train 12958 — Delhi to Jaipur','20261226T142500Z','20261226T181500Z','Train 12958 Swaran J Rajdhani. NDLS 19:55 → JP 23:45. PNR 2747679333. Coach B4, seats 15 & 16.','New Delhi Railway Station (NDLS)')">ADD TO CALENDAR</button>
         </div>
 
@@ -884,6 +978,7 @@
           <p><strong>Coach / Seats:</strong> C6 / 90 &amp; 89</p>
           <p><strong>Passengers:</strong> Tejasv Sopory + Navneet Sopory</p>
           <p><strong>Check PNR:</strong> <a href="https://www.confirmtkt.com/pnr-status/2100546421" target="_blank" rel="noopener">confirmtkt.com/pnr-status/2100546421</a></p>
+          <p><strong>Live train:</strong> <a href="https://www.confirmtkt.com/train-running-status/12985" target="_blank" rel="noopener">12985 running status</a> · <a href="https://enquiry.indianrail.gov.in/ntes/" target="_blank" rel="noopener">NTES</a></p>
           <button class="btn btn-orange" style="margin-top:10px; font-size:0.85rem; padding:10px 14px;" onclick="addEventToCalendar('Train 12985 — Jaipur to Delhi','20261230T001500Z','20261230T045500Z','Train 12985 Double Decker. JP 05:45 → DEE 10:25. PNR 2100546421. Coach C6, seats 90 & 89.','Jaipur Railway Station (JP)')">ADD TO CALENDAR</button>
         </div>
       </div>
@@ -923,11 +1018,37 @@
           <span style="font-size: 1.6rem;">☀️</span>
           <h3>WEATHER BRIEFING: JAIPUR, LATE DECEMBER</h3>
         </div>
-        <p style="margin-bottom: 10px;">Cold mornings and nights, pleasant afternoons. Expect roughly <strong>8–11°C at night</strong> and <strong>22–24°C by day</strong> — pack layers and a jacket for the evening functions. <strong>Tap any card for the live AccuWeather page.</strong></p>
+        <p style="margin-bottom: 10px;">Cold mornings and nights, pleasant afternoons. Expect roughly <strong>8–11°C at night</strong> and <strong>22–24°C by day</strong> — pack layers and a jacket for the evening functions. Live conditions load automatically below; tap any card for the full AccuWeather page.</p>
 
-        <div class="wx-day-label">Sat 26 Dec — Arrival Night</div>
+        <div class="live-wx" id="live-wx">
+          <div class="live-wx-head"><span class="live-dot"></span> LIVE NOW <span id="live-wx-updated">· fetching…</span></div>
+          <div class="live-wx-grid">
+            <div class="live-wx-card" data-lat="28.6139" data-lon="77.2090"><span class="lw-city">DELHI</span><span class="lw-temp">—</span><span class="lw-cond">—</span></div>
+            <div class="live-wx-card" data-lat="26.9124" data-lon="75.7873"><span class="lw-city">JAIPUR</span><span class="lw-temp">—</span><span class="lw-cond">—</span></div>
+            <div class="live-wx-card" data-lat="28.4089" data-lon="77.3178"><span class="lw-city">FARIDABAD</span><span class="lw-temp">—</span><span class="lw-cond">—</span></div>
+          </div>
+          <div id="trip-wx-note" style="font-family:'Fira Code',monospace;font-size:0.64rem;color:rgba(255,255,255,0.55);margin-top:8px;">Day forecasts load when they are inside the 16-day window.</div>
+        </div>
+
+        <div class="wx-day-label">Sat 26 Dec — Exam + Departure (Delhi / Faridabad)</div>
         <div class="wx-row">
-          <a class="weather-card" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
+          <a class="weather-card" data-date="2026-12-26" data-lat="28.6139" data-lon="77.2090" href="https://www.accuweather.com/en/in/new-delhi/202396/daily-weather-forecast/202396" target="_blank" rel="noopener">
+            <div class="wx-loc">DELHI</div>
+            <div class="wx-temp">20° / 8°C</div>
+            <div class="wx-cond">🌫️ Cool, hazy morning</div>
+            <div class="wx-rain">~0% rain</div>
+          </a>
+          <a class="weather-card" data-date="2026-12-26" data-lat="28.4089" data-lon="77.3178" href="https://www.accuweather.com/en/search-locations?query=Faridabad" target="_blank" rel="noopener">
+            <div class="wx-loc">FARIDABAD</div>
+            <div class="wx-temp">21° / 8°C</div>
+            <div class="wx-cond">🌫️ Cool, clear</div>
+            <div class="wx-rain">~0% rain</div>
+          </a>
+        </div>
+
+        <div class="wx-day-label">Sat 26 Dec — Jaipur Arrival (Night)</div>
+        <div class="wx-row">
+          <a class="weather-card" data-date="2026-12-26" data-lat="26.9124" data-lon="75.7873" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
             <div class="wx-loc">JAIPUR</div>
             <div class="wx-temp">24° / 10°C</div>
             <div class="wx-cond">🌙 Clear, cold night</div>
@@ -937,7 +1058,7 @@
 
         <div class="wx-day-label">Sun 27 Dec — Haldi + Sangeet</div>
         <div class="wx-row">
-          <a class="weather-card" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
+          <a class="weather-card" data-date="2026-12-27" data-lat="26.9124" data-lon="75.7873" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
             <div class="wx-loc">JAIPUR</div>
             <div class="wx-temp">24° / 10°C</div>
             <div class="wx-cond">☀️ Sunny, cool evening</div>
@@ -947,7 +1068,7 @@
 
         <div class="wx-day-label">Mon 28 Dec — Shaadi + After Party</div>
         <div class="wx-row">
-          <a class="weather-card" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
+          <a class="weather-card" data-date="2026-12-28" data-lat="26.9124" data-lon="75.7873" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
             <div class="wx-loc">JAIPUR</div>
             <div class="wx-temp">23° / 9°C</div>
             <div class="wx-cond">☀️ Clear, jacket weather</div>
@@ -957,7 +1078,7 @@
 
         <div class="wx-day-label">Tue 29 Dec — Buffer + Return Prep</div>
         <div class="wx-row">
-          <a class="weather-card" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
+          <a class="weather-card" data-date="2026-12-29" data-lat="26.9124" data-lon="75.7873" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
             <div class="wx-loc">JAIPUR</div>
             <div class="wx-temp">23° / 9°C</div>
             <div class="wx-cond">☀️ Clear</div>
@@ -967,7 +1088,7 @@
 
         <div class="wx-day-label">Wed 30 Dec — Early Return</div>
         <div class="wx-row">
-          <a class="weather-card" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
+          <a class="weather-card" data-date="2026-12-30" data-lat="26.9124" data-lon="75.7873" href="https://www.accuweather.com/en/in/jaipur/205617/daily-weather-forecast/205617" target="_blank" rel="noopener">
             <div class="wx-loc">JAIPUR</div>
             <div class="wx-temp">22° / 8°C</div>
             <div class="wx-cond">🌅 Cold, clear morning</div>
@@ -990,7 +1111,7 @@
     <div id="finances-lock" class="data-card" style="background: var(--ink-main); color: var(--surface); border-color: var(--safety-orange); text-align:center;">
       <h2 style="color: var(--safety-orange);">🔒 RESTRICTED</h2>
       <p style="font-family: 'Fira Code'; color: rgba(245,245,240,0.7); font-size: 0.95rem;">Enter the passphrase to view finances.</p>
-      <input type="text" id="finances-pin" placeholder="passphrase" onkeydown="if(event.key==='Enter') checkFinancesPin()" style="padding:12px; border:2px solid var(--surface); background:transparent; color:var(--surface); font-family:'Fira Code',monospace; font-size:1rem; text-align:center; margin: 10px auto; display:block; width: 220px;">
+      <input type="password" id="finances-pin" placeholder="passphrase" autocomplete="new-password" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') checkFinancesPin()" style="padding:12px; border:2px solid var(--surface); background:transparent; color:var(--surface); font-family:'Fira Code',monospace; font-size:1rem; text-align:center; margin: 10px auto; display:block; width: 220px;">
       <br>
       <button class="btn btn-orange" onclick="checkFinancesPin()">UNLOCK</button>
       <p id="finances-pin-error" style="color: var(--safety-orange); font-family:'Fira Code',monospace; font-size:0.85rem; height: 1em; margin-top:12px;"></p>
@@ -999,7 +1120,7 @@
     <div id="finances-content" style="display:none;">
     <div class="data-card" style="background: var(--ink-main); color: var(--surface); border-color: var(--tactical-green);">
       <h2 style="color: var(--surface);">WEDDING BUDGET</h2>
-      <p style="font-family: 'Fira Code'; color: rgba(245,245,240,0.7); font-size: 0.95rem;">Blanked for the Jaipur run — set your own numbers below. Keep the gift envelope separate from daily spend.</p>
+      <p style="font-family: 'Fira Code'; color: rgba(245,245,240,0.7); font-size: 0.95rem;">Blanked for the Jaipur run — set your own numbers below. Gift/shagun is settled, so this is travel and daily spend only.</p>
     </div>
 
     <div class="data-card">
@@ -1011,15 +1132,6 @@
           </div>
           <p style="font-family:'Oswald',sans-serif; font-size: 2rem; margin: 6px 0;">₹ —</p>
           <p style="font-size: 0.85rem; color: var(--ink-muted);">Travel, food, local transport and incidentals.</p>
-        </div>
-
-        <div class="logistics-box" style="border-left: 4px solid var(--safety-orange);">
-          <div class="logistics-header" style="border-bottom: none; margin-bottom: 4px;">
-            <span style="font-size: 1.4rem;">🎁</span>
-            <h3>GIFT / SHAGUN</h3>
-          </div>
-          <p style="font-family:'Oswald',sans-serif; font-size: 2rem; margin: 6px 0;">₹ —</p>
-          <p style="font-size: 0.85rem; color: var(--ink-muted);">Cash envelope for the couple. Keep it separate and ready before the wedding.</p>
         </div>
 
         <div class="logistics-box" style="border-left: 4px solid var(--med-alert);">
@@ -1044,14 +1156,14 @@
       <div style="margin-top:14px; border-top: 2px dashed #ccc; padding-top:12px;">
         <div style="font-family:'Oswald',sans-serif; font-size:1rem; margin-bottom:8px; color:var(--tactical-green);">TOTAL CARRIED</div>
         <div style="font-family:'Fira Code',monospace; font-size:0.95rem; display:flex; justify-content:space-between; font-weight:bold;">
-          <span>MAIN + GIFT + EMERGENCY</span><span>₹ —</span>
+          <span>MAIN + EMERGENCY + CASH</span><span>₹ —</span>
         </div>
       </div>
     </div>
 
     <div class="data-card">
       <h2>QUICK EXPENSE LOG</h2>
-      <p style="font-family:'Fira Code',monospace; font-size:0.82rem; color: var(--ink-muted); margin-bottom:16px;">A general scratchpad for tracking spend against any budget — set your own cap below. Lives only in this tab; refreshing the page clears it.</p>
+      <p style="font-family:'Fira Code',monospace; font-size:0.82rem; color: var(--ink-muted); margin-bottom:16px;">A live scratchpad for tracking spend against any budget — set your own cap below. Saved in this browser, and included in the Home backup export.</p>
 
       <div id="expense-form-row" style="display:grid; grid-template-columns: 2fr 1fr 1fr auto; gap:10px; margin-bottom:16px;">
         <input type="text" id="exp-name" placeholder="What'd you spend on?" style="padding:10px; border:2px solid var(--ink-main); font-family:'Karla',sans-serif; font-size:0.95rem; box-sizing:border-box; width:100%;">
@@ -1087,17 +1199,52 @@
   </div>
 
   <script>
+    let financeAttempts = 0;
+    let financeLockedOut = false;
+
+    function unlockFinances() {
+      document.getElementById('finances-lock').style.display = 'none';
+      document.getElementById('finances-content').style.display = 'block';
+      document.getElementById('finances-pin-error').textContent = '';
+      document.getElementById('finances-pin').value = '';
+      financeAttempts = 0;
+    }
+
     function checkFinancesPin() {
-      const val = document.getElementById('finances-pin').value.trim().toLowerCase();
+      if (financeLockedOut) return;
+      const input = document.getElementById('finances-pin');
+      const err = document.getElementById('finances-pin-error');
+      const val = input.value.trim().toLowerCase();
+
       if (val === 'jake nest') {
-        document.getElementById('finances-lock').style.display = 'none';
-        document.getElementById('finances-content').style.display = 'block';
+        unlockFinances();
+        return;
+      }
+
+      input.value = '';
+      input.focus();
+      financeAttempts += 1;
+
+      if (financeAttempts >= 5) {
+        financeLockedOut = true;
+        input.disabled = true;
+        err.textContent = 'Too many attempts. Locked for 30 seconds.';
+        setTimeout(() => {
+          financeLockedOut = false;
+          financeAttempts = 0;
+          input.disabled = false;
+          err.textContent = '';
+          input.focus();
+        }, 30000);
       } else {
-        document.getElementById('finances-pin-error').textContent = 'Wrong passphrase. Try again.';
+        const left = 5 - financeAttempts;
+        err.textContent = `Wrong passphrase. ${left} attempt${left === 1 ? '' : 's'} left.`;
       }
     }
 
     let expenseLog = [];
+    try { expenseLog = JSON.parse(localStorage.getItem('jaipur-expenses-v1')) || []; } catch (e) { expenseLog = []; }
+    function saveExpenses() { try { localStorage.setItem('jaipur-expenses-v1', JSON.stringify(expenseLog)); } catch (e) {} }
 
     function addExpense() {
       const nameEl = document.getElementById('exp-name');
@@ -1107,6 +1254,7 @@
       const amount = parseFloat(amtEl.value);
       if (!name || !amount || amount <= 0) return;
       expenseLog.push({ name, amount, category: catEl.value });
+      saveExpenses();
       nameEl.value = '';
       amtEl.value = '';
       nameEl.focus();
@@ -1115,6 +1263,7 @@
 
     function removeExpense(index) {
       expenseLog.splice(index, 1);
+      saveExpenses();
       renderExpenseLog();
     }
 
@@ -1138,18 +1287,22 @@
       bar.style.width = pct + '%';
       bar.style.background = pct >= 100 ? 'var(--med-alert)' : (pct >= 75 ? 'var(--safety-orange)' : 'var(--tactical-green)');
     }
+    renderExpenseLog();
   </script>
 
   <div id="panel-itinerary" class="panel">
     <div class="data-card">
       <h2>THE 5-DAY JAIPUR RUN</h2>
-      <p>26–30 December 2026. Two trains, two wedding days, one buffer day. Tap the event cards on Home to push them to Google Calendar.</p>
+      <p>26–30 December 2026. One exam, two trains, two wedding days, one buffer day. Tap the event cards on Home to push them to Google Calendar.</p>
       <hr style="border: 1px solid #ccc; margin: 20px 0;">
 
       <div class="itinerary-day">
-        <h3>DAY 1: TRANSIT (Sat, 26 Dec)</h3>
+        <h3>DAY 1: EXAM → TRANSIT (Sat, 26 Dec)</h3>
         <ul>
-          <li><strong>Evening:</strong> Reach New Delhi (NDLS) with buffer. Train 12958 Swaran J Rajdhani departs at <strong>19:55</strong>.</li>
+          <li><strong>9:15 AM:</strong> Reach the exam centre — Smt. Sushma Swaraj Govt. College, Sector 2, Faridabad. Carry the admit card and photo ID.</li>
+          <li><strong>10:00 AM – 1:00 PM:</strong> IGNOU TEE, BCOS184 (pen &amp; paper).</li>
+          <li><strong>~2:45 PM:</strong> Raja Nahar Singh (Violet Line) → Kashmere Gate → Yellow Line → New Delhi. About 75–90 minutes.</li>
+          <li><strong>~4:30 PM:</strong> NDLS. Eat, charge the phone, settle in. Train 12958 departs <strong>19:55</strong>.</li>
           <li><strong>23:45:</strong> Arrive Jaipur (JP). Cab/shuttle to the stay — pre-booked, ~45–60 min.</li>
           <li><strong>Night:</strong> Check in, unpack the laptop bag, keep the wedding outfits flat in the suitcase. Sleep.</li>
         </ul>
@@ -1206,7 +1359,7 @@
     <div class="data-card">
       <h3 style="color: var(--tactical-green); font-size: 1.4rem; margin-bottom: 12px;">🎩 THE READ</h3>
       <p>Old-money NCR families, understated luxury, a lot of people who have known each other for decades. Nobody is impressed by flash. They notice <strong>how you carry yourself</strong>: punctuality, a clean outfit, a calm voice, and not overstaying.</p>
-      <p style="margin-top:10px;">You don't have an extreme-close relationship with them, so the move is <strong>respectful, low-maintenance, and easy to host</strong>. Don't try to become the centre of the wedding. Be the guest they're glad they invited.</p>
+      <p style="margin-top:10px;">You're attending through your father's best friend's wife's side — a guest of a guest, not family. That makes the move <strong>respectful, low-maintenance, and easy to host</strong>. Don't try to become the centre of the wedding. Be the guest they're glad they invited, and remember your conduct reflects on the people who brought you.</p>
     </div>
 
     <div class="data-card">
@@ -1273,6 +1426,19 @@
         <p style="margin-top:10px;"><strong>On leaving:</strong> "Beautiful evening. Thank you again — I'll let you get back to your guests."</p>
       </div>
     </div>
+    <div class="data-card personal-card">
+      <h3 style="font-size: 1.4rem; margin-bottom: 12px;">💛 PERSONAL — THE OLD-SCHOOL APPROACH</h3>
+      <p>You're at this wedding through your father's best friend's wife's side. That makes you a guest of a guest, not family — and it also means your conduct reflects on the people who brought you. Keep that in mind with everyone you meet, including anyone you're drawn to.</p>
+      <ul class="etiquette-list">
+        <li><strong>Be present, not performative.</strong> Talk to people because they're interesting, not because you're working an angle.</li>
+        <li><strong>If you connect with someone, say so plainly.</strong> "I've really enjoyed talking to you — can I stay in touch?" is enough. No games, no waiting three days, no manufactured mystery.</li>
+        <li><strong>Read the room.</strong> A wedding is not a pickup scene. If she's not interested, take the no gracefully and move on — no sulking, no second attempt through a friend.</li>
+        <li><strong>Never use the family connection as leverage.</strong> Don't ask relatives to "put in a word". It's awkward for her and embarrassing for them.</li>
+        <li><strong>Don't disappear from the people who brought you.</strong> Spend real time with the hosts and your family connection, not just the person you're interested in.</li>
+        <li><strong>Old-school means clear intent and good manners</strong> — not pressure, not persistence, not a performance.</li>
+      </ul>
+      <p style="margin-top:10px; font-size:0.9rem; color:var(--ink-muted);">The goal is simple: meet someone genuinely, be respectful, and leave with your dignity and their comfort intact. If nothing happens, you still had a good wedding.</p>
+    </div>
   </div>
 
   <div id="panel-guide" class="panel">
@@ -1332,7 +1498,7 @@
 </footer>
 
 <script>
-  // GLOBAL YOUTUBE API LOGIC & PROGRESS BAR
+  // ── YOUTUBE PLAYERS + NOW PLAYING BAR ──
   const videoData = [
     { elementId: 'yt-player-0', videoId: 'HQLuuEd1fsY', title: "Frequent Flyer's EDC" },
     { elementId: 'yt-player-1', videoId: '4q7fYqIyg4k', title: "Travel EDC | 100 hrs/yr" },
@@ -1340,187 +1506,196 @@
     { elementId: 'yt-player-3', videoId: 'QxMnDqsPwVA', title: "Unique Travel Kit" },
     { elementId: 'yt-player-4', videoId: 'x0tgdtpjnpc', title: "51 Tiny Essentials We ACTUALLY Use" }
   ];
-  
+
   let players = [];
-  let activePlayerIndex = 0; 
-  let progressInterval;
+  let activePlayerIndex = null;
+  let progressInterval = null;
   let isDraggingProgress = false;
+  let npManuallyCollapsed = false;
+  let npWantsVisible = false;
 
   function onYouTubeIframeAPIReady() {
     videoData.forEach((vid, index) => {
       players[index] = new YT.Player(vid.elementId, {
         videoId: vid.videoId,
-        playerVars: {
-          'autoplay': 0, 'mute': 0, 'controls': 1, 'rel': 0, 'playsinline': 1
-        },
+        playerVars: { 'autoplay': 0, 'mute': 0, 'controls': 1, 'rel': 0, 'playsinline': 1 },
         events: {
           'onStateChange': (event) => onPlayerStateChange(event, index),
-          'onReady': () => { if(index === 0) setupProgressBar(); }
+          'onReady': () => { if (index === 0) setupProgressBar(); }
         }
       });
     });
   }
 
   function onPlayerStateChange(event, index) {
-    const btn = document.getElementById('btn-playpause');
-    const subtitle = document.getElementById('widget-sub');
-    const title = document.getElementById('widget-title');
-    const thumb = document.getElementById('widget-thumb');
-    
-    updateFabIcon(event.data);
-
-    if (event.data == YT.PlayerState.PLAYING) {
+    if (event.data === YT.PlayerState.PLAYING) {
       activePlayerIndex = index;
-      
       players.forEach((p, i) => {
-        if (i !== index && p && typeof p.getPlayerState === 'function' && p.getPlayerState() == YT.PlayerState.PLAYING) {
+        if (i !== index && p && typeof p.getPlayerState === 'function' && p.getPlayerState() === YT.PlayerState.PLAYING) {
           p.pauseVideo();
         }
       });
-
-      thumb.src = `https://img.youtube.com/vi/${videoData[index].videoId}/0.jpg`;
-      title.textContent = videoData[index].title;
-      btn.textContent = '⏸';
-      subtitle.textContent = players[index].isMuted() ? '▶ Playing (Muted)' : '▶ Playing';
-      
+      showNowPlaying(index);
+      setPlayIcon(true);
+      setMuteIcon(players[index].isMuted && players[index].isMuted());
       clearInterval(progressInterval);
       progressInterval = setInterval(updateProgressBar, 500);
-
-    } else if (event.data == YT.PlayerState.PAUSED && activePlayerIndex === index) {
-      btn.textContent = '▶';
-      subtitle.textContent = '⏸ Paused';
+      updateProgressBar();
+    } else if (event.data === YT.PlayerState.PAUSED && activePlayerIndex === index) {
+      setPlayIcon(false);
       clearInterval(progressInterval);
-      
-    } else if (event.data == YT.PlayerState.ENDED) {
+      updateProgressBar();
+    } else if (event.data === YT.PlayerState.ENDED && activePlayerIndex === index) {
       clearInterval(progressInterval);
-      document.getElementById('progress-bar').value = 0;
-      document.getElementById('time-current').textContent = "0:00";
-      
-      // Stop auto-play. Give explicit option to trigger Next manually.
-      btn.textContent = '⏭️';
-      subtitle.textContent = '⏹ Ended - Click to play next';
+      hideNowPlaying();
     }
   }
 
-  function updateFabIcon(state) {
-    const fab = document.getElementById('fab-media');
-    if (state === YT.PlayerState.PLAYING) {
-      fab.innerHTML = '<div class="spin-icon">💿</div>';
-    } else if (state === YT.PlayerState.ENDED) {
-      fab.innerHTML = '⏭️'; 
-    } else {
-      fab.innerHTML = '🎵';
+  function syncBarOffset(isOpen) {
+    document.body.classList.toggle('np-open', !!isOpen);
+  }
+
+  function showNowPlaying(index) {
+    document.getElementById('np-title').textContent = videoData[index].title;
+    document.getElementById('np-thumb').src = `https://img.youtube.com/vi/${videoData[index].videoId}/mqdefault.jpg`;
+    document.getElementById('now-playing').classList.add('visible');
+    document.getElementById('now-playing').setAttribute('aria-hidden', 'false');
+    document.getElementById('np-pill').classList.remove('visible');
+    npManuallyCollapsed = false;
+    npWantsVisible = true;
+    syncBarOffset(true);
+    syncPlayerToScroll();
+  }
+
+  function hideNowPlaying() {
+    document.getElementById('now-playing').classList.remove('visible', 'pill-mode');
+    document.getElementById('now-playing').setAttribute('aria-hidden', 'true');
+    document.getElementById('np-pill').classList.remove('visible', 'playing');
+    npWantsVisible = false;
+    npManuallyCollapsed = false;
+    syncBarOffset(false);
+    clearInterval(progressInterval);
+    progressInterval = null;
+  }
+
+  function stopNowPlaying() {
+    const p = players[activePlayerIndex];
+    if (p && typeof p.pauseVideo === 'function') p.pauseVideo();
+    activePlayerIndex = null;
+    hideNowPlaying();
+  }
+
+  function collapseNowPlaying() {
+    if (!npWantsVisible) return;
+    npManuallyCollapsed = true;
+    document.getElementById('now-playing').classList.remove('visible');
+    document.getElementById('np-pill').classList.add('visible');
+    syncBarOffset(false);
+  }
+
+  function expandNowPlaying() {
+    if (!npWantsVisible) return;
+    npManuallyCollapsed = false;
+    document.getElementById('np-pill').classList.remove('visible');
+    document.getElementById('now-playing').classList.add('visible');
+    syncBarOffset(true);
+  }
+
+  function syncPlayerToScroll() {
+    if (!npWantsVisible) { syncBarOffset(false); return; }
+    const bar = document.getElementById('now-playing');
+    if (window.scrollY > 220) {
+      bar.classList.remove('visible');
+      document.getElementById('np-pill').classList.add('visible');
+    } else if (!npManuallyCollapsed) {
+      document.getElementById('np-pill').classList.remove('visible');
+      bar.classList.add('visible');
     }
+    syncBarOffset(bar.classList.contains('visible'));
+  }
+  window.addEventListener('scroll', () => requestAnimationFrame(syncPlayerToScroll), { passive: true });
+
+  function setPlayIcon(isPlaying) {
+    document.getElementById('np-play').textContent = isPlaying ? '❚❚' : '▶';
+    document.getElementById('np-pill-core').textContent = isPlaying ? '❚❚' : '▶';
+    document.getElementById('np-pill').classList.toggle('playing', !!isPlaying);
+  }
+
+  function setMuteIcon(isMuted) {
+    const btn = document.getElementById('np-mute');
+    btn.textContent = isMuted ? '🔇' : '🔊';
+    btn.classList.toggle('active-state', !!isMuted);
   }
 
   function toggleActivePlayPause() {
-    let p = players[activePlayerIndex];
-    if (p && typeof p.getPlayerState === 'function') {
-      let state = p.getPlayerState();
-      if (state == YT.PlayerState.PLAYING) {
-        p.pauseVideo();
-      } else if (state == YT.PlayerState.ENDED) {
-        // Explicitly play the next video on click
-        let nextIndex = (activePlayerIndex + 1) % players.length;
-        players[nextIndex].playVideo();
-      } else {
-        p.playVideo();
-      }
+    const p = players[activePlayerIndex];
+    if (!p || typeof p.getPlayerState !== 'function') return;
+    const state = p.getPlayerState();
+    if (state === YT.PlayerState.PLAYING) {
+      p.pauseVideo();
+    } else if (state === YT.PlayerState.ENDED) {
+      players[(activePlayerIndex + 1) % players.length].playVideo();
+    } else {
+      p.playVideo();
     }
   }
 
   function skipActiveVideo(seconds) {
-    let p = players[activePlayerIndex];
+    const p = players[activePlayerIndex];
     if (p && typeof p.getCurrentTime === 'function') {
-      var currentTime = p.getCurrentTime();
-      p.seekTo(currentTime + seconds, true);
-      updateProgressBar(); 
+      p.seekTo(p.getCurrentTime() + seconds, true);
+      updateProgressBar();
     }
   }
 
   function toggleActiveMute() {
-    let p = players[activePlayerIndex];
-    const btn = document.getElementById('btn-mute');
-    const subtitle = document.getElementById('widget-sub');
-    
-    if (p && typeof p.isMuted === 'function') {
-      if (p.isMuted()) {
-        p.unMute();
-        btn.textContent = '🔊';
-        btn.classList.remove('active-state');
-        if(p.getPlayerState() == YT.PlayerState.PLAYING) subtitle.textContent = '▶ Playing';
-      } else {
-        p.mute();
-        btn.textContent = '🔇';
-        btn.classList.add('active-state');
-        if(p.getPlayerState() == YT.PlayerState.PLAYING) subtitle.textContent = '▶ Playing (Muted)';
-      }
-    }
+    const p = players[activePlayerIndex];
+    if (!p || typeof p.isMuted !== 'function') return;
+    if (p.isMuted()) { p.unMute(); setMuteIcon(false); }
+    else { p.mute(); setMuteIcon(true); }
   }
 
-  // PROGRESS BAR LOGIC
   function formatTime(sec) {
     if (isNaN(sec)) return "0:00";
     sec = Math.floor(sec);
-    let m = Math.floor(sec / 60);
-    let s = sec % 60;
-    return m + ":" + (s < 10 ? "0" + s : s);
+    return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, '0');
   }
 
   function updateProgressBar() {
     if (isDraggingProgress) return;
-    let p = players[activePlayerIndex];
-    if (p && typeof p.getCurrentTime === 'function') {
-      let cur = p.getCurrentTime() || 0;
-      let dur = p.getDuration() || 0;
-      let bar = document.getElementById('progress-bar');
-      bar.max = dur;
-      bar.value = cur;
-      document.getElementById('time-current').textContent = formatTime(cur);
-      document.getElementById('time-duration').textContent = formatTime(dur);
-    }
+    const p = players[activePlayerIndex];
+    if (!p || typeof p.getCurrentTime !== 'function') return;
+    const cur = p.getCurrentTime() || 0;
+    const dur = p.getDuration() || 0;
+    const slider = document.getElementById('np-slider');
+    slider.max = dur;
+    slider.value = cur;
+    document.getElementById('np-current').textContent = formatTime(cur);
+    document.getElementById('np-duration').textContent = formatTime(dur);
+    const pct = dur ? (cur / dur) * 100 : 0;
+    document.getElementById('np-pill').style.setProperty('--np-progress', pct.toFixed(1));
   }
 
   function setupProgressBar() {
-    const bar = document.getElementById('progress-bar');
-    bar.addEventListener('mousedown', () => isDraggingProgress = true);
-    bar.addEventListener('touchstart', () => isDraggingProgress = true, {passive: true});
-    
-    bar.addEventListener('input', function() {
-      document.getElementById('time-current').textContent = formatTime(this.value);
+    const slider = document.getElementById('np-slider');
+    slider.addEventListener('mousedown', () => isDraggingProgress = true);
+    slider.addEventListener('touchstart', () => isDraggingProgress = true, { passive: true });
+    slider.addEventListener('input', function () {
+      document.getElementById('np-current').textContent = formatTime(this.value);
     });
-
-    const releaseScrub = function() {
-      if(isDraggingProgress) {
-        let p = players[activePlayerIndex];
-        if (p && typeof p.seekTo === 'function') {
-          p.seekTo(bar.value, true);
-        }
+    const releaseScrub = function () {
+      if (isDraggingProgress) {
+        const p = players[activePlayerIndex];
+        if (p && typeof p.seekTo === 'function') p.seekTo(slider.value, true);
         isDraggingProgress = false;
       }
     };
-    bar.addEventListener('mouseup', releaseScrub);
-    bar.addEventListener('touchend', releaseScrub);
+    slider.addEventListener('mouseup', releaseScrub);
+    slider.addEventListener('touchend', releaseScrub);
   }
 
-  // MEDIA PLAYER HIDE / SHOW LOGIC
-  function toggleMediaPlayer() {
-    const widget = document.getElementById('media-widget');
-    const fab = document.getElementById('fab-media');
-    
-    if (widget.classList.contains('hidden')) {
-      widget.classList.remove('hidden');
-      fab.classList.remove('visible');
-    } else {
-      widget.classList.add('hidden');
-      fab.classList.add('visible');
-    }
-  }
-
-  // BOOT SEQUENCE (login/loading screens removed — HUD is visible immediately)
-  window.onload = () => {
-    setTimeout(() => document.getElementById('media-widget').classList.add('visible'), 800);
-  };
+  // BOOT
+  window.onload = () => {};
 
   /* ── CURRENT UPDATE / CURRENT THINKING (localStorage) ── */
   function bindLiveNote(inputId, metaId, storageKey) {
@@ -1544,6 +1719,9 @@
   }
   bindLiveNote('current-update', 'current-update-meta', 'jaipur-current-update-v1');
   bindLiveNote('current-thinking', 'current-thinking-meta', 'jaipur-current-thinking-v1');
+  loadLiveWeather();
+  loadTripForecast();
+  registerServiceWorker();
 
   /* ── OPERATOR BADGE ── */
   function toggleBadge(e) {
@@ -1656,10 +1834,59 @@
       buyLinks: []
     },
     {
-      id: "suit-5", title: "Toiletry Kit", spec: "Freshen-Up + Cold-Weather Skin",
+      id: "suit-5", title: "Toiletry Pouch", spec: "Leak-Proof Organiser",
       images: [],
-      desc: "Brush, paste, face wash, moisturiser, lip balm, deodorant, razor and any personal meds. Jaipur is dry and cold — moisturiser and lip balm matter more than you think.",
-      details: "Role: Top layer of the suitcase | Keep: Liquids in a leak-proof pouch",
+      desc: "The toiletry pouch you already own. Everything below goes inside it, liquids double-bagged. Keep it as one grab-and-go unit at the top of the suitcase.",
+      details: "Role: Toiletry organisation | Keep: Wet items separated from dry",
+      buyLinks: []
+    },
+    {
+      id: "suit-6", title: "Sensodyne Manual Toothbrush", spec: "No Tongue Cleaner",
+      images: ["https://m.media-amazon.com/images/I/11tpn4SMxwL.png"],
+      desc: "Plain Sensodyne manual brush — the version without the tongue-cleaner back. Soft bristles, travel-friendly.",
+      details: "Brand: Sensodyne | Type: Manual | Note: No tongue cleaner",
+      buyLinks: []
+    },
+    {
+      id: "suit-7", title: "Renee Everyday Blackhead Removal Strips", spec: "1–2 Packs",
+      images: ["https://m.media-amazon.com/images/I/51nNdt3mWoL._SL1000_.jpg"],
+      desc: "One or two packs of nose strips for the wedding-week reset. Use before the Haldi, not the night before the wedding.",
+      details: "Brand: Renee | Quantity: 1–2 packs | Role: Skin reset",
+      buyLinks: []
+    },
+    {
+      id: "suit-8", title: "Minimalist 02% Salicylic Acid LHA Cleanser", spec: "Face Wash",
+      images: ["https://m.media-amazon.com/images/I/51qpGr-1qzL._SL1000_.jpg"],
+      desc: "Daily cleanser. Jaipur is dry and dusty — cleanse, don't over-scrub, and follow with moisturiser.",
+      details: "Brand: Minimalist | Key: 2% Salicylic Acid + LHA | Role: Daily cleanse",
+      buyLinks: []
+    },
+    {
+      id: "suit-9", title: "Minimalist 10% Vitamin B5 Moisturizer", spec: "Face Moisturiser",
+      images: ["https://m.media-amazon.com/images/I/51g9c5DjXpL._SL1000_.jpg"],
+      desc: "Barrier moisturiser for the cold, dry evenings. Apply after cleansing, morning and night.",
+      details: "Brand: Minimalist | Key: 10% Vitamin B5 | Role: Barrier repair",
+      buyLinks: []
+    },
+    {
+      id: "suit-10", title: "CeraVe Moisturizing Cream 454 g", spec: "Body + Face Backup",
+      images: ["https://m.media-amazon.com/images/I/516Xfh2E7RL._SL1000_.jpg"],
+      desc: "The big tub. Body moisturiser and backup face cream. Decant a smaller amount if you want to save weight — the full 454 g is heavy.",
+      details: "Brand: CeraVe | Size: 454 g | Role: Body + face backup",
+      buyLinks: []
+    },
+    {
+      id: "suit-11", title: "Mouthwash", spec: "To Be Added",
+      images: [],
+      desc: "Travel-size mouthwash. Decant into a ≤100 ml bottle or carry a small sealed bottle — keep it inside the leak-proof pouch.",
+      details: "Status: To be packed | Size: Travel / ≤100 ml",
+      buyLinks: []
+    },
+    {
+      id: "suit-12", title: "Face Masks", spec: "To Be Added",
+      images: [],
+      desc: "Sheet masks or clay masks for the buffer day. Pack 2–3, flat, so they don't get crushed.",
+      details: "Status: To be packed | Quantity: 2–3",
       buyLinks: []
     }
   ];
@@ -1694,15 +1921,18 @@
     },
     {
       id: "lap-2", title: "MacBook Air M2", spec: "16GB RAM / 256GB Storage",
-      images: ["https://inspireonline.in/cdn/shop/files/MacBook_Air_13_in_Midnight_PDP_Image_Position-3_caEN.jpg?v=1730310961&width=2890"],
+      images: ["https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/macbook-air-midnight-select-20220606?wid=904&hei=840&fmt=jpeg&qlt=90"],
       desc: "Main laptop. Lives in the padded compartment of the Safari Solace. Pull it out only when you're settled — not at the wedding.",
       details: "Chip: Apple M2 | RAM: 16GB | Storage: 256GB",
       buyLinks: []
     },
     {
       id: "lap-3", title: "Borosil Hydra & Nova Flasks", spec: "Dual Hydration Pillars", freq: true,
-      images: ["https://rukmini1.flixcart.com/image/1500/1500/xif0q/bottle/w/w/3/400-vacuum-insulated-stainless-steel-tea-coffee-thermos-flask-original-imag9ey2hxruchaj.jpeg?q=70"],
-      desc: "Black 260ml for coffee. Blue 500ml for water. Stand them vertically in the bottle holders or against the interior edges.",
+      images: [
+        "https://rukmini1.flixcart.com/image/1500/1500/xif0q/bottle/w/w/3/400-vacuum-insulated-stainless-steel-tea-coffee-thermos-flask-original-imag9ey2hxruchaj.jpeg?q=70",
+        "https://rukminim2.flixcart.com/image/1500/1500/xif0q/bottle/3/t/h/500-hydra-bolt-trans-blue-500-1-fgbol0500bl-borosil-original-imahgngscg6r4ysn.jpeg"
+      ],
+      desc: "Black 260ml for coffee. Blue 500ml for water. Stand them vertically in the bottle holders or against the interior edges. Reference image shows the black 260 and a blue Borosil flask.",
       details: "Material: Double Wall Stainless Steel Vacuum Insulated.",
       buyLinks: []
     },
@@ -1768,6 +1998,13 @@
       desc: "Houses your SIM, digital tickets and emergency contacts. Keep it in the front pocket, not the main compartment.",
       details: "Storage: 256GB | Role: Primary phone | Keep: Front pocket / on person",
       buyLinks: []
+    },
+    {
+      id: "lap-12b", title: "Vivo V60 Phone Case", spec: "Protective Back Cover",
+      images: ["https://casekaro.com/cdn/shop/files/MC-0768-VV60-0769.avif?height=1280&v=1792699572"],
+      desc: "Put the case on before you leave. A wedding is exactly where a dropped phone happens.",
+      details: "Device: Vivo V60 | Type: Back cover | Role: Protection",
+      buyLinks: [{ text: "VIEW ON CASEKARO", link: "https://casekaro.com/" }]
     },
     {
       id: "lap-13", title: "Classmate Long Notebook + Pen & Mechanical Pencil", spec: "Field Journal / Notes",
@@ -1845,6 +2082,22 @@
       `;
       container.appendChild(wrapper);
     });
+    updateBagProgress(containerId);
+  }
+
+  function updateBagProgress(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const bag = containerId === 'arsenal-suitcase' ? 'suitcase' : 'laptop';
+    const items = container.querySelectorAll('.arsenal-item');
+    const checked = container.querySelectorAll('.arsenal-item.checked');
+    const label = document.getElementById(`progress-${bag}-label`);
+    const fill = document.getElementById(`progress-${bag}-fill`);
+    const wrap = document.getElementById(`progress-${bag}`);
+    if (!label || !fill) return;
+    label.textContent = `${checked.length} / ${items.length} packed`;
+    fill.style.width = items.length ? `${(checked.length / items.length) * 100}%` : '0%';
+    if (wrap) wrap.classList.toggle('done', items.length > 0 && checked.length === items.length);
   }
 
   function toggleCard(id, event) {
@@ -1866,6 +2119,170 @@
     } else {
       wrapper.classList.remove('checked');
     }
+    updateBagProgress(wrapper.parentElement.id);
+  }
+
+  // ── BACKUP / PORTABILITY ──
+  function setDataNote(msg) {
+    const el = document.getElementById('data-note');
+    if (el) el.textContent = msg;
+  }
+
+  function exportDeploymentData() {
+    const data = { app: 'jaipur-deployment', exportedAt: new Date().toISOString(), keys: {} };
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && (k.startsWith('jaipur-') || k.startsWith('chk-'))) data.keys[k] = localStorage.getItem(k);
+      }
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `jaipur-deployment-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setDataNote(`Exported ${Object.keys(data.keys).length} saved items.`);
+    } catch (e) {
+      setDataNote('Export failed: ' + e.message);
+    }
+  }
+
+  function importDeploymentData(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (!data || !data.keys) throw new Error('not a Jaipur backup file');
+        let n = 0;
+        Object.entries(data.keys).forEach(([k, v]) => {
+          if (k.startsWith('jaipur-') || k.startsWith('chk-')) { localStorage.setItem(k, v); n++; }
+        });
+        setDataNote(`Imported ${n} items. Reloading…`);
+        setTimeout(() => location.reload(), 700);
+      } catch (e) {
+        setDataNote('Import failed: ' + e.message);
+      }
+    };
+    reader.readAsText(file);
+    input.value = '';
+  }
+
+  function resetChecklists() {
+    if (!confirm('Clear every packing checkbox? Notes and expenses are kept.')) return;
+    Object.keys(localStorage).filter(k => k.startsWith('chk-')).forEach(k => localStorage.removeItem(k));
+    location.reload();
+  }
+
+  // ── LIVE WEATHER (Open-Meteo, no key) ──
+  function weatherLabel(code) {
+    if (code === 0) return 'Clear';
+    if (code <= 3) return 'Partly cloudy';
+    if (code === 45 || code === 48) return 'Fog';
+    if (code >= 51 && code <= 57) return 'Drizzle';
+    if (code >= 61 && code <= 67) return 'Rain';
+    if (code >= 71 && code <= 77) return 'Snow';
+    if (code >= 80 && code <= 82) return 'Showers';
+    if (code >= 95) return 'Thunderstorm';
+    return '—';
+  }
+
+  // Trip-day forecasts replace the seasonal estimates as soon as Open-Meteo covers those dates (16-day window).
+  async function loadTripForecast() {
+    const cards = Array.from(document.querySelectorAll('.weather-card[data-date]'));
+    if (!cards.length) return;
+    const dates = Array.from(new Set(cards.map(c => c.dataset.date))).sort();
+    const start = dates[0], end = dates[dates.length - 1];
+
+    const iso = d => d.toISOString().slice(0, 10);
+    const maxDate = iso(new Date(Date.now() + 15 * 864e5));
+    if (start > maxDate) {
+      const early = document.getElementById('trip-wx-note');
+      if (early) early.textContent = 'Seasonal estimates — live day forecasts appear automatically about 16 days out.';
+      return;
+    }
+    const requestEnd = end < maxDate ? end : maxDate;
+
+    const groups = new Map();
+    cards.forEach(card => {
+      const key = `${card.dataset.lat},${card.dataset.lon}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(card);
+    });
+
+    let updatedCount = 0;
+    await Promise.all(Array.from(groups.entries()).map(async ([key, group]) => {
+      const [lat, lon] = key.split(',');
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+        `&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max` +
+        `&timezone=Asia%2FKolkata&start_date=${start}&end_date=${requestEnd}`;
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) return;
+        const json = await res.json();
+        const daily = json.daily || {};
+        const times = daily.time || [];
+        group.forEach(card => {
+          const i = times.indexOf(card.dataset.date);
+          if (i === -1) return;
+          const max = daily.temperature_2m_max && daily.temperature_2m_max[i];
+          const min = daily.temperature_2m_min && daily.temperature_2m_min[i];
+          const code = daily.weather_code && daily.weather_code[i];
+          const rain = daily.precipitation_probability_max && daily.precipitation_probability_max[i];
+          if (max == null || min == null) return;
+          card.querySelector('.wx-temp').textContent = `${Math.round(max)}° / ${Math.round(min)}°C`;
+          card.querySelector('.wx-cond').textContent = weatherLabel(code);
+          const rainEl = card.querySelector('.wx-rain');
+          if (rainEl) rainEl.textContent = `Live forecast · ${rain == null ? 0 : Math.round(rain)}% rain`;
+          updatedCount++;
+        });
+      } catch (e) { /* outside the forecast window — keep seasonal estimates */ }
+    }));
+
+    const note = document.getElementById('trip-wx-note');
+    if (note) {
+      note.textContent = updatedCount
+        ? `Live forecasts loaded for ${updatedCount} day${updatedCount === 1 ? '' : 's'}.`
+        : 'Seasonal estimates — live day forecasts appear automatically ~16 days out (about 10 Dec).';
+    }
+  }
+
+  async function loadLiveWeather() {
+    const cards = Array.from(document.querySelectorAll('.live-wx-card'));
+    const updated = document.getElementById('live-wx-updated');
+    if (!cards.length) return;
+    const lat = cards.map(c => c.dataset.lat).join(',');
+    const lon = cards.map(c => c.dataset.lon).join(',');
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FKolkata&forecast_days=1`;
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      const arr = Array.isArray(json) ? json : [json];
+      arr.forEach((d, i) => {
+        const card = cards[i];
+        if (!card) return;
+        const cur = d.current || {};
+        const daily = d.daily || {};
+        const max = daily.temperature_2m_max && daily.temperature_2m_max[0];
+        const min = daily.temperature_2m_min && daily.temperature_2m_min[0];
+        card.querySelector('.lw-temp').textContent = Math.round(cur.temperature_2m) + '°C';
+        card.querySelector('.lw-cond').textContent = weatherLabel(cur.weather_code) + (max != null ? ` · H ${Math.round(max)}° / L ${Math.round(min)}°` : '');
+      });
+      if (updated) updated.textContent = '· updated ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) + ' IST';
+    } catch (e) {
+      if (updated) updated.textContent = '· offline · using seasonal estimates';
+    }
+  }
+
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
   renderArsenal('arsenal-suitcase', dataSuitcase);
