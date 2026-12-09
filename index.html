@@ -3122,8 +3122,13 @@
 
   function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
+    // The Android shell clears its own cache per build; keep a stale SW out of the way.
+    if (window.JaipurNative) {
+      navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+      return;
+    }
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=9').catch(() => {});
   }
 
   renderArsenal('arsenal-suitcase', getBagItems('suitcase'), 'suitcase');

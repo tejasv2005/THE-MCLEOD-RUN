@@ -62,6 +62,7 @@ class MainActivity : FragmentActivity() {
     private var promptShowing = false
     private var started = false
     private var backgroundedAt = 0L
+    private var swChecked = false
 
     private val videoTitles = listOf(
         "Frequent flyer's travel EDC",
@@ -206,6 +207,14 @@ class MainActivity : FragmentActivity() {
             override fun onPageFinished(view: WebView, url: String) {
                 if (url.startsWith("http")) offlineView.visibility = View.GONE
                 view.evaluateJavascript("document.documentElement.classList.add('native-app');", null)
+                if (swChecked) return
+                swChecked = true
+                view.evaluateJavascript(
+                    "(function(){if(!navigator.serviceWorker)return;navigator.serviceWorker.getRegistrations()" +
+                        ".then(function(rs){if(rs.length){Promise.all(rs.map(function(r){return r.unregister()}))" +
+                        ".then(function(){location.reload()})}})})()",
+                    null
+                )
             }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
@@ -568,6 +577,6 @@ class MainActivity : FragmentActivity() {
     companion object {
         private const val SITE_HOST = "tejasv2005.github.io"
         private const val SITE_URL = "https://tejasv2005.github.io/THE-MCLEOD-RUN/"
-        private const val ASSET_VERSION = 2
+        private const val ASSET_VERSION = 3
     }
 }
