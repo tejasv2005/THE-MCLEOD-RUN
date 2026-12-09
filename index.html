@@ -95,6 +95,16 @@
   .header-left h1:hover { color: var(--safety-orange); }
   .header-left p { font-family: 'Fira Code', monospace; font-weight: 600; background: var(--safety-orange); color: #fff; display: inline-block; padding: 5px 10px; margin-top: 10px; }
   .timer-module { background: var(--ink-main); color: var(--safety-orange); font-family: 'Fira Code', monospace; padding: 20px; border: var(--border-light); font-size: 1.2rem; box-shadow: var(--shadow-brutal); }
+  .header-status { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .sync-chip { display: inline-flex; align-items: center; gap: 8px; font-family: 'Fira Code', monospace; font-size: 0.62rem; letter-spacing: 1.6px; text-transform: uppercase; background: #fff; color: var(--ink-main); border: 2px solid var(--ink-main); padding: 8px 12px; cursor: pointer; box-shadow: 3px 3px 0 rgba(0,0,0,0.12); white-space: nowrap; }
+  .sync-chip:hover { background: var(--ink-main); color: var(--surface); }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #b9b9b0; flex-shrink: 0; }
+  .sync-chip[data-state="ok"] .sync-dot { background: var(--tactical-green); }
+  .sync-chip[data-state="busy"] .sync-dot { background: var(--gold); animation: pulseDot 1.2s ease infinite; }
+  .sync-chip[data-state="error"] .sync-dot { background: var(--med-alert); }
+  .sync-note { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--ink-muted); line-height: 1.5; }
+  .sync-who { font-family: 'Fira Code', monospace; font-size: 0.72rem; background: #f4f4ee; border: 1px solid #ddd; padding: 8px 10px; margin-bottom: 12px; word-break: break-all; }
+
 
   /* NAVIGATION */
   .nav-console { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 40px; }
@@ -855,13 +865,34 @@
   </div>
 </div>
 
+<div class="item-modal" id="sync-modal" aria-hidden="true">
+  <div class="item-modal-card" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <h3 id="sync-modal-title">CROSS-DEVICE SYNC</h3>
+    <p class="sync-note" id="sync-modal-status">Checking server…</p>
+    <div class="sync-who" id="sync-who">—</div>
+    <label class="im-label">Worker URL <input type="url" id="sync-url" placeholder="https://jaipur-sync.example.workers.dev" autocapitalize="off" spellcheck="false"></label>
+    <label class="im-label">Sync key <input type="password" id="sync-token" placeholder="paste the key" autocapitalize="off" spellcheck="false"></label>
+    <p class="sync-note">Use the same URL and key on every device. Packing, items, notes, expenses and budget sync both ways. Last edit wins.</p>
+    <div class="im-actions">
+      <button class="btn btn-orange" type="button" onclick="saveSyncSettings()">SAVE + SYNC</button>
+      <button class="btn" type="button" onclick="syncNow(true)" style="background:#fff; color:var(--ink-main); border:2px solid var(--ink-main);">SYNC NOW</button>
+      <button class="btn" type="button" onclick="closeSyncPanel()" style="background:#fff; color:var(--ink-main); border:2px solid var(--ink-main);">CLOSE</button>
+    </div>
+  </div>
+</div>
+
 <div class="hud-container" id="main-hud">
   <header>
     <div class="header-left" onclick="activatePanel('panel-home')">
       <h1 title="Return Home" onclick="handleSecretTap(event, 'pug')">JAIPUR DEPLOYMENT</h1>
       <p style="cursor:pointer;" onclick="activatePanel('panel-home')" title="Return to Home Base">OP AREA: LOHAGARH FORT, JAIPUR // WEDDING</p>
     </div>
-    <div class="timer-module" id="countdown-timer" onclick="addToCalendar()" style="cursor:pointer;" title="Click to add the next event to your calendar">SYNCING CLOCK...</div>
+    <div class="header-status">
+      <div class="timer-module" id="countdown-timer" onclick="addToCalendar()" style="cursor:pointer;" title="Click to add the next event to your calendar">SYNCING CLOCK...</div>
+      <button class="sync-chip" id="sync-chip" type="button" data-state="off" onclick="openSyncPanel()" title="Cross-device sync">
+        <span class="sync-dot"></span><span id="sync-chip-text">SYNC OFF</span>
+      </button>
+    </div>
   </header>
 
   <nav class="nav-console">
@@ -1575,6 +1606,12 @@
       out.classList.add('show');
     }
 
+    window.reloadExpensesFromSync = function () {
+      try { expenseLog = JSON.parse(localStorage.getItem('jaipur-expenses-v1')) || []; } catch (e) { expenseLog = []; }
+      budgetInput.value = localStorage.getItem('jaipur-budget-main') || '';
+      renderExpenseLog();
+    };
+
     renderExpenseLog();
   </script>
 
@@ -2008,6 +2045,216 @@
   document.addEventListener('click', () => {
     document.getElementById('badge-dropdown').classList.remove('open');
   });
+
+  /* ─── CROSS-DEVICE SYNC (Cloudflare Worker + D1) ─── */
+  const SYNC_DEFAULT_URL = 'https://jaipur-sync.sidequest-push.workers.dev';
+  const SYNC_DEFAULT_TOKEN = '8e4e2b0c6a56f1b2f754d4038ce5225bde31774079c3772e7fcba0875b596217';
+  const SYNC_META_KEY = 'jaipur-sync-meta';
+  const SYNC_DEL_KEY = 'jaipur-sync-deleted';
+  const SYNC_SETTINGS_KEY = 'jaipur-sync-settings';
+
+  const _rawSet = Storage.prototype.setItem;
+  const _rawRemove = Storage.prototype.removeItem;
+  let syncBusy = false;
+  let syncTimer = null;
+  let syncLast = 0;
+  let syncError = '';
+
+  function syncKeyEligible(key) {
+    return typeof key === 'string'
+      && (key.startsWith('jaipur-') || key.startsWith('chk-'))
+      && !key.startsWith('jaipur-sync-');
+  }
+  function syncReadJSON(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
+  }
+  function syncMeta() { return syncReadJSON(SYNC_META_KEY, {}); }
+  function syncDeleted() { return syncReadJSON(SYNC_DEL_KEY, {}); }
+
+  function syncStamp(key) {
+    const meta = syncMeta();
+    meta[key] = Date.now();
+    _rawSet.call(localStorage, SYNC_META_KEY, JSON.stringify(meta));
+    const del = syncDeleted();
+    if (del[key]) { delete del[key]; _rawSet.call(localStorage, SYNC_DEL_KEY, JSON.stringify(del)); }
+    requestSync();
+  }
+
+  Storage.prototype.setItem = function (key, value) {
+    _rawSet.call(this, key, value);
+    if (this === localStorage && syncKeyEligible(key)) syncStamp(key);
+  };
+  Storage.prototype.removeItem = function (key) {
+    _rawRemove.call(this, key);
+    if (this === localStorage && syncKeyEligible(key)) {
+      const now = Date.now();
+      const meta = syncMeta(); meta[key] = now;
+      _rawSet.call(localStorage, SYNC_META_KEY, JSON.stringify(meta));
+      const del = syncDeleted(); del[key] = now;
+      _rawSet.call(localStorage, SYNC_DEL_KEY, JSON.stringify(del));
+      requestSync();
+    }
+  };
+
+  function syncConfig() {
+    const saved = syncReadJSON(SYNC_SETTINGS_KEY, null);
+    return {
+      url: (saved && saved.url) || SYNC_DEFAULT_URL,
+      token: (saved && saved.token) || SYNC_DEFAULT_TOKEN,
+      custom: !!saved
+    };
+  }
+
+  function setSyncChip(state, text) {
+    const chip = document.getElementById('sync-chip');
+    const label = document.getElementById('sync-chip-text');
+    if (chip) chip.dataset.state = state;
+    if (label) label.textContent = text;
+    updateSyncPanel();
+  }
+
+  function updateSyncPanel() {
+    const status = document.getElementById('sync-modal-status');
+    if (!status) return;
+    const cfg = syncConfig();
+    const who = document.getElementById('sync-who');
+    if (who) who.textContent = cfg.custom ? 'Custom server: ' + cfg.url : 'Built-in server: ' + cfg.url;
+    if (syncBusy) {
+      status.textContent = 'Syncing…';
+    } else if (syncError) {
+      status.textContent = 'Sync failed — ' + syncError + '. Check the URL and key, then tap SYNC NOW.';
+    } else if (syncLast) {
+      status.textContent = 'Last synced ' + new Date(syncLast).toLocaleString() + '. Changes push automatically.';
+    } else {
+      status.textContent = 'Not synced yet this session. Tap SYNC NOW.';
+    }
+  }
+
+  function requestSync(delay) {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => syncNow(false), delay == null ? 1200 : delay);
+  }
+
+  async function syncNow(force) {
+    if (syncBusy) return;
+    const cfg = syncConfig();
+    if (!cfg.url || !cfg.token) { setSyncChip('off', 'SYNC OFF'); return; }
+    syncBusy = true;
+    syncError = '';
+    setSyncChip('busy', 'SYNCING…');
+    try {
+      const meta = syncMeta();
+      const deleted = syncDeleted();
+      const entries = [];
+      const now = Date.now();
+      const present = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!syncKeyEligible(k)) continue;
+        if (!meta[k]) meta[k] = now;
+        entries.push({ key: k, value: localStorage.getItem(k), updatedAt: meta[k] });
+        present[k] = true;
+      }
+      for (const k in deleted) {
+        if (!present[k]) entries.push({ key: k, deleted: true, updatedAt: deleted[k] });
+      }
+      _rawSet.call(localStorage, SYNC_META_KEY, JSON.stringify(meta));
+
+      const res = await fetch(cfg.url.replace(/\/+$/, '') + '/api/sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.token },
+        body: JSON.stringify({ entries })
+      });
+      if (!res.ok) throw new Error('server ' + res.status);
+      const data = await res.json();
+      const remote = Array.isArray(data.entries) ? data.entries : [];
+      const applyMeta = syncMeta();
+      const changed = [];
+      for (const e of remote) {
+        if (!e || !syncKeyEligible(e.key)) continue;
+        const localT = applyMeta[e.key] || 0;
+        if (e.updatedAt <= localT) continue;
+        if (e.value === null) {
+          _rawRemove.call(localStorage, e.key);
+          const del = syncDeleted(); del[e.key] = e.updatedAt;
+          _rawSet.call(localStorage, SYNC_DEL_KEY, JSON.stringify(del));
+        } else {
+          _rawSet.call(localStorage, e.key, e.value);
+          const del = syncDeleted();
+          if (del[e.key]) { delete del[e.key]; _rawSet.call(localStorage, SYNC_DEL_KEY, JSON.stringify(del)); }
+        }
+        applyMeta[e.key] = e.updatedAt;
+        changed.push(e.key);
+      }
+      _rawSet.call(localStorage, SYNC_META_KEY, JSON.stringify(applyMeta));
+      if (changed.length) refreshFromSync(changed);
+      syncLast = Date.now();
+      setSyncChip('ok', 'SYNCED ' + new Date(syncLast).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    } catch (err) {
+      syncError = err && err.message ? err.message : 'network error';
+      setSyncChip('error', 'SYNC ERROR');
+    } finally {
+      syncBusy = false;
+      updateSyncPanel();
+    }
+  }
+
+  function refreshFromSync(changed) {
+    if (document.getElementById('item-modal').classList.contains('open')) { requestSync(5000); return; }
+    const itemsChanged = changed.some(k => k === ITEM_STORE_KEY || k.startsWith('chk-'));
+    if (itemsChanged) {
+      itemStore = loadItemStore();
+      renderBag('suitcase');
+      renderBag('laptop');
+    }
+    if (changed.includes('jaipur-current-update-v1')) {
+      const el = document.getElementById('current-update');
+      if (el) el.value = localStorage.getItem('jaipur-current-update-v1') || '';
+    }
+    if (changed.includes('jaipur-current-thinking-v1')) {
+      const el = document.getElementById('current-thinking');
+      if (el) el.value = localStorage.getItem('jaipur-current-thinking-v1') || '';
+    }
+    if (window.reloadExpensesFromSync && changed.some(k => k === 'jaipur-expenses-v1' || k === 'jaipur-budget-main')) {
+      window.reloadExpensesFromSync();
+    }
+  }
+
+  function openSyncPanel() {
+    const cfg = syncConfig();
+    document.getElementById('sync-url').value = cfg.url;
+    document.getElementById('sync-token').value = cfg.token;
+    document.getElementById('sync-modal').classList.add('open');
+    document.getElementById('sync-modal').setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    updateSyncPanel();
+    syncNow(true);
+  }
+
+  function closeSyncPanel() {
+    document.getElementById('sync-modal').classList.remove('open');
+    document.getElementById('sync-modal').setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function saveSyncSettings() {
+    const url = document.getElementById('sync-url').value.trim();
+    const token = document.getElementById('sync-token').value.trim();
+    if (!/^https?:\/\//i.test(url) || !token) {
+      alert('Enter the Worker URL and the sync key.');
+      return;
+    }
+    _rawSet.call(localStorage, SYNC_SETTINGS_KEY, JSON.stringify({ url, token }));
+    syncNow(true);
+  }
+
+  // sync loop
+  setTimeout(() => syncNow(false), 1400);
+  setInterval(() => { if (document.visibilityState === 'visible') syncNow(false); }, 25000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - syncLast > 12000) syncNow(false);
+  });
+
 
   // CLOCK — counts down to the next moment in the trip list
   const tripMoments = [

@@ -1,0 +1,9 @@
+name = "jaipur-sync"
+main = "src/index.js"
+compatibility_date = "2026-12-09"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jaipur-sync"
+database_id = "99f7d4ca-55b5-45c0-9fbe-3c20c3d743f9"
