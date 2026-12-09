@@ -2038,7 +2038,8 @@
   // Subtle haptics on every real tap target.
   document.addEventListener('pointerdown', (e) => {
     if (!IS_NATIVE_APP) return;
-    if (e.target.closest('.btn, .menu-btn, .menu-close, .sync-chip, .metro-detail summary, .item-row, .kit-chip')) {
+    if (e.target.closest('.pack-toggle, #menu-drawer .nav-btn')) return;
+    if (e.target.closest('button, .btn, a, summary, [role="button"], .quick-tile, .item-row, .kit-chip, input[type="checkbox"], input[type="radio"]')) {
       haptic('light');
     }
   }, { passive: true });
