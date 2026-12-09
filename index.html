@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jake's Jaipur Deployment</title>
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
 <!-- PWA / Add-to-Home-Screen: makes this open as its own standalone app window, not a browser tab -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#C86B6B">
-<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0E0E0C">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -89,7 +90,7 @@
   /* MAIN HUD */
   .hud-container { max-width: 1200px; margin: 0 auto; padding: 30px 30px 100px 30px; display: block; transition: padding-top 0.3s var(--lux-ease); }
   body.np-open .hud-container { padding-top: 120px; }
-  header { border-bottom: var(--border-heavy); padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; }
+  header { border-bottom: var(--border-heavy); padding-bottom: 20px; margin-bottom: 30px; }
   
   .header-left h1 { font-size: 4rem; letter-spacing: 1px; cursor: pointer; transition: color 0.2s; }
   .header-left h1:hover { color: var(--safety-orange); }
@@ -106,14 +107,69 @@
   .sync-who { font-family: 'Fira Code', monospace; font-size: 0.72rem; background: #f4f4ee; border: 1px solid #ddd; padding: 8px 10px; margin-bottom: 12px; word-break: break-all; }
 
 
-  /* NAVIGATION */
-  .nav-console { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 40px; }
+  /* NAVIGATION — one hamburger on every screen */
   .nav-btn {
     background: var(--surface); border: var(--border-heavy); padding: 12px; font-family: 'Oswald', sans-serif; font-size: 1.1rem;
     text-align: left; cursor: pointer; box-shadow: var(--shadow-brutal); transition: all 0.2s ease; position: relative; overflow: hidden;
   }
   .nav-btn:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hover); }
   .nav-btn.active { background: var(--tactical-green); color: var(--surface); box-shadow: var(--shadow-hover); border-color: var(--ink-main); }
+
+  .brand-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .hud-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .menu-btn {
+    width: 52px; height: 52px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 5px; background: var(--ink-main); border: 2px solid var(--ink-main); cursor: pointer; box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+  }
+  .menu-btn span { width: 24px; height: 3px; background: var(--surface); transition: transform 0.2s, opacity 0.2s; }
+  .menu-btn:hover span { background: var(--gold); }
+  body.menu-open .menu-btn span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  body.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+  body.menu-open .menu-btn span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .menu-backdrop { display: none; position: fixed; inset: 0; background: rgba(10,10,8,0.55); z-index: 11000; }
+  .menu-backdrop.open { display: block; }
+  .menu-drawer {
+    position: fixed; top: 0; right: 0; height: 100dvh; width: min(400px, 92vw); background: var(--surface);
+    border-left: 4px solid var(--ink-main); z-index: 11001; display: flex; flex-direction: column;
+    transform: translateX(105%); visibility: hidden; transition: transform 0.28s cubic-bezier(0.2,0.8,0.2,1);
+    box-shadow: -12px 0 40px rgba(0,0,0,0.3);
+  }
+  .menu-drawer.open { transform: none; visibility: visible; }
+  .menu-head { display: flex; align-items: center; gap: 12px; padding: 18px 18px 14px; border-bottom: 2px dashed #ddd; }
+  .menu-monogram { width: 46px; height: 46px; display: grid; place-items: center; background: var(--ink-main); color: var(--safety-orange); font-family: 'Oswald', sans-serif; font-size: 1.25rem; letter-spacing: 1px; border: 2px solid var(--gold); flex-shrink: 0; }
+  .menu-title { font-family: 'Oswald', sans-serif; font-size: 1rem; line-height: 1.1; }
+  .menu-sub { font-family: 'Fira Code', monospace; font-size: 0.6rem; letter-spacing: 2px; color: var(--ink-muted); margin-top: 3px; }
+  .menu-close { margin-left: auto; width: 40px; height: 40px; border: 2px solid var(--ink-main); background: #fff; font-size: 1rem; cursor: pointer; flex-shrink: 0; }
+  .menu-list { padding: 14px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; flex: 1; }
+  .menu-list .nav-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; box-shadow: none; border-width: 2px; font-size: 1rem; }
+  .menu-list .nav-btn .mi { font-size: 1.15rem; width: 24px; text-align: center; }
+  .menu-list .nav-btn .ml { flex: 1; }
+  .menu-list .nav-btn .mn { font-family: 'Fira Code', monospace; font-size: 0.6rem; color: var(--ink-muted); letter-spacing: 1px; }
+  .menu-list .nav-btn.active .mn { color: rgba(245,245,240,0.65); }
+  .menu-foot { padding: 14px 18px 22px; border-top: 2px dashed #ddd; }
+  .menu-sync { display: flex; align-items: center; gap: 8px; font-family: 'Fira Code', monospace; font-size: 0.66rem; letter-spacing: 1.2px; color: var(--ink-main); }
+  .menu-note { font-family: 'Fira Code', monospace; font-size: 0.62rem; color: var(--ink-muted); margin-top: 6px; line-height: 1.5; }
+  body.menu-open { overflow: hidden; }
+
+  /* ACCOUNT */
+  .profile-card { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .profile-avatar { width: 84px; height: 84px; display: grid; place-items: center; background: var(--ink-main); color: var(--safety-orange); font-family: 'Oswald', sans-serif; font-size: 2rem; letter-spacing: 1px; border: 3px solid var(--gold); box-shadow: 5px 5px 0 rgba(0,0,0,0.15); cursor: pointer; flex-shrink: 0; }
+  .profile-name { font-family: 'Oswald', sans-serif; font-size: 2rem; line-height: 1; }
+  .profile-role { font-family: 'Fira Code', monospace; font-size: 0.7rem; color: var(--ink-muted); letter-spacing: 1.5px; margin-top: 5px; }
+  .profile-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .profile-chip { font-family: 'Fira Code', monospace; font-size: 0.58rem; letter-spacing: 1px; padding: 4px 7px; background: #f1f1ea; border: 1px solid #ddd; }
+  .account-row { display: flex; justify-content: space-between; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; flex-wrap: wrap; }
+  .account-row:last-of-type { border-bottom: none; }
+  .account-row .ar-label { font-family: 'Fira Code', monospace; font-size: 0.7rem; color: var(--ink-muted); letter-spacing: 1px; }
+  .account-row .ar-value { font-family: 'Karla', sans-serif; font-size: 0.95rem; font-weight: bold; }
+  .account-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .account-actions .btn { font-size: 0.8rem; padding: 10px 14px; }
+  .native-app .web-only-note { display: none; }
+  html:not(.native-app) .app-only { display: none !important; }
+  html:not(.native-app) #np-pill, html:not(.native-app) #now-playing { display: none !important; }
+  .web-only-note { border: 2px dashed var(--ink-main); background: #f7f7f1; padding: 18px; margin-bottom: 22px; font-family: 'Fira Code', monospace; font-size: 0.78rem; line-height: 1.6; }
+  .web-only-note strong { font-family: 'Oswald', sans-serif; font-size: 1.05rem; letter-spacing: 0.5px; display: block; margin-bottom: 6px; }
 
   .panel { display: none; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
   .panel.active { display: block; }
@@ -154,6 +210,22 @@
   .line-badge.violet { background: #7b3f9e; }
   .line-badge.yellow { background: #e0a800; color: var(--ink-main); }
   .metro-row div { display: flex; flex-direction: column; gap: 2px; }
+  .metro-detail { border: 2px solid var(--ink-main); background: #fff; margin-bottom: 10px; box-shadow: 3px 3px 0 rgba(0,0,0,0.08); }
+  .metro-detail summary { display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; list-style: none; min-height: 54px; box-sizing: border-box; }
+  .metro-detail summary::-webkit-details-marker { display: none; }
+  .metro-detail summary .md-title { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .metro-detail summary strong { font-family: 'Oswald', sans-serif; font-size: 1.02rem; font-weight: 500; letter-spacing: 0.3px; line-height: 1.2; }
+  .metro-detail summary span { font-family: 'Fira Code', monospace; font-size: 0.7rem; color: var(--ink-muted); }
+  .metro-detail summary .md-chevron { font-family: 'Fira Code', monospace; font-size: 1rem; color: var(--safety-orange); transition: transform 0.2s; }
+  .metro-detail[open] summary .md-chevron { transform: rotate(45deg); }
+  .station-list { margin: 0; padding: 4px 14px 14px 14px; list-style: none; counter-reset: stop; border-top: 2px dashed #ddd; }
+  .station-list li { counter-increment: stop; display: flex; gap: 10px; align-items: baseline; padding: 6px 0; font-family: 'Fira Code', monospace; font-size: 0.78rem; border-bottom: 1px solid #f0f0ea; }
+  .station-list li:last-child { border-bottom: none; }
+  .station-list li::before { content: counter(stop); color: var(--ink-muted); font-size: 0.62rem; min-width: 18px; text-align: right; }
+  .station-list li.end { font-weight: bold; color: var(--ink-main); }
+  .station-list li.note { counter-increment: none; color: var(--ink-muted); font-size: 0.68rem; border-bottom: none; padding-top: 10px; }
+  .station-list li.note::before { content: '·'; }
+
 
   /* ITINERARY */
   .itinerary-day { border-left: 4px solid var(--safety-orange); padding-left: 20px; margin-bottom: 30px; }
@@ -601,82 +673,6 @@
   }
   .ldr-pct.show { opacity: 1; }
 
-  /* ─── OPERATOR BADGE (top-right) ─── */
-  #operator-badge {
-    position: fixed; top: 18px; right: 20px; z-index: 8000;
-    display: flex; flex-direction: column; align-items: flex-end;
-    opacity: 0; transform: translateY(-10px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-    pointer-events: none;
-  }
-  #operator-badge.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
-  #operator-badge.badge-away { opacity: 0 !important; transform: translateY(-24px); pointer-events: none; visibility: hidden; transition: none; }
-
-  .badge-pill {
-    display: flex; align-items: center; gap: 8px;
-    background: var(--ink-main);
-    border: 1px solid rgba(201,168,76,0.45);
-    padding: 7px 14px 7px 10px; cursor: pointer;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3), 0 0 0 1px rgba(201,168,76,0.08);
-    transition: all 0.3s var(--lux-ease);
-    user-select: none;
-  }
-  .badge-pill:hover {
-    border-color: var(--gold);
-    box-shadow: 0 6px 28px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.3);
-    transform: translateY(-1px);
-  }
-
-  .badge-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 6px var(--gold);
-    animation: pulseDot 2.8s ease infinite;
-    flex-shrink: 0;
-  }
-  @keyframes pulseDot {
-    0%,100% { opacity: 1; box-shadow: 0 0 5px var(--gold); }
-    50%      { opacity: 0.55; box-shadow: 0 0 12px var(--gold); }
-  }
-
-  .badge-label {
-    font-family: 'Fira Code', monospace; font-size: 0.78rem;
-    color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .badge-dropdown {
-    margin-top: 5px;
-    background: var(--ink-main);
-    border: 1px solid rgba(201,168,76,0.4);
-    padding: 0 18px; max-height: 0; overflow: hidden;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.45);
-    transition: max-height 0.5s var(--lux-ease), padding 0.4s ease, opacity 0.4s ease;
-    opacity: 0; min-width: 230px; text-align: right;
-  }
-  .badge-dropdown.open { max-height: 150px; padding: 18px 18px; opacity: 1; }
-
-  .badge-full-name {
-    font-family: 'Oswald', sans-serif; text-transform: uppercase;
-    color: var(--surface); font-size: 1.5rem; letter-spacing: 1px; margin-bottom: 6px;
-  }
-  .badge-coffee-line {
-    font-family: 'Karla', sans-serif; font-style: italic;
-    color: var(--gold); font-size: 0.85rem; line-height: 1.5; margin-bottom: 10px;
-  }
-  .badge-active-line {
-    font-family: 'Fira Code', monospace; font-size: 0.68rem;
-    color: rgba(201,168,76,0.4); letter-spacing: 2px;
-  }
-
-  @media (max-width: 480px) {
-    #operator-badge { top: 12px; right: 12px; }
-    .badge-pill { padding: 6px 10px 6px 8px; }
-    .badge-label { font-size: 0.7rem; }
-    .badge-dropdown { min-width: 190px; }
-    .badge-full-name { font-size: 1.2rem; }
-  }
-
   /* MOBILE OPTIMIZATION OVERHAULS */
   @media (max-width: 768px) {
     .header-left h1 { font-size: 2.8rem; }
@@ -685,18 +681,11 @@
     .pre-flight-box h1 { font-size: 2.2rem; }
     .data-card { padding: 20px; }
     .home-manifesto h2 { font-size: 2.5rem; }
-    .badge-label { display: none; }
-    .badge-pill { padding: 8px; }
   }
 
   @media (max-width: 480px) {
     .header-left h1 { font-size: 2rem; }
     .timer-module { font-size: 0.8rem; padding: 12px; white-space: nowrap; }
-    .badge-label { display: none; }
-    .badge-pill { padding: 8px; }
-    #operator-badge { top: 12px; right: 12px; }
-    .nav-console { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .nav-btn { font-size: 0.9rem; padding: 10px; }
     .home-manifesto h2 { font-size: 2rem; }
     .home-manifesto .slogan { font-size: 1.4rem; }
     
@@ -770,7 +759,6 @@
     .hud-container { padding: 14px 10px 0; }
     .data-card { padding: 16px; }
     .data-card h2 { font-size: 1.55rem; line-height: 1.1; }
-    .nav-console { gap: 8px; }
     .nav-btn { min-height: 58px; display: flex; align-items: center; font-size: 0.82rem; line-height: 1.2; padding: 10px 9px; }
     .timer-module { font-size: 0.74rem; padding: 10px 12px; }
     .arsenal-header { padding: 12px 10px 12px 14px; min-height: 62px; gap: 6px; }
@@ -805,23 +793,11 @@
     .footer-logo div:first-child { font-size: 1.6rem !important; }
   }
 </style>
+<script>if (window.JaipurNative) document.documentElement.classList.add('native-app');</script>
 </head>
 <body>
 
 <script src="https://www.youtube.com/iframe_api"></script>
-
-<!-- OPERATOR BADGE -->
-<div id="operator-badge" class="visible">
-  <div class="badge-pill" onclick="toggleBadge(event); handleSecretTap(event, 'kapi')">
-    <span class="badge-dot"></span>
-    <span class="badge-label" id="badge-short">JAKE</span>
-  </div>
-  <div class="badge-dropdown" id="badge-dropdown">
-    <div class="badge-full-name" id="badge-full">Jake</div>
-    <div class="badge-coffee-line">Hope you have a great cup of coffee today ☕</div>
-    <div class="badge-active-line">● ON DEPLOYMENT</div>
-  </div>
-</div>
 
 <button class="np-pill" id="np-pill" type="button" onclick="expandNowPlaying()" title="Now playing — tap to expand" aria-label="Now playing, tap to expand">
   <span class="np-pill-core" id="np-pill-core">▶</span>
@@ -883,11 +859,16 @@
 
 <div class="hud-container" id="main-hud">
   <header>
-    <div class="header-left" onclick="activatePanel('panel-home')">
-      <h1 title="Return Home" onclick="handleSecretTap(event, 'pug')">JAIPUR DEPLOYMENT</h1>
-      <p style="cursor:pointer;" onclick="activatePanel('panel-home')" title="Return to Home Base">OP AREA: LOHAGARH FORT, JAIPUR // WEDDING</p>
+    <div class="brand-row">
+      <div class="header-left" onclick="activatePanel('panel-home')">
+        <h1 title="Return Home" onclick="handleSecretTap(event, 'pug')">JAIPUR DEPLOYMENT</h1>
+        <p style="cursor:pointer;" onclick="activatePanel('panel-home')" title="Return to Home Base">OP AREA: LOHAGARH FORT, JAIPUR // WEDDING</p>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" onclick="openMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="menu-drawer">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-    <div class="header-status">
+    <div class="hud-row">
       <div class="timer-module" id="countdown-timer" onclick="addToCalendar()" style="cursor:pointer;" title="Click to add the next event to your calendar">SYNCING CLOCK...</div>
       <button class="sync-chip" id="sync-chip" type="button" data-state="off" onclick="openSyncPanel()" title="Cross-device sync">
         <span class="sync-dot"></span><span id="sync-chip-text">SYNC OFF</span>
@@ -895,16 +876,32 @@
     </div>
   </header>
 
-  <nav class="nav-console">
-    <button class="nav-btn active" onclick="activatePanel('panel-home')"><span>00. HOME BASE</span></button>
-    <button class="nav-btn" onclick="activatePanel('panel-bag1')"><span>01. THE SUITCASE</span></button>
-    <button class="nav-btn" onclick="activatePanel('panel-bag2')"><span>02. LAPTOP BAG</span></button>
-    <button class="nav-btn" onclick="activatePanel('panel-logistics')"><span>03. LOGISTICS & COMMS</span></button>
-    <button class="nav-btn" onclick="activatePanel('panel-finances')"><span>04. FINANCES</span></button>
-    <button class="nav-btn" onclick="activatePanel('panel-itinerary')"><span>05. THE ITINERARY</span></button>
-    <button class="nav-btn" onclick="activatePanel('panel-etiquette')"><span>06. ETIQUETTE BRIEF</span></button>
-    <button class="nav-btn" onclick="activatePanel('panel-guide')"><span>07. EDC BRIEFING</span></button>
-  </nav>
+  <div class="menu-backdrop" id="menu-backdrop" onclick="closeMenu()"></div>
+  <aside class="menu-drawer" id="menu-drawer" aria-hidden="true" aria-label="Main menu">
+    <div class="menu-head">
+      <div class="menu-monogram">JD</div>
+      <div>
+        <div class="menu-title">JAIPUR DEPLOYMENT</div>
+        <div class="menu-sub">26–30 DEC 2026</div>
+      </div>
+      <button class="menu-close" type="button" onclick="closeMenu()" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="menu-list">
+      <button class="nav-btn active" onclick="activatePanel('panel-home')"><span class="mi">⌂</span><span class="ml">Home Base</span><span class="mn">00</span></button>
+      <button class="nav-btn" onclick="activatePanel('panel-bag1')"><span class="mi">🧳</span><span class="ml">The Suitcase</span><span class="mn">01</span></button>
+      <button class="nav-btn" onclick="activatePanel('panel-bag2')"><span class="mi">🎒</span><span class="ml">Laptop Bag</span><span class="mn">02</span></button>
+      <button class="nav-btn" onclick="activatePanel('panel-logistics')"><span class="mi">🚆</span><span class="ml">Logistics &amp; Comms</span><span class="mn">03</span></button>
+      <button class="nav-btn" onclick="activatePanel('panel-finances')"><span class="mi">₹</span><span class="ml">Finances</span><span class="mn">04</span></button>
+      <button class="nav-btn" onclick="activatePanel('panel-itinerary')"><span class="mi">🗓️</span><span class="ml">The Itinerary</span><span class="mn">05</span></button>
+      <button class="nav-btn" onclick="activatePanel('panel-etiquette')"><span class="mi">🥂</span><span class="ml">Etiquette Brief</span><span class="mn">06</span></button>
+      <button class="nav-btn" onclick="activatePanel('panel-guide')"><span class="mi">🎬</span><span class="ml">EDC Briefing</span><span class="mn">07</span></button>
+      <button class="nav-btn" onclick="activatePanel('panel-account')"><span class="mi">◉</span><span class="ml">Account &amp; Sync</span><span class="mn">08</span></button>
+    </nav>
+    <div class="menu-foot">
+      <div class="menu-sync"><span class="sync-dot" id="menu-sync-dot"></span><span id="menu-sync-text">SYNC OFF</span></div>
+      <div class="menu-note">Packing, notes, expenses and budget stay in sync across your devices.</div>
+    </div>
+  </aside>
 
   <div id="panel-home" class="panel active">
     <div class="data-card" style="background: var(--ink-main); color: var(--surface); border-color: var(--safety-orange);">
@@ -1135,19 +1132,88 @@
           <span style="font-size:1.6rem;">🟣</span>
           <h3>DMRC METRO ROUTES</h3>
         </div>
-        <div class="metro-row">
-          <span class="line-badge violet">VIOLET</span>
-          <div><strong>Raja Nahar Singh → Mewala Maharajpur</strong><span>Toward Kashmere Gate · 8 stops · ~16–18 min · ₹30–40</span></div>
-        </div>
-        <div class="metro-row">
-          <span class="line-badge violet">VIOLET</span>
-          <div><strong>Mewala Maharajpur → Kashmere Gate</strong><span>Toward Kashmere Gate · ~50–55 min</span></div>
-        </div>
-        <div class="metro-row">
-          <span class="line-badge yellow">YELLOW</span>
-          <div><strong>Kashmere Gate → New Delhi</strong><span>Change at Kashmere Gate · 1 stop · ~4 min</span></div>
-        </div>
-        <p><strong>Full fare:</strong> ₹60–70 to NDLS. Metro runs ~05:30–23:00; check the DMRC app for live fares and delays. Rapido legs are outside DMRC.</p>
+        <details class="metro-detail">
+          <summary>
+            <span class="line-badge violet">VIOLET</span>
+            <span class="md-title">
+              <strong>Raja Nahar Singh → Mewala Maharajpur</strong>
+              <span>Toward Kashmere Gate · 9 stations · 8 stops · ~16–18 min</span>
+            </span>
+            <span class="md-chevron">+</span>
+          </summary>
+          <ol class="station-list">
+            <li class="end">Raja Nahar Singh</li>
+            <li>Sant Surdas (Sihi)</li>
+            <li>Escorts Mujesar</li>
+            <li>Bata Chowk</li>
+            <li>Neelam Chowk Ajronda</li>
+            <li>Old Faridabad</li>
+            <li>Badkal Mor</li>
+            <li>Sector 28</li>
+            <li class="end">Mewala Maharajpur</li>
+            <li class="note">Get off here. Rapido to Sabzaar Apartments, Sector 45.</li>
+          </ol>
+        </details>
+
+        <details class="metro-detail">
+          <summary>
+            <span class="line-badge violet">VIOLET</span>
+            <span class="md-title">
+              <strong>Mewala Maharajpur → Kashmere Gate</strong>
+              <span>Toward Kashmere Gate · 26 stations · 25 stops · ~50–55 min</span>
+            </span>
+            <span class="md-chevron">+</span>
+          </summary>
+          <ol class="station-list">
+            <li class="end">Mewala Maharajpur</li>
+            <li>NHPC Chowk</li>
+            <li>Sarai</li>
+            <li>Badarpur Border</li>
+            <li>Tughlakabad Station</li>
+            <li>Mohan Estate</li>
+            <li>Sarita Vihar</li>
+            <li>Jasola Apollo</li>
+            <li>Harkesh Nagar Okhla</li>
+            <li>Govind Puri</li>
+            <li>Kalkaji Mandir</li>
+            <li>Nehru Place</li>
+            <li>Kailash Colony</li>
+            <li>Moolchand</li>
+            <li>Lajpat Nagar</li>
+            <li>Jangpura</li>
+            <li>Jawaharlal Nehru Stadium</li>
+            <li>Khan Market</li>
+            <li>Central Secretariat</li>
+            <li>Janpath</li>
+            <li>Mandi House</li>
+            <li>ITO</li>
+            <li>Delhi Gate</li>
+            <li>Jama Masjid</li>
+            <li>Lal Qila</li>
+            <li class="end">Kashmere Gate</li>
+            <li class="note">Interchange here. Follow signs for the Yellow Line.</li>
+          </ol>
+        </details>
+
+        <details class="metro-detail">
+          <summary>
+            <span class="line-badge yellow">YELLOW</span>
+            <span class="md-title">
+              <strong>Kashmere Gate → New Delhi</strong>
+              <span>Toward Millennium City Centre · 4 stations · 3 stops · ~6 min</span>
+            </span>
+            <span class="md-chevron">+</span>
+          </summary>
+          <ol class="station-list">
+            <li class="end">Kashmere Gate</li>
+            <li>Chandni Chowk</li>
+            <li>Chawri Bazar</li>
+            <li class="end">New Delhi</li>
+            <li class="note">Exit for NDLS. Train 12958 departs at 19:55.</li>
+          </ol>
+        </details>
+
+        <p><strong>Full fare:</strong> ₹60–70 to NDLS. Metro runs ~05:30–23:00; check the DMRC app for live fares and delays. Rapido legs are outside DMRC. Tap a route to see every station.</p>
         <a href="https://www.delhimetrorail.com/" target="_blank" rel="noopener">DMRC OFFICIAL SITE</a>
       </div>
 
@@ -1165,7 +1231,7 @@
           <p><strong>PNR:</strong> 2747679333</p>
           <p><strong>Coach / Seats:</strong> B4 / 15 &amp; 16</p>
           <p><strong>Passengers:</strong> Tejasv Sopory + Navneet Sopory</p>
-          <p><strong>Meals:</strong> Dinner included (Rajdhani catering), served ~21:00–22:00. Pick veg/non-veg at booking.</p>
+          <p><strong>Meals:</strong> Non-veg dinner included in the fare, served after departure ~21:00–22:00.</p>
           <p><strong>Check PNR:</strong> <a href="https://www.confirmtkt.com/pnr-status/2747679333" target="_blank" rel="noopener">confirmtkt.com/pnr-status/2747679333</a></p>
           <p><strong>Live train:</strong> <a href="https://www.confirmtkt.com/train-running-status/12958" target="_blank" rel="noopener">12958 running status</a> · <a href="https://enquiry.indianrail.gov.in/ntes/" target="_blank" rel="noopener">NTES</a></p>
           <button class="btn btn-orange" style="margin-top:10px; font-size:0.85rem; padding:10px 14px;" onclick="addEventToCalendar('Train 12958 — Delhi to Jaipur','20261226T142500Z','20261226T181500Z','Train 12958 Swaran J Rajdhani. NDLS 19:55 → JP 23:45. PNR 2747679333. Coach B4, seats 15 & 16.','New Delhi Railway Station (NDLS)')">ADD TO CALENDAR</button>
@@ -1196,7 +1262,7 @@
           <span style="font-size:1.6rem;">🍽️</span>
           <h3>ONBOARD MEALS</h3>
         </div>
-        <p><strong>26 Dec — 12958 Rajdhani:</strong> dinner included in the fare, served after departure (~21:00–22:00).</p>
+        <p><strong>26 Dec — 12958 Rajdhani:</strong> non-veg dinner included in the fare, served after departure (~21:00–22:00).</p>
         <p><strong>30 Dec — 12985 Double Decker:</strong> no pantry car, food not included. Pre-order e-catering or carry breakfast; chai/coffee vendors board at stops.</p>
         <p style="font-size:0.85rem; color:var(--ink-muted);">Carry a refillable bottle and a couple of protein bars for the gaps.</p>
       </div>
@@ -1332,6 +1398,7 @@
       <input type="password" id="finances-pin" placeholder="passphrase" autocomplete="new-password" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') checkFinancesPin()" style="padding:12px; border:2px solid var(--surface); background:transparent; color:var(--surface); font-family:'Fira Code',monospace; font-size:1rem; text-align:center; margin: 10px auto; display:block; width: 220px;">
       <br>
       <button class="btn btn-orange" onclick="checkFinancesPin()">UNLOCK</button>
+      <button class="btn" id="fin-bio-btn" type="button" onclick="window.financeBiometric && window.financeBiometric()" style="display:none; margin-top:10px; background:#fff; color:var(--ink-main);">USE FINGERPRINT</button>
       <p id="finances-pin-error" style="color: var(--safety-orange); font-family:'Fira Code',monospace; font-size:0.85rem; height: 1em; margin-top:12px;"></p>
     </div>
 
@@ -1631,7 +1698,7 @@
           <li><strong>~2:15 PM:</strong> Rapido to Sabzaar Apartments, Sector 45, 8–10 min.</li>
           <li><strong>~2:25 PM:</strong> Home pickup, change, quick snack. Flexible window.</li>
           <li><strong>~3:30 PM:</strong> Rapido to Mewala Maharajpur → Violet to Kashmere Gate → Yellow to New Delhi. ~65–80 min.</li>
-          <li><strong>~4:45 PM:</strong> NDLS. Charge the phone, settle in. Train 12958 departs <strong>19:55</strong>; dinner is included onboard.</li>
+          <li><strong>~4:45 PM:</strong> NDLS. Charge the phone, settle in. Train 12958 departs <strong>19:55</strong>; non-veg dinner is included onboard.</li>
           <li><strong>23:45:</strong> Arrive Jaipur (JP). Cab/shuttle to the stay — pre-booked, ~45–60 min.</li>
           <li><strong>Night:</strong> Check in. Laptop bag out, wedding outfits flat. Sleep.</li>
         </ul>
@@ -1752,13 +1819,18 @@
   <div id="panel-guide" class="panel">
     <div class="data-card">
       <h2>EDC BRIEFING</h2>
-      <p>Reference material only — travel-EDC videos to watch before you pack. The global media widget (bottom right) controls whichever stream is active.</p>
+      <p>Reference material only — travel-EDC videos to watch before you pack. The global media widget controls whichever stream is active.</p>
 
-      <div class="video-container">
+      <div class="web-only-note">
+        <strong>BRIEFINGS PLAY IN THE ANDROID APP</strong>
+        The five travel-EDC videos are restricted to the Jaipur Deployment app on your phone. This website keeps the trip data, packing and finances.
+      </div>
+
+      <div class="video-container app-only">
         <div id="yt-player-0"></div>
       </div>
 
-      <div class="secondary-videos">
+      <div class="secondary-videos app-only">
         <h3>Supplementary Briefings</h3>
         <div class="video-container">
           <div id="yt-player-1"></div>
@@ -1773,6 +1845,78 @@
           <div id="yt-player-4"></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div id="panel-account" class="panel">
+    <div class="data-card profile-card">
+      <div class="profile-avatar" onclick="handleSecretTap(event, 'kapi')" title="Jake">JD</div>
+      <div style="flex:1; min-width:200px;">
+        <div class="profile-name">JAKE</div>
+        <div class="profile-role">OPERATOR // JAIPUR DEPLOYMENT</div>
+        <div class="profile-chips">
+          <span class="profile-chip">AUTHORISED USER</span>
+          <span class="profile-chip" id="account-platform">WEB</span>
+          <span class="profile-chip" id="account-version">V2.0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="data-card">
+      <h2>ACCOUNT</h2>
+      <div class="account-row"><span class="ar-label">NAME</span><span class="ar-value">Jake</span></div>
+      <div class="account-row"><span class="ar-label">TRIP</span><span class="ar-value">26–30 Dec 2026 · Lohagarh Fort</span></div>
+      <div class="account-row"><span class="ar-label">DEVICES</span><span class="ar-value" id="account-devices">Laptop + Android</span></div>
+      <p class="sync-note" style="margin-top:10px;">One account, two devices. No public sign-up — this build is for you only.</p>
+    </div>
+
+    <div class="data-card">
+      <h2>SYNC</h2>
+      <div class="account-row"><span class="ar-label">STATUS</span><span class="ar-value" id="account-sync-state">—</span></div>
+      <div class="account-row"><span class="ar-label">LAST SYNC</span><span class="ar-value" id="account-sync-last">—</span></div>
+      <div class="account-row"><span class="ar-label">SERVER</span><span class="ar-value" id="account-sync-server" style="font-size:0.72rem; word-break:break-all;">—</span></div>
+      <div class="account-row"><span class="ar-label">SYNCED KEYS</span><span class="ar-value" id="account-sync-keys">—</span></div>
+      <div class="account-actions">
+        <button class="btn btn-orange" type="button" onclick="syncNow(true)">SYNC NOW</button>
+        <button class="btn" type="button" onclick="openSyncPanel()" style="background:#fff; color:var(--ink-main); border:2px solid var(--ink-main);">SERVER SETTINGS</button>
+      </div>
+    </div>
+
+    <div class="data-card">
+      <h2>SECURITY</h2>
+      <div class="account-row"><span class="ar-label">APP OPEN</span><span class="ar-value" id="account-lock-state">PASSCODE</span></div>
+      <div class="account-row"><span class="ar-label">FINANCES</span><span class="ar-value" id="account-fin-state">PASSPHRASE</span></div>
+      <div class="account-actions">
+        <button class="btn" type="button" id="account-bio-toggle" onclick="toggleBiometric()">USE FINGERPRINT</button>
+        <button class="btn" type="button" onclick="lockAppNow()" style="background:#fff; color:var(--med-alert); border:2px solid var(--med-alert);">LOCK NOW</button>
+      </div>
+      <p class="sync-note" id="account-bio-note">Fingerprint unlock is available in the Android app. The website stays on the passphrase.</p>
+    </div>
+
+    <div class="data-card">
+      <h2>REMINDERS</h2>
+      <div class="account-row"><span class="ar-label">STATUS</span><span class="ar-value" id="account-notify-state">OFF</span></div>
+      <div class="account-actions">
+        <button class="btn" type="button" id="account-notify-btn" onclick="enableReminders()">ENABLE NOTIFICATIONS</button>
+        <button class="btn" type="button" onclick="testNotification()" style="background:#fff; color:var(--ink-main); border:2px solid var(--ink-main);">TEST</button>
+      </div>
+      <p class="sync-note">Exam, both trains, Haldi, Sangeet, Shaadi and the After Party. Android app only.</p>
+    </div>
+
+    <div class="data-card">
+      <h2>DATA</h2>
+      <div class="account-row"><span class="ar-label">LOCAL STORAGE</span><span class="ar-value" id="account-storage">—</span></div>
+      <div class="account-actions">
+        <button class="btn btn-orange" type="button" onclick="exportDeploymentData()">EXPORT BACKUP</button>
+        <button class="btn" type="button" onclick="document.getElementById('import-file').click()" style="background:#fff; color:var(--ink-main); border:2px solid var(--ink-main);">IMPORT</button>
+      </div>
+      <p class="sync-note">Local copy plus the D1 mirror. Export before switching phones or clearing site data.</p>
+    </div>
+
+    <div class="data-card">
+      <h2>PRIVACY</h2>
+      <p style="font-size:0.92rem;">Only you use this. The sync server stores packing, notes, expenses and budget — no photos, contacts or location. The laptop and the app read the same dataset.</p>
+      <p class="sync-note">The website keeps the finance passphrase and the 3-tap unlock. The Android app adds fingerprint on open and before Finances.</p>
     </div>
   </div>
 
@@ -1796,6 +1940,7 @@
     <a onclick="activatePanel('panel-itinerary')">Itinerary</a> |
     <a onclick="activatePanel('panel-etiquette')">Etiquette</a> |
     <a onclick="activatePanel('panel-guide')">EDC Briefing</a> |
+    <a onclick="activatePanel('panel-account')">Account</a> |
     <a href="mailto:tsopory@gmail.com?subject=Message from JAIPUR DEPLOYMENT webpage&body=Hi,%0A%0AI'm reaching out from the JAIPUR DEPLOYMENT webpage.%0A%0A">Contact Us</a>
   </div>
   <div class="footer-branding">MADE BY JAKE FOR JAKE</div>
@@ -1823,6 +1968,7 @@
   let npWantsVisible = false;
 
   function onYouTubeIframeAPIReady() {
+    if (!window.JaipurNative) return;
     videoData.forEach((vid, index) => {
       players[index] = new YT.Player(vid.elementId, {
         videoId: vid.videoId,
@@ -1923,8 +2069,6 @@
   }
   window.addEventListener('scroll', () => {
     requestAnimationFrame(syncPlayerToScroll);
-    const badge = document.getElementById('operator-badge');
-    if (badge) badge.classList.toggle('badge-away', window.scrollY > 140);
   }, { passive: true });
 
   function setPlayIcon(isPlaying) {
@@ -2035,15 +2179,176 @@
   loadTripForecast();
   registerServiceWorker();
 
-  /* ── OPERATOR BADGE ── */
-  function toggleBadge(e) {
-    if (e) e.stopPropagation();
-    document.getElementById('badge-dropdown').classList.toggle('open');
+  /* ── MENU DRAWER ── */
+  function openMenu() {
+    document.body.classList.add('menu-open');
+    document.getElementById('menu-drawer').classList.add('open');
+    document.getElementById('menu-drawer').setAttribute('aria-hidden', 'false');
+    document.getElementById('menu-backdrop').classList.add('open');
+    document.getElementById('menu-btn').setAttribute('aria-expanded', 'true');
   }
 
-  // Close badge when clicking outside
-  document.addEventListener('click', () => {
-    document.getElementById('badge-dropdown').classList.remove('open');
+  function closeMenu() {
+    document.body.classList.remove('menu-open');
+    const drawer = document.getElementById('menu-drawer');
+    if (drawer) {
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('menu-backdrop').classList.remove('open');
+    document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    closeMenu();
+    closeSyncPanel();
+  });
+
+  // ── ACCOUNT / PROFILE ──
+  const APP_VERSION = '2.0.0';
+  const IS_NATIVE_APP = !!window.JaipurNative;
+
+  function biometricEnabled() {
+    return localStorage.getItem('jaipur-biometric') !== 'off';
+  }
+
+  function notificationsEnabled() {
+    return localStorage.getItem('jaipur-notifications') === 'on';
+  }
+
+  function renderAccountPanel() {
+    const platform = document.getElementById('account-platform');
+    if (platform) platform.textContent = IS_NATIVE_APP ? 'ANDROID APP' : 'WEB';
+    const version = document.getElementById('account-version');
+    if (version) version.textContent = 'V' + APP_VERSION;
+
+    const state = document.getElementById('account-sync-state');
+    if (state) state.textContent = syncBusy ? 'SYNCING…' : (syncError ? 'ERROR' : (syncLast ? 'CONNECTED' : 'WAITING'));
+    const last = document.getElementById('account-sync-last');
+    if (last) last.textContent = syncLast ? new Date(syncLast).toLocaleString() : 'Not yet this session';
+    const server = document.getElementById('account-sync-server');
+    if (server) server.textContent = syncConfig().url;
+    let keyCount = 0;
+    for (let i = 0; i < localStorage.length; i++) if (syncKeyEligible(localStorage.key(i))) keyCount++;
+    const keys = document.getElementById('account-sync-keys');
+    if (keys) keys.textContent = keyCount + ' local';
+
+    const lock = document.getElementById('account-lock-state');
+    if (lock) lock.textContent = IS_NATIVE_APP ? (biometricEnabled() ? 'FINGERPRINT' : 'DEVICE LOCK') : 'PASSCODE';
+    const fin = document.getElementById('account-fin-state');
+    if (fin) fin.textContent = IS_NATIVE_APP ? 'FINGERPRINT + PASS' : 'PASSPHRASE';
+    const bioBtn = document.getElementById('account-bio-toggle');
+    if (bioBtn) bioBtn.textContent = !IS_NATIVE_APP ? 'APP ONLY' : (biometricEnabled() ? 'FINGERPRINT ON' : 'FINGERPRINT OFF');
+    const bioNote = document.getElementById('account-bio-note');
+    if (bioNote) bioNote.textContent = IS_NATIVE_APP
+      ? 'Fingerprint unlocks the app and Finances. Passphrase still works as fallback.'
+      : 'Fingerprint unlock is available in the Android app. The website stays on the passphrase.';
+
+    const notify = document.getElementById('account-notify-state');
+    if (notify) notify.textContent = notificationsEnabled() ? 'ON' : 'OFF';
+    const notifyBtn = document.getElementById('account-notify-btn');
+    if (notifyBtn) notifyBtn.textContent = notificationsEnabled() ? 'NOTIFICATIONS ON' : 'ENABLE NOTIFICATIONS';
+
+    const storage = document.getElementById('account-storage');
+    if (storage) {
+      let bytes = 0;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        bytes += (k.length + (localStorage.getItem(k) || '').length) * 2;
+      }
+      storage.textContent = (bytes / 1024).toFixed(1) + ' KB';
+    }
+  }
+
+  function callNative(method, ...args) {
+    if (!window.JaipurNative || typeof window.JaipurNative[method] !== 'function') return false;
+    try { window.JaipurNative[method](...args); return true; } catch (e) { return false; }
+  }
+
+  function haptic(kind) {
+    callNative('haptic', kind || 'light');
+  }
+
+  function toggleBiometric() {
+    if (!IS_NATIVE_APP) {
+      alert('Fingerprint unlock is only in the Android app. The website uses the finance passphrase.');
+      return;
+    }
+    const next = !biometricEnabled();
+    localStorage.setItem('jaipur-biometric', next ? 'on' : 'off');
+    callNative('setBiometricEnabled', next);
+    haptic('medium');
+    renderAccountPanel();
+  }
+
+  function lockAppNow() {
+    if (!callNative('lock')) alert('App lock runs in the Android app.');
+  }
+
+  function financeBiometric() {
+    if (!callNative('authenticate', 'finance')) {
+      alert('Fingerprint is only available in the Android app.');
+    }
+  }
+
+  function enableReminders() {
+    if (!callNative('scheduleReminders')) {
+      alert('Reminders are in the Android app.');
+      return;
+    }
+    localStorage.setItem('jaipur-notifications', 'on');
+    haptic('medium');
+    renderAccountPanel();
+  }
+
+  function testNotification() {
+    if (!callNative('testNotification')) alert('Notifications are in the Android app.');
+  }
+
+  // Native calls this after a successful fingerprint check.
+  window.JaipurAuthResult = function (reason, ok) {
+    if (ok && reason === 'finance') {
+      if (typeof unlockFinances === 'function') unlockFinances();
+      haptic('medium');
+    }
+  };
+
+  // Native calls this after scheduling reminders.
+  window.JaipurNotifyResult = function (ok) {
+    localStorage.setItem('jaipur-notifications', ok ? 'on' : 'off');
+    renderAccountPanel();
+  };
+
+  // Hardware back: close menu, then return to Home Base, then let Android exit.
+  window.handleAndroidBack = function () {
+    if (document.body.classList.contains('menu-open')) { closeMenu(); return true; }
+    const active = document.querySelector('.panel.active');
+    if (active && active.id !== 'panel-home') { activatePanel('panel-home'); return true; }
+    return false;
+  };
+
+  // Subtle haptics on every real tap target.
+  document.addEventListener('pointerdown', (e) => {
+    if (!IS_NATIVE_APP) return;
+    if (e.target.closest('.btn, .nav-btn, .menu-btn, .menu-close, .sync-chip, .metro-detail summary, .item-row, .kit-chip')) {
+      haptic('light');
+    }
+  }, { passive: true });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (IS_NATIVE_APP) {
+      document.documentElement.classList.add('native-app');
+      const bio = document.getElementById('fin-bio-btn');
+      if (bio) bio.style.display = 'inline-block';
+      callNative('setBiometricEnabled', biometricEnabled());
+      try {
+        if (window.JaipurNative.isNotificationsEnabled()) {
+          localStorage.setItem('jaipur-notifications', 'on');
+        }
+      } catch (e) {}
+    }
+    renderAccountPanel();
   });
 
   /* ─── CROSS-DEVICE SYNC (Cloudflare Worker + D1) ─── */
@@ -2110,6 +2415,12 @@
     const label = document.getElementById('sync-chip-text');
     if (chip) chip.dataset.state = state;
     if (label) label.textContent = text;
+    const menuText = document.getElementById('menu-sync-text');
+    if (menuText) menuText.textContent = text;
+    const menuDot = document.getElementById('menu-sync-dot');
+    if (menuDot) menuDot.style.background = state === 'ok' ? 'var(--tactical-green)' : (state === 'error' ? 'var(--med-alert)' : (state === 'busy' ? 'var(--gold)' : '#b9b9b0'));
+    const accountState = document.getElementById('account-sync-state');
+    if (accountState) accountState.textContent = state === 'ok' ? 'CONNECTED' : (state === 'busy' ? 'SYNCING…' : (state === 'error' ? 'ERROR' : 'WAITING'));
     updateSyncPanel();
   }
 
@@ -2332,6 +2643,7 @@
 
   // NAV & SOP TOGGLERS
   function activatePanel(panelId, options = {}) {
+    closeMenu();
     const targetPanel = document.getElementById(panelId) || document.getElementById('panel-home');
     panelId = targetPanel.id;
 
@@ -2345,6 +2657,8 @@
     } else {
       document.querySelectorAll(`.nav-btn[onclick="activatePanel('${panelId}')"]`).forEach(b => b.classList.add('active'));
     }
+
+    if (panelId === 'panel-account') renderAccountPanel();
 
     if (options.scroll !== false) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2939,11 +3253,17 @@
         const k = localStorage.key(i);
         if (k && (k.startsWith('jaipur-') || k.startsWith('chk-'))) data.keys[k] = localStorage.getItem(k);
       }
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const json = JSON.stringify(data, null, 2);
+      const filename = `jaipur-deployment-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      if (callNative('saveBackup', filename, json)) {
+        setDataNote(`Exported ${Object.keys(data.keys).length} saved items to Downloads.`);
+        return;
+      }
+      const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `jaipur-deployment-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       a.remove();
