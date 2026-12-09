@@ -2535,6 +2535,8 @@
     if (!wrapper) return;
     if (wrapper.classList.contains('kit-item')) {
       toggleCard(id, event);
+    } else if (editMode[bag]) {
+      openItemForm(bag, id, event);
     } else {
       togglePack(id, bag, event);
     }
@@ -2550,6 +2552,7 @@
   function togglePack(id, bag, event) {
     if (event) event.stopPropagation();
     if (event && event.target.closest('button')) return;
+    if (editMode[bag]) { openItemForm(bag, id, event); return; }
     const key = `chk-${id}`;
     const next = localStorage.getItem(key) !== 'true';
     localStorage.setItem(key, next);
