@@ -10,6 +10,8 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.Environment
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -36,6 +38,10 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.FragmentActivity
+import java.io.BufferedInputStream
+import java.io.FileOutputStream
+import java.net.HttpURLConnection
+import java.net.URL
 import java.io.File
 import java.util.concurrent.Executor
 
@@ -56,6 +62,14 @@ class MainActivity : FragmentActivity() {
     private var promptShowing = false
     private var started = false
     private var backgroundedAt = 0L
+
+    private val videoTitles = listOf(
+        "Frequent flyer's travel EDC",
+        "Travel EDC · 100 hours a year",
+        "Premium travel kit & EDC",
+        "Unique travel kit",
+        "51 tiny essentials"
+    )
 
     private enum class PendingNotification { NONE, SCHEDULE, TEST }
 
@@ -101,7 +115,7 @@ class MainActivity : FragmentActivity() {
         findViewById<Button>(R.id.unlock).setOnClickListener { promptForApp() }
         findViewById<Button>(R.id.retry).setOnClickListener {
             offlineView.visibility = View.GONE
-            webView.loadUrl(SITE_URL)
+            webView.loadUrl("$SITE_URL?v=$ASSET_VERSION")
         }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -156,6 +170,10 @@ class MainActivity : FragmentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     private fun configureWebView() {
         webView.setBackgroundColor(Color.parseColor("#0E0E0C"))
+        if (prefs.getInt("assetVersion", 0) < ASSET_VERSION) {
+            webView.clearCache(true)
+            prefs.edit().putInt("assetVersion", ASSET_VERSION).apply()
+        }
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -164,6 +182,12 @@ class MainActivity : FragmentActivity() {
             allowContentAccess = false
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             mediaPlaybackRequiresUserGesture = true
+            useWideViewPort = true
+            loadWithOverviewMode = false
+            textZoom = 100
+            setSupportZoom(false)
+            builtInZoomControls = false
+            displayZoomControls = false
             userAgentString = "$userAgentString JaipurApp/2.0"
         }
         android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
@@ -179,6 +203,7 @@ class MainActivity : FragmentActivity() {
 
             override fun onPageFinished(view: WebView, url: String) {
                 if (url.startsWith("http")) offlineView.visibility = View.GONE
+                view.evaluateJavascript("document.documentElement.classList.add('native-app');", null)
             }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
@@ -238,7 +263,7 @@ class MainActivity : FragmentActivity() {
             if (!url.startsWith("blob:")) openExternal(Uri.parse(url))
         }
 
-        if (networkAvailable()) webView.loadUrl(SITE_URL) else {
+        if (networkAvailable()) webView.loadUrl("$SITE_URL?v=$ASSET_VERSION") else {
             offlineView.visibility = View.VISIBLE
         }
     }
@@ -417,6 +442,57 @@ class MainActivity : FragmentActivity() {
         }
 
         @JavascriptInterface
+        fun playVideo(index: Int) {
+            if (index !in 0..4) return
+            Thread {
+                val file = videoFile(index)
+                if (file.length() < 1024) {
+                    toast("Downloading briefing ${index + 1}…")
+                    try {
+                        downloadVideo(index, file)
+                    } catch (e: Exception) {
+                        toast("Download failed: ${e.message}")
+                        return@Thread
+                    }
+                }
+                runOnUiThread {
+                    startActivity(
+                        Intent(this@MainActivity, VideoPlayerActivity::class.java)
+                            .putExtra("path", file.absolutePath)
+                            .putExtra("title", videoTitles[index])
+                    )
+                }
+            }.start()
+        }
+
+        @JavascriptInterface
+        fun downloadVideos() {
+            Thread {
+                var ready = 0
+                for (index in 0..4) {
+                    val file = videoFile(index)
+                    if (file.length() < 1024) {
+                        try {
+                            downloadVideo(index, file)
+                        } catch (e: Exception) {
+                            toast("Briefing ${index + 1} failed: ${e.message}")
+                            continue
+                        }
+                    }
+                    ready++
+                    progressNotification(ready, 5)
+                }
+                Reminders.notify(
+                    this@MainActivity,
+                    992,
+                    "Briefings ready",
+                    "$ready of 5 videos are stored on this phone."
+                )
+            }.start()
+            toast("Downloading all briefings…")
+        }
+
+        @JavascriptInterface
         fun saveBackup(name: String, json: String) {
             Thread {
                 val safeName = name.replace(Regex("[^A-Za-z0-9._-]"), "_")
@@ -449,8 +525,47 @@ class MainActivity : FragmentActivity() {
         }
     }
 
+    private fun videoDir(): File {
+        val dir = File(filesDir, "videos")
+        if (!dir.exists()) dir.mkdirs()
+        return dir
+    }
+
+    private fun videoFile(index: Int) = File(videoDir(), "edc-${index + 1}.mp4")
+
+    private fun downloadVideo(index: Int, target: File) {
+        val connection = URL("${SITE_URL}videos/edc-${index + 1}.mp4").openConnection() as HttpURLConnection
+        connection.connectTimeout = 15000
+        connection.readTimeout = 60000
+        connection.setRequestProperty("User-Agent", "JaipurApp/2.0")
+        val part = File(target.parentFile, target.name + ".part")
+        try {
+            BufferedInputStream(connection.inputStream).use { input ->
+                FileOutputStream(part).use { output -> input.copyTo(output) }
+            }
+            if (part.length() < 1024) throw IllegalStateException("empty file")
+            if (!part.renameTo(target)) throw IllegalStateException("could not save file")
+        } finally {
+            connection.disconnect()
+            if (part.exists()) part.delete()
+        }
+    }
+
+    private fun progressNotification(done: Int, total: Int) {
+        val notification = androidx.core.app.NotificationCompat.Builder(this, Reminders.CHANNEL)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle("Saving briefings")
+            .setContentText("$done of $total stored on this phone")
+            .setProgress(total, done, false)
+            .setOngoing(done < total)
+            .setPriority(androidx.core.app.NotificationCompat.PRIORITY_LOW)
+            .build()
+        androidx.core.app.NotificationManagerCompat.from(this).notify(993, notification)
+    }
+
     companion object {
         private const val SITE_HOST = "tejasv2005.github.io"
         private const val SITE_URL = "https://tejasv2005.github.io/THE-MCLEOD-RUN/"
+        private const val ASSET_VERSION = 2
     }
 }

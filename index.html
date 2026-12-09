@@ -89,7 +89,6 @@
   
   /* MAIN HUD */
   .hud-container { max-width: 1200px; margin: 0 auto; padding: 30px 30px 100px 30px; display: block; transition: padding-top 0.3s var(--lux-ease); }
-  body.np-open .hud-container { padding-top: 120px; }
   header { border-bottom: var(--border-heavy); padding-bottom: 20px; margin-bottom: 30px; }
   
   .header-left h1 { font-size: 4rem; letter-spacing: 1px; cursor: pointer; transition: color 0.2s; }
@@ -167,9 +166,21 @@
   .account-actions .btn { font-size: 0.8rem; padding: 10px 14px; }
   .native-app .web-only-note { display: none; }
   html:not(.native-app) .app-only { display: none !important; }
-  html:not(.native-app) #np-pill, html:not(.native-app) #now-playing { display: none !important; }
   .web-only-note { border: 2px dashed var(--ink-main); background: #f7f7f1; padding: 18px; margin-bottom: 22px; font-family: 'Fira Code', monospace; font-size: 0.78rem; line-height: 1.6; }
   .web-only-note strong { font-family: 'Oswald', sans-serif; font-size: 1.05rem; letter-spacing: 0.5px; display: block; margin-bottom: 6px; }
+  .edc-native { display: flex; flex-direction: column; gap: 10px; }
+  .edc-native-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: 'Fira Code', monospace; font-size: 0.62rem; letter-spacing: 1.4px; color: var(--ink-muted); text-transform: uppercase; padding-bottom: 4px; }
+  .edc-native-head button { font-family: 'Oswald', sans-serif; font-size: 0.75rem; letter-spacing: 1px; padding: 8px 10px; border: 2px solid var(--ink-main); background: #fff; color: var(--ink-main); cursor: pointer; }
+  .edc-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px; background: #fff; border: 2px solid var(--ink-main); box-shadow: 4px 4px 0 rgba(0,0,0,0.12); cursor: pointer; }
+  .edc-row:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 rgba(0,0,0,0.12); }
+  .edc-poster { position: relative; width: 104px; aspect-ratio: 16 / 9; flex-shrink: 0; background: #111; overflow: hidden; }
+  .edc-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .edc-index { position: absolute; left: 4px; bottom: 4px; font-family: 'Fira Code', monospace; font-size: 0.55rem; background: rgba(0,0,0,0.78); color: #F5F5F0; padding: 1px 4px; }
+  .edc-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .edc-copy strong { font-family: 'Oswald', sans-serif; font-size: 1rem; line-height: 1.15; }
+  .edc-copy span { font-family: 'Fira Code', monospace; font-size: 0.58rem; letter-spacing: 1px; color: var(--ink-muted); text-transform: uppercase; }
+  .edc-play { width: 34px; height: 34px; display: grid; place-items: center; background: var(--ink-main); color: var(--gold); flex-shrink: 0; font-size: 0.9rem; }
+  @media (max-width: 600px) { .edc-poster { width: 88px; } }
 
   .panel { display: none; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
   .panel.active { display: block; }
@@ -391,73 +402,6 @@
   .personal-card { border-left: 6px solid var(--jaipur-pink) !important; background: linear-gradient(135deg, #fff 0%, var(--jaipur-sand) 100%); }
   .personal-card h3 { color: var(--jaipur-pink-deep) !important; }
 
-  /* ─── NOW PLAYING: top bar, collapses to a corner pill, hidden until playback ─── */
-  .now-playing {
-    position: fixed; top: 14px; left: 50%; z-index: 9999;
-    width: min(680px, calc(100vw - 28px));
-    display: grid; grid-template-columns: 46px minmax(0,1fr) auto;
-    grid-template-areas: "thumb meta controls" "progress progress progress";
-    align-items: center; gap: 10px 14px;
-    padding: 10px 14px 12px;
-    background: rgba(18,18,18,0.97);
-    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    border: 1px solid rgba(201,168,76,0.55);
-    border-radius: 14px;
-    box-shadow: 0 14px 40px rgba(0,0,0,0.45);
-    color: #fff; box-sizing: border-box;
-    transform: translate(-50%, -150%); opacity: 0; pointer-events: none;
-    transition: transform 0.35s var(--lux-ease), opacity 0.25s var(--lux-ease);
-  }
-  .now-playing.visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
-  .now-playing.pill-mode { display: none; }
-
-  .np-thumb { grid-area: thumb; width: 46px; height: 46px; border-radius: 9px; object-fit: cover; background: #000; border: 1px solid rgba(255,255,255,0.16); }
-  .np-meta { grid-area: meta; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-  .np-kicker { font-family: 'Fira Code', monospace; font-size: 0.58rem; letter-spacing: 1.4px; color: var(--gold); }
-  .np-title { font-family: 'Karla', sans-serif; font-weight: 700; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .np-controls { grid-area: controls; display: flex; align-items: center; gap: 6px; }
-  .np-btn {
-    width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16);
-    background: rgba(255,255,255,0.06); color: #fff; cursor: pointer; display: grid; place-items: center;
-    font-size: 0.9rem; line-height: 1; padding: 0; transition: background 0.18s, border-color 0.18s, transform 0.15s;
-  }
-  .np-btn:hover { background: rgba(255,255,255,0.16); border-color: var(--gold); transform: translateY(-1px); }
-  .np-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-  .np-btn.np-play { background: var(--gold); border-color: var(--gold); color: var(--ink-main); }
-  .np-btn.np-play:hover { background: var(--gold-light); }
-  .np-btn.np-close { border-color: rgba(200,107,107,0.5); color: var(--jaipur-pink); }
-  .np-btn.np-close:hover { background: var(--jaipur-pink); color: #fff; }
-
-  .np-progress { grid-area: progress; display: flex; align-items: center; gap: 8px; width: 100%; }
-  .np-time { font-family: 'Fira Code', monospace; font-size: 0.66rem; color: rgba(255,255,255,0.55); width: 34px; text-align: center; flex-shrink: 0; }
-  .np-slider {
-    flex: 1; -webkit-appearance: none; appearance: none; height: 3px; border-radius: 2px;
-    background: rgba(255,255,255,0.18); outline: none; cursor: pointer;
-  }
-  .np-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 11px; height: 11px; border-radius: 50%; background: var(--jaipur-pink); cursor: pointer; }
-  .np-slider::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; background: var(--jaipur-pink); cursor: pointer; border: none; }
-
-  /* Corner pill shown after scroll */
-  .np-pill {
-    position: fixed; bottom: 22px; right: 22px; z-index: 9998;
-    width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--ink-main);
-    background: conic-gradient(var(--jaipur-pink) calc(var(--np-progress, 0) * 1%), rgba(255,255,255,0.16) 0);
-    cursor: pointer; display: grid; place-items: center; padding: 3px;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.35);
-    transform: scale(0); opacity: 0; pointer-events: none;
-    transition: transform 0.28s var(--lux-ease), opacity 0.2s;
-  }
-  .np-pill.visible { transform: scale(1); opacity: 1; pointer-events: auto; }
-  .np-pill-core { width: 100%; height: 100%; border-radius: 50%; background: var(--ink-main); color: #fff; display: grid; place-items: center; font-size: 1.15rem; }
-  .np-pill.playing .np-pill-core { color: var(--gold); }
-  .np-pill:hover { transform: scale(1.06); }
-
-  /* YOUTUBE CONTAINER */
-  .video-container { position: relative; padding-bottom: 56.25%; height: 0; border: var(--border-heavy); box-shadow: var(--shadow-brutal); margin-bottom: 30px; background: #000; overflow: hidden; }
-  .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; pointer-events: auto; }
-  
-  .secondary-videos { display: grid; grid-template-columns: 1fr; gap: 30px; margin-top: 30px; border-top: 2px dashed var(--ink-main); padding-top: 30px; }
-
   /* FOOTER */
   footer {
     border-top: var(--border-heavy); padding-top: 30px; margin-top: 40px; text-align: center;
@@ -677,7 +621,6 @@
   @media (max-width: 768px) {
     .header-left h1 { font-size: 2.8rem; }
     .hud-container { padding: 20px 15px 10px 15px; }
-    body.np-open .hud-container { padding-top: 100px; }
     .pre-flight-box h1 { font-size: 2.2rem; }
     .data-card { padding: 20px; }
     .home-manifesto h2 { font-size: 2.5rem; }
@@ -689,63 +632,6 @@
     .home-manifesto h2 { font-size: 2rem; }
     .home-manifesto .slogan { font-size: 1.4rem; }
     
-    .now-playing {
-      top: 8px; width: calc(100vw - 16px); padding: 8px 10px 9px; gap: 7px 9px;
-      grid-template-columns: 40px minmax(0,1fr) auto; border-radius: 12px;
-    }
-    .np-thumb { width: 40px; height: 40px; }
-    .np-title { font-size: 0.82rem; }
-    .np-kicker { font-size: 0.52rem; }
-    .np-controls { gap: 4px; }
-    .np-btn { width: 29px; height: 29px; font-size: 0.78rem; }
-    .np-time { width: 28px; font-size: 0.6rem; }
-    .np-pill { bottom: 16px; right: 16px; width: 50px; height: 50px; }
-    
-    .header-titles .title { font-size: 1.1rem; }
-    .arsenal-header { padding: 12px 15px; }
-  }
-
-  /* ─── JAIPUR HOME: QUICK ACCESS + LIVE NOTES ─── */
-  .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
-  .quick-tile {
-    background: var(--surface); border: var(--border-heavy); padding: 16px; cursor: pointer;
-    box-shadow: var(--shadow-brutal); transition: all 0.25s var(--lux-ease); text-align: left;
-    font-family: 'Oswald', sans-serif; color: var(--ink-main);
-  }
-  .quick-tile:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hover); }
-  .quick-tile .qt-icon { font-size: 1.6rem; display: block; margin-bottom: 6px; line-height: 1; }
-  .quick-tile .qt-title { font-size: 1.1rem; letter-spacing: 0.5px; display: block; }
-  .quick-tile .qt-sub { font-family: 'Fira Code', monospace; font-size: 0.66rem; color: var(--ink-muted); margin-top: 4px; text-transform: none; display: block; }
-
-  .event-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
-  .event-card { background: #fff; border: var(--border-light); padding: 16px; border-left: 6px solid var(--safety-orange); cursor: pointer; transition: all 0.25s var(--lux-ease); }
-  .event-card:hover { transform: translateY(-2px); box-shadow: 4px 6px 0 rgba(0,0,0,0.12); }
-  .event-card .ev-day { font-family: 'Fira Code', monospace; font-size: 0.68rem; color: var(--ink-muted); letter-spacing: 1px; text-transform: uppercase; }
-  .event-card .ev-name { font-family: 'Oswald', sans-serif; font-size: 1.45rem; margin: 4px 0; line-height: 1.1; }
-  .event-card .ev-time { font-family: 'Fira Code', monospace; font-size: 0.9rem; font-weight: bold; color: var(--safety-orange); }
-  .event-card .ev-venue { font-size: 0.84rem; color: var(--ink-muted); margin-top: 4px; }
-  .event-card { position: relative; }
-  .event-card.event-next { border-color: var(--gold); border-left-color: var(--gold); box-shadow: 4px 4px 0 var(--gold); }
-  .event-card.event-next::after { content: 'WEDDING NEXT'; position: absolute; top: 0; right: 0; background: var(--gold); color: var(--ink-main); font-family: 'Fira Code', monospace; font-size: 0.54rem; letter-spacing: 1.3px; padding: 3px 7px; }
-  .event-card.event-past { opacity: 0.55; }
-
-  .update-box {
-    width: 100%; min-height: 120px; padding: 14px; border: 2px solid var(--ink-main);
-    font-family: 'Karla', sans-serif; font-size: 0.95rem; box-sizing: border-box; resize: vertical; background: #fff;
-  }
-  .update-meta { font-family: 'Fira Code', monospace; font-size: 0.68rem; color: var(--ink-muted); margin-top: 6px; }
-
-  .home-countdown { font-family: 'Oswald', sans-serif; font-size: 1.6rem; color: var(--safety-orange); letter-spacing: 1px; }
-
-  .info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 14px 0; }
-  .info-cell { background: #f9f9f9; padding: 12px; border: 1px solid #ddd; }
-  .info-cell .ic-label { font-family: 'Fira Code', monospace; font-size: 0.66rem; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
-  .info-cell .ic-value { font-family: 'Oswald', sans-serif; font-size: 1.2rem; line-height: 1.15; }
-  .info-cell .ic-sub { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--safety-orange); font-weight: bold; margin-top: 2px; }
-
-  .etiquette-list { padding-left: 20px; }
-  .etiquette-list li { margin-bottom: 10px; }
-
   @media (max-width: 480px) {
     .quick-grid { grid-template-columns: 1fr 1fr; }
     .quick-tile { padding: 12px; }
@@ -796,32 +682,6 @@
 <script>if (window.JaipurNative) document.documentElement.classList.add('native-app');</script>
 </head>
 <body>
-
-<script src="https://www.youtube.com/iframe_api"></script>
-
-<button class="np-pill" id="np-pill" type="button" onclick="expandNowPlaying()" title="Now playing — tap to expand" aria-label="Now playing, tap to expand">
-  <span class="np-pill-core" id="np-pill-core">▶</span>
-</button>
-
-<div class="now-playing" id="now-playing" role="region" aria-label="Now playing" aria-hidden="true">
-  <img class="np-thumb" id="np-thumb" alt="" src="https://img.youtube.com/vi/HQLuuEd1fsY/mqdefault.jpg">
-  <div class="np-meta">
-    <span class="np-kicker">NOW PLAYING</span>
-    <span class="np-title" id="np-title">—</span>
-  </div>
-  <div class="np-controls">
-    <button class="np-btn" type="button" onclick="skipActiveVideo(-10)" title="Back 10 seconds" aria-label="Back 10 seconds">↺</button>
-    <button class="np-btn np-play" id="np-play" type="button" onclick="toggleActivePlayPause()" title="Play or pause" aria-label="Play or pause">▶</button>
-    <button class="np-btn" type="button" onclick="skipActiveVideo(10)" title="Forward 10 seconds" aria-label="Forward 10 seconds">↻</button>
-    <button class="np-btn" id="np-mute" type="button" onclick="toggleActiveMute()" title="Mute or unmute" aria-label="Mute or unmute">🔊</button>
-    <button class="np-btn np-close" type="button" onclick="stopNowPlaying()" title="Stop and hide" aria-label="Stop and hide">✕</button>
-  </div>
-  <div class="np-progress">
-    <span class="np-time" id="np-current">0:00</span>
-    <input type="range" class="np-slider" id="np-slider" value="0" step="1" max="100" aria-label="Seek">
-    <span class="np-time" id="np-duration">0:00</span>
-  </div>
-</div>
 
 <div class="item-modal" id="item-modal" aria-hidden="true">
   <div class="item-modal-card" role="dialog" aria-modal="true" aria-labelledby="item-modal-title">
@@ -1826,24 +1686,12 @@
         The five travel-EDC videos are restricted to the Jaipur Deployment app on your phone. This website keeps the trip data, packing and finances.
       </div>
 
-      <div class="video-container app-only">
-        <div id="yt-player-0"></div>
-      </div>
-
-      <div class="secondary-videos app-only">
-        <h3>Supplementary Briefings</h3>
-        <div class="video-container">
-          <div id="yt-player-1"></div>
+      <div class="app-only edc-native">
+        <div class="edc-native-head">
+          <span>5 briefings · stored on this phone</span>
+          <button type="button" onclick="downloadAllVideos()">DOWNLOAD ALL</button>
         </div>
-        <div class="video-container">
-          <div id="yt-player-2"></div>
-        </div>
-        <div class="video-container">
-          <div id="yt-player-3"></div>
-        </div>
-        <div class="video-container">
-          <div id="yt-player-4"></div>
-        </div>
+        <div id="native-video-list"></div>
       </div>
     </div>
   </div>
@@ -1940,244 +1788,56 @@
     <a onclick="activatePanel('panel-itinerary')">Itinerary</a> |
     <a onclick="activatePanel('panel-etiquette')">Etiquette</a> |
     <a onclick="activatePanel('panel-guide')">EDC Briefing</a> |
-    <a onclick="activatePanel('panel-account')">Account</a> |
-    <a href="mailto:tsopory@gmail.com?subject=Message from JAIPUR DEPLOYMENT webpage&body=Hi,%0A%0AI'm reaching out from the JAIPUR DEPLOYMENT webpage.%0A%0A">Contact Us</a>
+    <a onclick="activatePanel('panel-account')">Account</a>
   </div>
   <div class="footer-branding">MADE BY JAKE FOR JAKE</div>
-  <div class="footer-disclaimer">
-    This website may or may not be synthetically altered. Copyright to the owner.<br>
-    * End product can be different. Images are for representation purposes only.
-  </div>
+  <div class="footer-disclaimer">Private build · Jaipur Deployment</div>
 </footer>
 
 <script>
-  // ── YOUTUBE PLAYERS + NOW PLAYING BAR ──
+  // ── NATIVE VIDEO BRIEFINGS (app only) ──
   const videoData = [
-    { elementId: 'yt-player-0', videoId: 'HQLuuEd1fsY', title: "Frequent Flyer's EDC" },
-    { elementId: 'yt-player-1', videoId: '4q7fYqIyg4k', title: "Travel EDC | 100 hrs/yr" },
-    { elementId: 'yt-player-2', videoId: 'bA3aX3rOUzA', title: "Premium Travel Kit & EDC" },
-    { elementId: 'yt-player-3', videoId: 'QxMnDqsPwVA', title: "Unique Travel Kit" },
-    { elementId: 'yt-player-4', videoId: 'x0tgdtpjnpc', title: "51 Tiny Essentials We ACTUALLY Use" }
+    { title: "Frequent flyer's travel EDC", sub: "200+ flights", poster: 'videos/poster-1.jpg' },
+    { title: "Travel EDC · 100 hours a year", sub: "Long-haul kit", poster: 'videos/poster-2.jpg' },
+    { title: "Premium travel kit & EDC", sub: "15+ years of travel", poster: 'videos/poster-3.jpg' },
+    { title: "Unique travel kit", sub: "300+ flights", poster: 'videos/poster-4.jpg' },
+    { title: "51 tiny essentials", sub: "Everyday tech", poster: 'videos/poster-5.jpg' }
   ];
 
-  let players = [];
-  let activePlayerIndex = null;
-  let progressInterval = null;
-  let isDraggingProgress = false;
-  let npManuallyCollapsed = false;
-  let npWantsVisible = false;
-
-  function onYouTubeIframeAPIReady() {
-    if (!window.JaipurNative) return;
-    videoData.forEach((vid, index) => {
-      players[index] = new YT.Player(vid.elementId, {
-        videoId: vid.videoId,
-        playerVars: { 'autoplay': 0, 'mute': 0, 'controls': 1, 'rel': 0, 'playsinline': 1 },
-        events: {
-          'onStateChange': (event) => onPlayerStateChange(event, index),
-          'onReady': () => { if (index === 0) setupProgressBar(); }
-        }
-      });
-    });
+  function renderNativeVideos() {
+    const list = document.getElementById('native-video-list');
+    if (!list) return;
+    list.innerHTML = videoData.map((video, index) => `
+      <button class="edc-row" type="button" onclick="playNativeVideo(${index})">
+        <span class="edc-poster">
+          <img src="${video.poster}" alt="" loading="lazy">
+          <span class="edc-index">${String(index + 1).padStart(2, '0')}</span>
+        </span>
+        <span class="edc-copy">
+          <strong>${video.title}</strong>
+          <span>${video.sub} · tap to play</span>
+        </span>
+        <span class="edc-play">▶</span>
+      </button>`).join('');
   }
 
-  function onPlayerStateChange(event, index) {
-    if (event.data === YT.PlayerState.PLAYING) {
-      activePlayerIndex = index;
-      players.forEach((p, i) => {
-        if (i !== index && p && typeof p.getPlayerState === 'function' && p.getPlayerState() === YT.PlayerState.PLAYING) {
-          p.pauseVideo();
-        }
-      });
-      showNowPlaying(index);
-      setPlayIcon(true);
-      setMuteIcon(players[index].isMuted && players[index].isMuted());
-      clearInterval(progressInterval);
-      progressInterval = setInterval(updateProgressBar, 500);
-      updateProgressBar();
-    } else if (event.data === YT.PlayerState.PAUSED && activePlayerIndex === index) {
-      setPlayIcon(false);
-      clearInterval(progressInterval);
-      updateProgressBar();
-    } else if (event.data === YT.PlayerState.ENDED && activePlayerIndex === index) {
-      clearInterval(progressInterval);
-      hideNowPlaying();
+  function playNativeVideo(index) {
+    if (!callNative('playVideo', index)) {
+      alert('Video playback is in the Android app.');
+      return;
     }
+    haptic('medium');
   }
 
-  function syncBarOffset(isOpen) {
-    document.body.classList.toggle('np-open', !!isOpen);
-  }
-
-  function showNowPlaying(index) {
-    document.getElementById('np-title').textContent = videoData[index].title;
-    document.getElementById('np-thumb').src = `https://img.youtube.com/vi/${videoData[index].videoId}/mqdefault.jpg`;
-    document.getElementById('now-playing').classList.add('visible');
-    document.getElementById('now-playing').setAttribute('aria-hidden', 'false');
-    document.getElementById('np-pill').classList.remove('visible');
-    npManuallyCollapsed = false;
-    npWantsVisible = true;
-    syncBarOffset(true);
-    syncPlayerToScroll();
-  }
-
-  function hideNowPlaying() {
-    document.getElementById('now-playing').classList.remove('visible', 'pill-mode');
-    document.getElementById('now-playing').setAttribute('aria-hidden', 'true');
-    document.getElementById('np-pill').classList.remove('visible', 'playing');
-    npWantsVisible = false;
-    npManuallyCollapsed = false;
-    syncBarOffset(false);
-    clearInterval(progressInterval);
-    progressInterval = null;
-  }
-
-  function stopNowPlaying() {
-    const p = players[activePlayerIndex];
-    if (p && typeof p.pauseVideo === 'function') p.pauseVideo();
-    activePlayerIndex = null;
-    hideNowPlaying();
-  }
-
-  function collapseNowPlaying() {
-    if (!npWantsVisible) return;
-    npManuallyCollapsed = true;
-    document.getElementById('now-playing').classList.remove('visible');
-    document.getElementById('np-pill').classList.add('visible');
-    syncBarOffset(false);
-  }
-
-  function expandNowPlaying() {
-    if (!npWantsVisible) return;
-    npManuallyCollapsed = false;
-    document.getElementById('np-pill').classList.remove('visible');
-    document.getElementById('now-playing').classList.add('visible');
-    syncBarOffset(true);
-  }
-
-  function syncPlayerToScroll() {
-    if (!npWantsVisible) { syncBarOffset(false); return; }
-    const bar = document.getElementById('now-playing');
-    if (window.scrollY > 220) {
-      bar.classList.remove('visible');
-      document.getElementById('np-pill').classList.add('visible');
-    } else if (!npManuallyCollapsed) {
-      document.getElementById('np-pill').classList.remove('visible');
-      bar.classList.add('visible');
+  function downloadAllVideos() {
+    if (!callNative('downloadVideos')) {
+      alert('Downloads are in the Android app.');
+      return;
     }
-    syncBarOffset(bar.classList.contains('visible'));
-  }
-  window.addEventListener('scroll', () => {
-    requestAnimationFrame(syncPlayerToScroll);
-  }, { passive: true });
-
-  function setPlayIcon(isPlaying) {
-    document.getElementById('np-play').textContent = isPlaying ? '❚❚' : '▶';
-    document.getElementById('np-pill-core').textContent = isPlaying ? '❚❚' : '▶';
-    document.getElementById('np-pill').classList.toggle('playing', !!isPlaying);
+    haptic('medium');
   }
 
-  function setMuteIcon(isMuted) {
-    const btn = document.getElementById('np-mute');
-    btn.textContent = isMuted ? '🔇' : '🔊';
-    btn.classList.toggle('active-state', !!isMuted);
-  }
-
-  function toggleActivePlayPause() {
-    const p = players[activePlayerIndex];
-    if (!p || typeof p.getPlayerState !== 'function') return;
-    const state = p.getPlayerState();
-    if (state === YT.PlayerState.PLAYING) {
-      p.pauseVideo();
-    } else if (state === YT.PlayerState.ENDED) {
-      players[(activePlayerIndex + 1) % players.length].playVideo();
-    } else {
-      p.playVideo();
-    }
-  }
-
-  function skipActiveVideo(seconds) {
-    const p = players[activePlayerIndex];
-    if (p && typeof p.getCurrentTime === 'function') {
-      p.seekTo(p.getCurrentTime() + seconds, true);
-      updateProgressBar();
-    }
-  }
-
-  function toggleActiveMute() {
-    const p = players[activePlayerIndex];
-    if (!p || typeof p.isMuted !== 'function') return;
-    if (p.isMuted()) { p.unMute(); setMuteIcon(false); }
-    else { p.mute(); setMuteIcon(true); }
-  }
-
-  function formatTime(sec) {
-    if (isNaN(sec)) return "0:00";
-    sec = Math.floor(sec);
-    return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, '0');
-  }
-
-  function updateProgressBar() {
-    if (isDraggingProgress) return;
-    const p = players[activePlayerIndex];
-    if (!p || typeof p.getCurrentTime !== 'function') return;
-    const cur = p.getCurrentTime() || 0;
-    const dur = p.getDuration() || 0;
-    const slider = document.getElementById('np-slider');
-    slider.max = dur;
-    slider.value = cur;
-    document.getElementById('np-current').textContent = formatTime(cur);
-    document.getElementById('np-duration').textContent = formatTime(dur);
-    const pct = dur ? (cur / dur) * 100 : 0;
-    document.getElementById('np-pill').style.setProperty('--np-progress', pct.toFixed(1));
-  }
-
-  function setupProgressBar() {
-    const slider = document.getElementById('np-slider');
-    slider.addEventListener('mousedown', () => isDraggingProgress = true);
-    slider.addEventListener('touchstart', () => isDraggingProgress = true, { passive: true });
-    slider.addEventListener('input', function () {
-      document.getElementById('np-current').textContent = formatTime(this.value);
-    });
-    const releaseScrub = function () {
-      if (isDraggingProgress) {
-        const p = players[activePlayerIndex];
-        if (p && typeof p.seekTo === 'function') p.seekTo(slider.value, true);
-        isDraggingProgress = false;
-      }
-    };
-    slider.addEventListener('mouseup', releaseScrub);
-    slider.addEventListener('touchend', releaseScrub);
-  }
-
-  // BOOT
-  window.onload = () => {};
-
-  /* ── CURRENT UPDATE / CURRENT THINKING (localStorage) ── */
-  function bindLiveNote(inputId, metaId, storageKey) {
-    const input = document.getElementById(inputId);
-    const meta = document.getElementById(metaId);
-    if (!input) return;
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved) input.value = saved;
-    } catch (e) {}
-    let timer = null;
-    input.addEventListener('input', () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        try {
-          localStorage.setItem(storageKey, input.value);
-          if (meta) meta.textContent = 'Saved locally — ' + new Date().toLocaleTimeString();
-        } catch (e) {}
-      }, 400);
-    });
-  }
-  bindLiveNote('current-update', 'current-update-meta', 'jaipur-current-update-v1');
-  bindLiveNote('current-thinking', 'current-thinking-meta', 'jaipur-current-thinking-v1');
-  loadLiveWeather();
-  loadTripForecast();
-  registerServiceWorker();
+  if (window.JaipurNative) renderNativeVideos();
 
   /* ── MENU DRAWER ── */
   function openMenu() {
@@ -2647,9 +2307,11 @@
     const targetPanel = document.getElementById(panelId) || document.getElementById('panel-home');
     panelId = targetPanel.id;
 
+    const switched = !targetPanel.classList.contains('active');
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     targetPanel.classList.add('active');
+    if (switched && IS_NATIVE_APP) haptic('medium');
     
     const triggerEvent = options.event || window.event;
     if(triggerEvent && triggerEvent.currentTarget && triggerEvent.currentTarget.classList && triggerEvent.currentTarget.classList.contains('nav-btn')) {
