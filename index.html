@@ -170,7 +170,7 @@
   .web-only-note strong { font-family: 'Oswald', sans-serif; font-size: 1.05rem; letter-spacing: 0.5px; display: block; margin-bottom: 6px; }
   .edc-native { display: flex; flex-direction: column; gap: 10px; }
   .edc-native-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: 'Fira Code', monospace; font-size: 0.62rem; letter-spacing: 1.4px; color: var(--ink-muted); text-transform: uppercase; padding-bottom: 4px; }
-  .edc-native-head button { font-family: 'Oswald', sans-serif; font-size: 0.75rem; letter-spacing: 1px; padding: 8px 10px; border: 2px solid var(--ink-main); background: #fff; color: var(--ink-main); cursor: pointer; }
+  .edc-native-head button { font-family: 'Oswald', sans-serif; font-size: 0.75rem; letter-spacing: 1px; padding: 8px 10px; border: 2px solid var(--ink-main); background: #fff; color: var(--ink-main); cursor: pointer; white-space: nowrap; flex-shrink: 0; }
   .edc-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px; background: #fff; border: 2px solid var(--ink-main); box-shadow: 4px 4px 0 rgba(0,0,0,0.12); cursor: pointer; }
   .edc-row:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 rgba(0,0,0,0.12); }
   .edc-poster { position: relative; width: 104px; aspect-ratio: 16 / 9; flex-shrink: 0; background: #111; overflow: hidden; }
@@ -1679,7 +1679,7 @@
   <div id="panel-guide" class="panel">
     <div class="data-card">
       <h2>EDC BRIEFING</h2>
-      <p>Reference material only — travel-EDC videos to watch before you pack. The global media widget controls whichever stream is active.</p>
+      <p>Reference material only — travel-EDC videos to watch before you pack. Each briefing downloads once, then plays from this phone.</p>
 
       <div class="web-only-note">
         <strong>BRIEFINGS PLAY IN THE ANDROID APP</strong>
@@ -1991,7 +1991,7 @@
   // Subtle haptics on every real tap target.
   document.addEventListener('pointerdown', (e) => {
     if (!IS_NATIVE_APP) return;
-    if (e.target.closest('.btn, .nav-btn, .menu-btn, .menu-close, .sync-chip, .metro-detail summary, .item-row, .kit-chip')) {
+    if (e.target.closest('.btn, .menu-btn, .menu-close, .sync-chip, .metro-detail summary, .item-row, .kit-chip')) {
       haptic('light');
     }
   }, { passive: true });

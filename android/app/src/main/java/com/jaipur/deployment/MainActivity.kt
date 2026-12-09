@@ -177,7 +177,6 @@ class MainActivity : FragmentActivity() {
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
-            databaseEnabled = true
             allowFileAccess = false
             allowContentAccess = false
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
@@ -552,7 +551,7 @@ class MainActivity : FragmentActivity() {
     }
 
     private fun progressNotification(done: Int, total: Int) {
-        val notification = androidx.core.app.NotificationCompat.Builder(this, Reminders.CHANNEL)
+        val notification = androidx.core.app.NotificationCompat.Builder(this, "jaipur-downloads")
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle("Saving briefings")
             .setContentText("$done of $total stored on this phone")

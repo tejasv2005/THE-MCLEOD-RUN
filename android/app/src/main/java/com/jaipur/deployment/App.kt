@@ -17,7 +17,15 @@ class App : Application() {
                 description = "Exam, trains and wedding events."
                 enableVibration(true)
             }
+            val downloads = NotificationChannel(
+                "jaipur-downloads",
+                "Briefing downloads",
+                NotificationManager.IMPORTANCE_LOW
+            ).apply {
+                description = "Progress while videos are saved to the phone."
+            }
             getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+            getSystemService(NotificationManager::class.java).createNotificationChannel(downloads)
         }
     }
 }
