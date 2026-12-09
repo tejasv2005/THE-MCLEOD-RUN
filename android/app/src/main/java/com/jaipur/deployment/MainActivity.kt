@@ -170,6 +170,9 @@ class MainActivity : FragmentActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     private fun configureWebView() {
         webView.setBackgroundColor(Color.parseColor("#0E0E0C"))
+        webView.overScrollMode = View.OVER_SCROLL_NEVER
+        webView.isVerticalScrollBarEnabled = false
+        webView.isHapticFeedbackEnabled = true
         if (prefs.getInt("assetVersion", 0) < ASSET_VERSION) {
             webView.clearCache(true)
             prefs.edit().putInt("assetVersion", ASSET_VERSION).apply()

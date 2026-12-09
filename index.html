@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Jake's Jaipur Deployment</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -322,6 +322,13 @@
   .kit-chip { font-family: 'Fira Code', monospace; font-size: 0.58rem; letter-spacing: 1.1px; text-transform: uppercase; background: var(--ink-main); color: var(--surface); padding: 5px 8px; white-space: nowrap; flex-shrink: 0; }
   .packed-tag { display: none; font-family: 'Fira Code', monospace; font-size: 0.58rem; letter-spacing: 1px; color: var(--tactical-green); font-weight: bold; white-space: nowrap; flex-shrink: 0; }
   .arsenal-item.checked .packed-tag { display: inline; }
+  .pack-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: none; border: none; padding: 6px 2px; min-height: 44px; min-width: 44px; cursor: pointer; flex-shrink: 0; font-family: 'Fira Code', monospace; font-size: 0.56rem; letter-spacing: 1px; color: var(--ink-muted); }
+  .pack-toggle .pt-box { width: 22px; height: 22px; border: 2px solid var(--ink-main); background: #fff; display: grid; place-items: center; font-size: 0.8rem; line-height: 1; color: transparent; }
+  .pack-toggle.on { color: var(--tactical-green); }
+  .pack-toggle.on .pt-box { background: var(--tactical-green); border-color: var(--tactical-green); color: #fff; }
+  .pack-toggle:active .pt-box { transform: scale(0.92); }
+  .pack-toggle .pt-text { display: none; }
+  @media (min-width: 601px) { .pack-toggle .pt-text { display: inline; } }
   .expand-btn { font-family: 'Fira Code', monospace; font-size: 1.4rem; font-weight: bold; line-height: 1; background: none; border: none; color: var(--ink-main); cursor: pointer; padding: 8px 4px 8px 12px; min-width: 44px; min-height: 44px; }
   .expand-btn:hover { color: var(--safety-orange); }
   .arsenal-item.open .expand-btn { transform: rotate(45deg); color: var(--safety-orange); }
@@ -631,7 +638,8 @@
     .timer-module { font-size: 0.8rem; padding: 12px; white-space: nowrap; }
     .home-manifesto h2 { font-size: 2rem; }
     .home-manifesto .slogan { font-size: 1.4rem; }
-    
+  }
+
   @media (max-width: 480px) {
     .quick-grid { grid-template-columns: 1fr 1fr; }
     .quick-tile { padding: 12px; }
@@ -677,6 +685,41 @@
     .itinerary-day h3 { font-size: 1.15rem; }
     .etiquette-list li { font-size: 0.95rem; }
     .footer-logo div:first-child { font-size: 1.6rem !important; }
+  }
+
+  /* NATIVE APP SHELL — full-screen, no browser feel */
+  html.native-app { -webkit-text-size-adjust: 100%; }
+  html.native-app body {
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    background: #EDEDE8;
+  }
+  html.native-app input,
+  html.native-app textarea,
+  html.native-app select,
+  html.native-app .sync-who,
+  html.native-app .ar-value { -webkit-user-select: text; user-select: text; }
+  html.native-app .hud-container { padding: 8px 12px 40px; max-width: 860px; }
+  html.native-app header { padding-bottom: 12px; margin-bottom: 16px; }
+  html.native-app .brand-row {
+    position: sticky; top: 0; z-index: 9500;
+    background: var(--bg-base); padding: 4px 0 8px;
+    border-bottom: 2px solid rgba(18,18,18,0.12);
+  }
+  html.native-app .header-left h1 { font-size: 1.55rem; letter-spacing: 0.5px; }
+  html.native-app .header-left p { font-size: 0.58rem; padding: 4px 7px; margin-top: 6px; }
+  html.native-app .menu-btn { width: 44px; height: 44px; }
+  html.native-app .hud-row { margin-top: 10px; }
+  html.native-app .panel.active { animation-duration: 0.18s; }
+  html.native-app .btn,
+  html.native-app button { touch-action: manipulation; }
+  html.native-app .data-card { box-shadow: 4px 4px 0 rgba(0,0,0,0.10); }
+  html.native-app footer { padding-bottom: 28px; }
+  @media (min-width: 601px) {
+    html.native-app .hud-container { padding: 16px 24px 60px; }
+    html.native-app .header-left h1 { font-size: 2.6rem; }
   }
 </style>
 <script>if (window.JaipurNative) document.documentElement.classList.add('native-app');</script>
@@ -1788,10 +1831,14 @@
     <a onclick="activatePanel('panel-itinerary')">Itinerary</a> |
     <a onclick="activatePanel('panel-etiquette')">Etiquette</a> |
     <a onclick="activatePanel('panel-guide')">EDC Briefing</a> |
-    <a onclick="activatePanel('panel-account')">Account</a>
+    <a onclick="activatePanel('panel-account')">Account</a> |
+    <a href="mailto:tsopory@gmail.com?subject=Message from JAIPUR DEPLOYMENT webpage&body=Hi,%0A%0AI'm reaching out from the JAIPUR DEPLOYMENT webpage.%0A%0A">Contact Us</a>
   </div>
   <div class="footer-branding">MADE BY JAKE FOR JAKE</div>
-  <div class="footer-disclaimer">Private build · Jaipur Deployment</div>
+  <div class="footer-disclaimer">
+    This website may or may not be synthetically altered. Copyright to the owner.<br>
+    End product can be different. Images are for representation purposes only.
+  </div>
 </footer>
 
 <script>
@@ -2689,9 +2736,12 @@
               ? `<img class="sub-thumb" src="${ch.images[0]}" alt="">`
               : '';
             const childClass = ch.freq ? 'fav-child' : (ch.priority ? 'priority-child' : '');
-            return `<div class="sub-item packable ${childChecked ? 'checked' : ''} ${childClass}" id="wrap-${ch.id}" onclick="togglePack('${ch.id}', '${bag}', event)">
+            return `<div class="sub-item packable ${childChecked ? 'checked' : ''} ${childClass}" id="wrap-${ch.id}">
               ${thumb}
               <div class="sub-titles"><span class="sub-title">${ch.title}</span><span class="sub-spec">${ch.spec || ''}</span></div>
+              <button class="pack-toggle sub-pack ${childChecked ? 'on' : ''}" type="button" onclick="togglePack('${ch.id}', '${bag}', event)" aria-pressed="${childChecked}" aria-label="${childChecked ? 'Mark ' + ch.title + ' as not packed' : 'Mark ' + ch.title + ' as packed'}">
+                <span class="pt-box" aria-hidden="true">✓</span>
+              </button>
               ${editing ? `<button class="mini-btn sub-edit" type="button" onclick="openItemForm('${bag}', '${ch.id}', event)">✎</button>` : ''}
             </div>`;
           }).join('')}
@@ -2704,7 +2754,10 @@
 
       const rightMeta = isKit
         ? `<span class="kit-chip">${item.children.length} inside</span>`
-        : `<span class="packed-tag">PACKED</span>`;
+        : `<button class="pack-toggle ${isChecked ? 'on' : ''}" type="button" onclick="togglePack('${item.id}', '${bag}', event)" aria-pressed="${isChecked}" aria-label="${isChecked ? 'Mark as not packed' : 'Mark as packed'}">
+             <span class="pt-box" aria-hidden="true">✓</span>
+             <span class="pt-text">${isChecked ? 'PACKED' : 'PACK'}</span>
+           </button>`;
 
       wrapper.innerHTML = `
         <div class="arsenal-header" role="button" tabindex="0" onclick="onItemTap('${item.id}', '${bag}', event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();onItemTap('${item.id}','${bag}',event);}">
@@ -2761,7 +2814,7 @@
     } else if (editMode[bag]) {
       openItemForm(bag, id, event);
     } else {
-      togglePack(id, bag, event);
+      toggleCard(id, event);
     }
   }
 
@@ -2774,13 +2827,15 @@
 
   function togglePack(id, bag, event) {
     if (event) event.stopPropagation();
-    if (event && event.target.closest('button')) return;
     if (editMode[bag]) { openItemForm(bag, id, event); return; }
     const key = `chk-${id}`;
     const next = localStorage.getItem(key) !== 'true';
     localStorage.setItem(key, next);
     const wrapper = document.getElementById(`wrap-${id}`);
     if (wrapper) wrapper.classList.toggle('checked', next);
+    const toggle = wrapper && wrapper.querySelector('.pack-toggle');
+    if (toggle) { toggle.classList.toggle('on', next); toggle.setAttribute('aria-pressed', String(next)); }
+    if (IS_NATIVE_APP) haptic('light');
     updateBagProgress(bag === 'suitcase' ? 'arsenal-suitcase' : 'arsenal-laptop');
   }
 
